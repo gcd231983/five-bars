@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-29T18:44:00.691Z",
-  "today": "2026-11-29",
+  "generatedAt": "2026-11-30T23:27:07.325Z",
+  "today": "2026-11-30",
   "scope": "Review priorities only. Source reachability and partial price evidence do not verify all carrier terms.",
   "method": "Deterministic dated rules; no AI, no hidden prices, no user tracking, no automated manual verification.",
   "summary": {
     "offers": 78,
     "needAttention": 78,
     "critical": 1,
-    "high": 9,
-    "medium": 61,
-    "routine": 7,
+    "high": 8,
+    "medium": 63,
+    "routine": 6,
     "withoutCurrentManualReview": 78,
-    "prolongedConditionalPromos": 2,
+    "prolongedConditionalPromos": 0,
     "retailerHolds": 3,
     "stockHolds": 6,
     "publicationEvidence": {
@@ -43,16 +43,6 @@
         "tello-max",
         "tello-power",
         "tello-starter"
-      ]
-    },
-    {
-      "carrier": "US Mobile",
-      "affected": 4,
-      "offerIds": [
-        "usm-premium",
-        "usm-starter",
-        "usm-p11",
-        "usm-light"
       ]
     },
     {
@@ -117,6 +107,13 @@
       "offerIds": [
         "fi"
       ]
+    },
+    {
+      "carrier": "US Mobile",
+      "affected": 1,
+      "offerIds": [
+        "usm-p11"
+      ]
     }
   ],
   "items": [
@@ -144,62 +141,27 @@
       "link": "https://www.visible.com/buy/smartphones/iphone-18-pro"
     },
     {
-      "id": "usm-premium",
-      "carrier": "US Mobile",
-      "offer": "Unlimited Premium",
-      "kind": "plan",
+      "id": "metro-motog",
+      "carrier": "Metro by T-Mobile",
+      "offer": "Moto G 2026",
+      "kind": "phone",
       "priority": "high",
-      "score": 82,
+      "score": 80,
       "reasonCodes": [
-        "conditional_promo_uncheckable_7d",
-        "published_research_aged",
-        "catalog_price_stale",
-        "offer_page_unavailable",
+        "promotion_expiring",
         "full_terms_not_verified"
       ],
       "reasons": [
-        "An advertised introductory offer has had an unreadable official purchase link across scans spanning 7+ days. Escalate for direct editorial research; do not assume the price is wrong, withdrawn or checkout-verified.",
-        "The dated official publication research is over 21 days old; review the original carrier terms.",
-        "The catalog price reference is more than 21 days old; confirm and refresh it.",
-        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
+        "Promotion ends in 7 day(s); confirm that the carrier has not changed or withdrawn it.",
         "Full offer terms do not have a current independent manual review."
       ],
       "officialEvidenceState": null,
-      "sourceStatus": "source_unavailable",
-      "officialResearchState": "aged",
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
       "manualReviewStatus": "unverified",
-      "linkUnavailableSince": "2026-11-14T16:37:51.084Z",
-      "lastCatalogReference": "2026-11-02",
-      "link": "https://www.usmobile.com/plans"
-    },
-    {
-      "id": "usm-starter",
-      "carrier": "US Mobile",
-      "offer": "Unlimited Starter",
-      "kind": "plan",
-      "priority": "high",
-      "score": 82,
-      "reasonCodes": [
-        "conditional_promo_uncheckable_7d",
-        "published_research_aged",
-        "catalog_price_stale",
-        "offer_page_unavailable",
-        "full_terms_not_verified"
-      ],
-      "reasons": [
-        "An advertised introductory offer has had an unreadable official purchase link across scans spanning 7+ days. Escalate for direct editorial research; do not assume the price is wrong, withdrawn or checkout-verified.",
-        "The dated official publication research is over 21 days old; review the original carrier terms.",
-        "The catalog price reference is more than 21 days old; confirm and refresh it.",
-        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
-        "Full offer terms do not have a current independent manual review."
-      ],
-      "officialEvidenceState": null,
-      "sourceStatus": "source_unavailable",
-      "officialResearchState": "aged",
-      "manualReviewStatus": "unverified",
-      "linkUnavailableSince": "2026-11-14T16:37:51.084Z",
-      "lastCatalogReference": "2026-11-02",
-      "link": "https://www.usmobile.com/plans"
+      "linkUnavailableSince": null,
+      "lastCatalogReference": null,
+      "link": "https://www.metrobyt-mobile.com/cell-phone/motorola-moto-g-2026"
     },
     {
       "id": "att-18pro",
@@ -1709,20 +1671,68 @@
       "reasonCodes": [
         "published_research_aged",
         "catalog_price_stale",
-        "offer_page_unavailable",
         "full_terms_not_verified"
       ],
       "reasons": [
         "The dated official publication research is over 21 days old; review the original carrier terms.",
         "The catalog price reference is more than 21 days old; confirm and refresh it.",
-        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
         "Full offer terms do not have a current independent manual review."
       ],
       "officialEvidenceState": null,
-      "sourceStatus": "source_unavailable",
+      "sourceStatus": "source_reachable",
       "officialResearchState": "aged",
       "manualReviewStatus": "unverified",
-      "linkUnavailableSince": "2026-11-14T16:37:51.084Z",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-11-02",
+      "link": "https://www.usmobile.com/plans"
+    },
+    {
+      "id": "usm-premium",
+      "carrier": "US Mobile",
+      "offer": "Unlimited Premium",
+      "kind": "plan",
+      "priority": "medium",
+      "score": 65,
+      "reasonCodes": [
+        "published_research_aged",
+        "catalog_price_stale",
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "The dated official publication research is over 21 days old; review the original carrier terms.",
+        "The catalog price reference is more than 21 days old; confirm and refresh it.",
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "aged",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-11-02",
+      "link": "https://www.usmobile.com/plans"
+    },
+    {
+      "id": "usm-starter",
+      "carrier": "US Mobile",
+      "offer": "Unlimited Starter",
+      "kind": "plan",
+      "priority": "medium",
+      "score": 65,
+      "reasonCodes": [
+        "published_research_aged",
+        "catalog_price_stale",
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "The dated official publication research is over 21 days old; review the original carrier terms.",
+        "The catalog price reference is more than 21 days old; confirm and refresh it.",
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "aged",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
       "lastCatalogReference": "2026-11-02",
       "link": "https://www.usmobile.com/plans"
     },
@@ -1984,27 +1994,6 @@
       "linkUnavailableSince": null,
       "lastCatalogReference": null,
       "link": "https://www.metrobyt-mobile.com/cell-phone/apple-iphone-16e"
-    },
-    {
-      "id": "metro-motog",
-      "carrier": "Metro by T-Mobile",
-      "offer": "Moto G 2026",
-      "kind": "phone",
-      "priority": "routine",
-      "score": 20,
-      "reasonCodes": [
-        "full_terms_not_verified"
-      ],
-      "reasons": [
-        "Full offer terms do not have a current independent manual review."
-      ],
-      "officialEvidenceState": null,
-      "sourceStatus": "source_reachable",
-      "officialResearchState": "published_match",
-      "manualReviewStatus": "unverified",
-      "linkUnavailableSince": null,
-      "lastCatalogReference": null,
-      "link": "https://www.metrobyt-mobile.com/cell-phone/motorola-moto-g-2026"
     },
     {
       "id": "straighttalk",

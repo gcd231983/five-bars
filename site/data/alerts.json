@@ -1,15 +1,35 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-29T18:44:00.691Z",
-  "today": "2026-11-29",
+  "generatedAt": "2026-11-30T23:27:07.325Z",
+  "today": "2026-11-30",
   "scope": "Alert triggers represent catalog deadlines and narrowly scoped observed official headline evidence. No full checkout guarantees.",
   "summary": {
-    "active": 0,
+    "active": 1,
     "critical": 0,
-    "high": 0,
+    "high": 1,
     "historical": 1
   },
   "events": [
+    {
+      "offerId": "metro-motog",
+      "kind": "phone",
+      "offer": "Moto G 2026",
+      "carrier": "Metro by T-Mobile",
+      "sourceUrl": "https://www.metrobyt-mobile.com/cell-phone/motorola-moto-g-2026",
+      "key": "deadline:phone:metro-motog:2026-12-07",
+      "type": "deadline",
+      "severity": "high",
+      "dueDate": "2026-12-07",
+      "daysUntil": 7,
+      "notify": true,
+      "title": "Metro by T-Mobile Moto G 2026 — catalog promotion end date 2026-12-07",
+      "description": "The catalog lists a promotion end date 2026-12-07 (7 day(s) away). The carrier has not independently reconfirmed this deadline or checkout eligibility.",
+      "action": "Open the official offer page; verify end date, eligibility, required plan and checkout terms before updating the listing.",
+      "evidenceScope": "catalog_end_date_not_carrier_reconfirmed",
+      "active": true,
+      "firstSeen": "2026-11-30",
+      "lastSeen": "2026-11-30"
+    },
     {
       "offerId": "tello",
       "kind": "plan",
