@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-02",
   "scope": "Repository-derived evidence only; no independently certified shopping cart, tax quotation, traffic, legal approval or paid partnerships.",
   "technicalStage": "public_beta_engineering",
   "commercialStage": "blocked_pending_external_evidence",
@@ -21,7 +21,7 @@
     "note": "Human checkout evidence is valid only for a documented customer scenario and expires or invalidates after material changes."
   },
   "automation": {
-    "lastScan": "2026-11-30T23:27:07.325Z",
+    "lastScan": "2026-12-02T08:02:49.434Z",
     "scanAgeDays": 0,
     "scanStatus": "recent",
     "note": "Automated source reachability and partial headline matching never establish full checkout terms."
