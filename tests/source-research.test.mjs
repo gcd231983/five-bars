@@ -8,26 +8,31 @@ import {planCost,phoneCost,rankMatches,verificationState,offerSignature} from '.
 import {simulateSwitch} from '../site/switch-core.mjs';
 import {withTelloPromo} from './helpers/tello-promo-fixture.mjs';
 
+import {activeResearchFixture} from './helpers/active-research-fixture.mjs';
+import {expireKnownOffers} from '../scripts/auto-core.mjs';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const catalog=JSON.parse(read('site/data/deals.json'));
-const research=JSON.parse(read('site/data/research-evidence.json'));
+const rawResearch=JSON.parse(read('site/data/research-evidence.json'));
+const research=activeResearchFixture(catalog,rawResearch);
+const total=catalog.plans.length+catalog.phones.length;
+const reviewedPricesOnFixtureDay=Object.values(research.records).filter(r=>r.priceRecheck?.observedOn==='2026-11-23').length;
 const ledger={schema:1,offers:{}};
 const date='2026-11-23';
 const build=(changes={})=>buildResearchAudit({catalog,ledger,research,today:date,...changes});
 const get=id=>catalog.plans.find(p=>p.id===id);
-test('38 plan baselines and 38 device headlines remain separate from checkout verification',()=>{
- assert.equal(Object.keys(research.records).length,76);
+test('Plan baselines and device headlines remain separate from checkout verification',()=>{
+ assert.equal(Object.keys(research.records).length,total-2);
  const audit=build();
- assert.equal(audit.summary.offers,78);
- assert.equal(audit.summary.researched,76);
+ assert.equal(audit.summary.offers,total);
+ assert.equal(audit.summary.researched,total-2);
  assert.equal(audit.summary.notResearched,2);
  assert.equal(audit.summary.availabilityHolds,6);
  assert.equal(audit.summary.publishedPartial,4);
  assert.equal(audit.summary.listingHolds,3);
  assert.equal(audit.summary.conflictingOrInvalid,1);
- assert.equal(audit.summary.publishedPriceMatches,71);
+ assert.equal(audit.summary.publishedPriceMatches,total-7);
  assert.equal(audit.summary.manuallyFullyReviewed,0);
- assert.equal(audit.summary.needingFullTerms,78);
+ assert.equal(audit.summary.needingFullTerms,total);
  assert.ok(audit.offers.every(x=>x.manualReview!=='verified'));
  assert.ok(audit.offers.some(x=>x.id==='tello'&&x.researchState==='published_match'));
  assert.ok(audit.offers.some(x=>x.id==='wm-st-a17'&&x.researchState==='published_match'&&x.listingHold));
@@ -165,9 +170,9 @@ test('published source matches do not create human verification records',()=>{
  assert.equal(signed.status,'unverified');
  assert.equal(researchStatus(offer,research.records[offer.id],{today:date}).state,'published_match');
 });
-test('static public source audit prints 76 dated source cards and 2 unresearched retailer offers',()=>{
+test('static public source audit prints active dated source cards and 2 unresearched retailer offers',()=>{
  const html=renderResearchPage({catalog,ledger,research,today:date});
- assert.equal((html.match(/class="guide research-article"/g)||[]).length,76);
+ assert.equal((html.match(/class="guide research-article"/g)||[]).length,total-2);
  assert.match(html,/What our official sources actually confirm/);
  assert.match(html,/Research ledger started on 2026-11-02; each offer shows its own observation date/);
  assert.match(html,/Official published baseline/);
@@ -182,10 +187,10 @@ test('static public source audit prints 76 dated source cards and 2 unresearched
  assert.match(html,/report\.html\?offer=usm-starter/);
  assert.match(html,/Report a correction to this listing/);
  assert.match(html,/OUT OF STOCK on recorded date; no live checkout quote/);
- assert.match(html,/51 advertised prices rechecked on 2026-11-23/);
+ assert.ok(html.includes(reviewedPricesOnFixtureDay+' advertised prices rechecked on 2026-11-23'));
  assert.match(html,/id="research-redpocket-plus"/);
  assert.match(html,/Current advertised price needs review/);
- assert.match(html,/51 advertised prices rechecked/);
+ assert.ok(html.includes(reviewedPricesOnFixtureDay+' advertised prices rechecked'));
  assert.match(html,/Official conditional DEVICE HEADLINE \(not checkout\)/);
  assert.match(html,/\$100\.00 conditional later reward NOT deducted/);
  assert.doesNotMatch(html,/100% verified|Guaranteed savings|affiliate commission available/);
@@ -369,7 +374,7 @@ test('published non-discount pricing and fixed provider charges are independentl
   type:'plan',id:'cc',researchEvidence:research,scenario:{lines:1,currentMonthly:80,horizon:12,today:date}}),
   /official published-source research conflicts/i);
 });
-test('Total ALL ACCESS identity and Metro Moto G first bill are published as chosen, not copied from unrelated plan',()=>{
+test('Total ALL ACCESS identity and first bill are published as chosen, not copied from an unrelated plan',()=>{
  const plan=get('total-all-access');
  assert.ok(plan);
  assert.equal(get('total-max-family'),undefined,'mixed-up MAX family entry was replaced');
@@ -381,7 +386,14 @@ test('Total ALL ACCESS identity and Metro Moto G first bill are published as cho
  assert.equal(planCost(plan,1,{today:date,discountQualified:true}).year,725);
  assert.equal(planCost(plan,4,{today:date}),null);
  assert.equal(researchStatus(plan,research.records['total-all-access'],{today:date}).state,'published_match');
+});
+
+test('Metro Moto G first bill and ongoing service remain distinct source-bound amounts',()=>{
  const phone=catalog.phones.find(x=>x.id==='metro-motog');
+ if(!phone){
+  assert.ok(rawResearch.records['metro-motog']?.publishedEndDate,'missing Metro listing must have a documented expiry');
+  return;
+ }
  assert.equal(phone.planPrice,40);
  assert.equal(phone.firstMonthPlanPrice,40);
  assert.equal(researchStatus(phone,research.records['metro-motog'],{today:date}).state,'published_match');
@@ -440,15 +452,37 @@ test('scoped advertised price recheck is fresh, bound to exact amounts, and neve
  assert.equal(publishedPriceRecheck(offer,record,'2026-12-15'),null);
  const audit=build();
  assert.equal(audit.latestPriceRecheckOn,date);
- assert.equal(audit.summary.latestPublishedPriceRechecks,51);
+ assert.equal(audit.summary.latestPublishedPriceRechecks,reviewedPricesOnFixtureDay);
  assert.equal(audit.offers.find(x=>x.id==='mint').researchedOn,'2026-11-02');
  assert.equal(audit.summary.manuallyFullyReviewed,0);
  assert.equal(catalog.checked,'2026-10-29');
 });
 
 test('documented expired devices leave active catalog and report without breaking the audit',()=>{
- const reduced={...catalog,phones:catalog.phones.filter(x=>x.id!=='metro-motog')};
- assert.throws(()=>build({catalog:reduced,today:'2026-12-07'}),/references missing offer/);
- assert.ok(!build({catalog:reduced,today:'2026-12-08'}).offers.some(x=>x.id==='metro-motog'));
- assert.doesNotMatch(renderResearchPage({catalog:reduced,ledger,research,today:'2026-12-08'}),/data-offer-id="metro-motog"/);
+ const id='metro-expiry-fixture',ends='2026-12-07',after='2026-12-08';
+ const active={...catalog,phones:[...catalog.phones,{...catalog.phones.find(p=>p.id==='metro-a17'),id,ends}]};
+ const evidence={...research,records:{...research.records,[id]:{...research.records['metro-a17'],publishedEndDate:ends}}};
+ const {next:reduced,removed}=expireKnownOffers(active,after);
+ assert.ok(removed.some(x=>x.id===id));
+ assert.throws(()=>build({catalog:reduced,research:evidence,today:ends}),/references missing offer/);
+ assert.ok(!build({catalog:reduced,research:evidence,today:after}).offers.some(x=>x.id===id));
+ assert.doesNotMatch(renderResearchPage({catalog:reduced,ledger,research:evidence,today:after}),/data-offer-id="metro-expiry-fixture"/);
+});
+
+test('Metro extension survives the historical cutoff without claiming checkout or an inferred new date',()=>{
+ const id='metro-motog',offer=catalog.phones.find(p=>p.id===id),record=rawResearch.records[id];
+ if(!offer){ // A future documented expiry should not break the suite.
+  assert.ok(record?.publishedEndDate);
+  return;
+ }
+ if(record.publishedEndDate){ // Future dated replacement terms validate normally.
+  assert.equal(offer.ends,record.publishedEndDate);
+  return;
+ }
+ assert.equal(offer.ends,undefined);
+ assert.ok(expireKnownOffers(catalog,'2026-12-08').next.phones.some(p=>p.id===id));
+ assert.equal(publishedPriceRecheck(offer,record,'2026-12-08')?.observedOn,'2026-12-07');
+ const row=build({today:'2026-12-08'}).offers.find(x=>x.id===id);
+ assert.equal(row.manualReview,'unverified');
+ assert.match(offer.note,/Up to two lines.*180 days.*Checkout and stock are unverified/);
 });

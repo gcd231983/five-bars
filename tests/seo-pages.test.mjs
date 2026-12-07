@@ -105,3 +105,24 @@ test('carrier pages escape catalog text and link to official sources',()=>{
  assert.match(html,/Can I keep my phone number if I switch to Visible\?/);
  assert.throws(()=>renderCarrierPage('Not A Carrier',data,fixed),/No catalog plans/);
 });
+
+test('dated handset expiry clears static guide rows and ItemList, while undated terms stay visible',()=>{
+ const id='metro-expiry-static-fixture',carrier='Metro by T-Mobile';
+ const name='Test Moto G expiry SKU';
+ const phone={...data.catalog.phones.find(x=>x.id==='metro-a17'),id,phone:name,
+  ends:'2026-12-07',guideTerms:'Up to two lines while supplies last; verify fees.'};
+ const siteFor=offer=>({...data,catalog:{...data.catalog,phones:[...data.catalog.phones,offer]}});
+ function pages(offer,today){
+  const mock=siteFor(offer);
+  return [
+   renderSeoGuide(guide('free-phone-deals'),mock,{today}),
+   renderCarrierPage(carrier,mock,{today})
+  ];
+ }
+ for(const html of pages(phone,'2026-12-07'))assert.match(html,/Test Moto G expiry SKU/);
+ for(const html of pages(phone,'2026-12-08'))assert.doesNotMatch(html,/Test Moto G expiry SKU/);
+ for(const html of pages({...phone,ends:undefined},'2026-12-08')){
+  assert.match(html,/Test Moto G expiry SKU/);
+  assert.match(html,/Up to two lines while supplies last; verify fees/);
+ }
+});
