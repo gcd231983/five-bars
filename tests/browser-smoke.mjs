@@ -1342,8 +1342,17 @@ try {
         {type:'phone',id:'wm-st-a17'},
         {type:'phone',id:'cricket-razr'},
         {type:'phone',id:'boost-a17'},
-        {type:'plan',id:'usm-starter'}
+        {type:'phone',id:'saved-safe-fixture'}
       ]));
+    });
+    // Keep the surviving handset synthetic: no live promotion has to remain
+    // available forever for this cached-selection regression to work.
+    await cachePage.route('**/data/deals.json',async route=>{
+      const response=await route.fetch(),data=await response.json();
+      data.phones.push({id:'saved-safe-fixture',carrier:'Metro by T-Mobile',
+        phone:'Saved test handset',os:'android',net:'tmo',price:25,planPrice:40,
+        port:false,lock:0,url:'https://www.metrobyt-mobile.com/'});
+      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
     });
     await cachePage.route('**/data/price-evidence.json',async route=>{
       const response=await route.fetch(),data=await response.json();
@@ -1359,10 +1368,10 @@ try {
       JSON.parse(localStorage.getItem('fivebars-compare-v1')||'[]').length===1);
     const retained=await cachePage.evaluate(()=>
       JSON.parse(localStorage.getItem('fivebars-compare-v1')||'[]'));
-    assert.deepEqual(retained,[{type:'plan',id:'usm-starter'}],
+    assert.deepEqual(retained,[{type:'phone',id:'saved-safe-fixture'}],
       'stored unavailable or price-conflicted offers must be removed before comparing');
     const chosenText=await cachePage.locator('#fb-compare-root .fb-compare-chips').innerText();
-    assert.match(chosenText,/US Mobile/i);
+    assert.match(chosenText,/Saved test handset/i);
     assert.doesNotMatch(chosenText,/Straight Talk at Walmart|razr|Boost Mobile/i,
       'Dropped unsafe saved selections must not remain in the chosen slots');
     assert.match(await cachePage.locator('#fb-compare-root').innerText(),
