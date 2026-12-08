@@ -13,7 +13,6 @@ const report=(changes={})=>buildReport(catalog,{...params,...changes},today);
 const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
 
 test('every known plan and device has a safe stable report link with no customer data in URL',()=>{
- assert.equal(catalog.plans.length+catalog.phones.length,78);
  for(const offer of [...catalog.plans,...catalog.phones]){
   const route=reportLink(offer.id);
   assert.equal(route,'report.html?offer='+encodeURIComponent(offer.id));

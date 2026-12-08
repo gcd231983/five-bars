@@ -822,9 +822,9 @@
       "port": true,
       "lock": 12,
       "url": "https://www.metrobyt-mobile.com/cell-phone/motorola-moto-g-2026",
-      "note": "Selected $0 device price uses Metro’s $40 Period plan with an eligible number transfer. First service charge is $40 plus applicable device sales tax. A distinct new-number option uses a $60 first service bill and $55 recurring with AutoPay and is not counted here. Limited to December 7, 2026 or stock exhaustion.",
-      "firstMonthPlanPrice": 40,
-      "ends": "2026-12-07"
+      "note": "Selected $0 device price uses Metro’s $40 Period plan with an eligible number transfer. First service charge is $40 plus applicable device sales tax. A distinct new-number option uses a $60 first service bill and $55 recurring with AutoPay and is not counted here. Metro marks the offer extended, with no new end date published. Up to two lines while supplies last; $40 Period is unavailable to customers with Metro or T-Mobile in the past 180 days. A $25 in-store activation fee may apply. Checkout and stock are unverified.",
+      "guideTerms": "Up to two lines while supplies last; no Metro or T-Mobile in the last 180 days. Device tax and possible $25 in-store activation extra.",
+      "firstMonthPlanPrice": 40
     },
     {
       "id": "metro-a17",

@@ -61,6 +61,10 @@ try {
         }
       }
     };
+    // Exercise the generated favicon URLs without depending on Google's CDN.
+    await context.route(url=>url.origin==='https://www.google.com'&&url.pathname==='/s2/favicons',route=>route.fulfill({
+      contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'
+    }));
     context.on('response',observeResponse);
     // Run the new public shopping paths in a fresh browser context so their
     // preferences do not affect the catalog/evidence fixtures below.
@@ -282,7 +286,7 @@ try {
       assert.match(freshness.text,/Full catalog review: 2026-10-29/);
       assert.equal(await page.locator('#fb-catalog-freshness a').getAttribute('href'),'source-research.html');
       if(auditSummary.latestPublishedPriceRechecks>0)
-        assert.match(freshness.text,new RegExp('Published prices rechecked for '+auditSummary.latestPublishedPriceRechecks+' of 78 offers'));
+        assert.match(freshness.text,new RegExp('Published prices rechecked for '+auditSummary.latestPublishedPriceRechecks+' of '+auditSummary.offers+' offers'));
     }
 
     await page.waitForFunction(()=>
@@ -297,7 +301,7 @@ try {
       'Long pricing evidence should be collapsed by default on both mobile and desktop');
     await page.locator('.fb-mobile-evidence summary').click();
     const evidenceSnapshot=await page.locator('#fb-evidence-summary-copy').innerText();
-    assert.match(evidenceSnapshot,/76 of 78 offers have dated public-source research/);
+    assert.match(evidenceSnapshot,new RegExp(auditSummary.researched+' of '+auditSummary.offers+' offers have dated public-source research'));
     assert.ok(evidenceSnapshot.includes(auditSummary.manuallyFullyReviewed+' independently documented full-checkout reviews'));
     assert.match(evidenceSnapshot,/3 retailer checkout offers on hold/);
     await page.locator('.fb-mobile-evidence summary').click();
@@ -1029,7 +1033,7 @@ try {
     research.on('pageerror',e=>errors.push(view+' source research: '+e.message));
     await research.goto(new URL('source-research.html',base).href,{waitUntil:'domcontentloaded'});
     assert.match(await research.locator('h1').innerText(),/official sources actually confirm/i);
-    assert.equal(await research.locator('.research-article').count(),76);
+    assert.equal(await research.locator('.research-article').count(),auditSummary.researched);
     assert.ok((await research.locator('main').innerText()).includes(auditSummary.manuallyFullyReviewed+' of '+auditSummary.offers+' listings have valid, documented human checkout-scenario reviews'));
     assert.match(await research.locator('main').innerText(),/2.*without documented official-source research/s);
     assert.match(await research.locator('main').innerText(),/Stock and checkout holds \(6\)/);
@@ -1069,7 +1073,12 @@ try {
     assert.match(await research.locator('[data-offer-id="tracfone"]').innerText(),/October 26, 2026/);
     assert.match(await research.locator('[data-offer-id="cc"]').innerText(),/\$5\.00\/mo documented provider fees/);
     assert.match(await research.locator('[data-offer-id="straighttalk"]').innerText(),/requires first-month Auto Pay/i);
-    assert.match(await research.locator('[data-offer-id="metro-motog"]').innerText(),/\$40\.00 first service bill/);
+    const metroCard=research.locator('[data-offer-id="metro-motog"]');
+    if(researchAudit.offers.some(offer=>offer.id==='metro-motog')){
+      assert.match(await metroCard.innerText(),/\$40\.00 first service bill/);
+    }else{
+      assert.equal(await metroCard.count(),0,'retired Metro offer must not appear as active evidence');
+    }
     assert.match(await research.locator('[data-offer-id="cricket-razr"]').innerText(),/OUT OF STOCK on recorded date/);
     assert.match(await research.locator('[data-offer-id="total-all-access"]').innerText(),/\$65\.00 first month/);
     const researchOverflow=await research.evaluate(()=>document.documentElement.scrollWidth);
@@ -1333,8 +1342,17 @@ try {
         {type:'phone',id:'wm-st-a17'},
         {type:'phone',id:'cricket-razr'},
         {type:'phone',id:'boost-a17'},
-        {type:'phone',id:'metro-motog'}
+        {type:'phone',id:'saved-safe-fixture'}
       ]));
+    });
+    // Keep the surviving handset synthetic: no live promotion has to remain
+    // available forever for this cached-selection regression to work.
+    await cachePage.route('**/data/deals.json',async route=>{
+      const response=await route.fetch(),data=await response.json();
+      data.phones.push({id:'saved-safe-fixture',carrier:'Metro by T-Mobile',
+        phone:'Saved test handset',os:'android',net:'tmo',price:25,planPrice:40,
+        port:false,lock:0,url:'https://www.metrobyt-mobile.com/'});
+      await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
     });
     await cachePage.route('**/data/price-evidence.json',async route=>{
       const response=await route.fetch(),data=await response.json();
@@ -1350,10 +1368,10 @@ try {
       JSON.parse(localStorage.getItem('fivebars-compare-v1')||'[]').length===1);
     const retained=await cachePage.evaluate(()=>
       JSON.parse(localStorage.getItem('fivebars-compare-v1')||'[]'));
-    assert.deepEqual(retained,[{type:'phone',id:'metro-motog'}],
+    assert.deepEqual(retained,[{type:'phone',id:'saved-safe-fixture'}],
       'stored unavailable or price-conflicted offers must be removed before comparing');
     const chosenText=await cachePage.locator('#fb-compare-root .fb-compare-chips').innerText();
-    assert.match(chosenText,/Metro/i);
+    assert.match(chosenText,/Saved test handset/i);
     assert.doesNotMatch(chosenText,/Straight Talk at Walmart|razr|Boost Mobile/i,
       'Dropped unsafe saved selections must not remain in the chosen slots');
     assert.match(await cachePage.locator('#fb-compare-root').innerText(),

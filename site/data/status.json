@@ -27,7 +27,7 @@
     "reviewAlerts": 37,
     "offersNeedingReview": 78,
     "highPriorityReviews": 9,
-    "actionablePriceAlerts": 1,
+    "actionablePriceAlerts": 0,
     "criticalPriceAlerts": 0
   },
   "sources": [

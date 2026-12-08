@@ -7,8 +7,10 @@ import {researchStatus,buildResearchAudit,renderResearchPage,validateRetailerEvi
 import {simulateSwitch} from '../site/switch-core.mjs';
 import {checkoutFixture} from './helpers/checkout-fixtures.mjs';
 
+import {activeResearchFixture} from './helpers/active-research-fixture.mjs';
 const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
-const catalog=read('site/data/deals.json'),research=read('site/data/research-evidence.json');
+const catalog=read('site/data/deals.json'),research=activeResearchFixture(catalog,read('site/data/research-evidence.json'));
+const total=catalog.plans.length+catalog.phones.length;
 const ledger={schema:1,offers:{}},today='2026-11-23';
 const retailerEvidence=read('site/data/retailer-evidence.json');
 const device=id=>catalog.phones.find(p=>p.id===id);
@@ -79,7 +81,7 @@ test('Audit accurately separates published matching baselines, partial financing
  const audit=buildResearchAudit({catalog,research,ledger,today});
  assert.deepEqual([audit.summary.offers,audit.summary.researched,audit.summary.publishedPriceMatches,
   audit.summary.publishedPartial,audit.summary.notResearched,audit.summary.listingHolds,audit.summary.manuallyFullyReviewed],
-  [78,76,71,4,2,3,0]);
+  [total,total-2,total-7,4,2,3,0]);
  assert.ok(['wm-vzpre-a17','wm-st-a17','simple-a16'].every(id=>
   audit.offers.some(x=>x.id===id&&x.researchState===(id==='wm-st-a17'?'published_match':'not_researched')&&x.listingHold)));
 });
@@ -103,7 +105,7 @@ test('Retailer product observations never convert unsupported zero-dollar promot
  assert.equal(observations.records['simple-a16'].observedOnlineDevicePrice,null);
  const audit=buildResearchAudit({catalog,ledger,research,retailerEvidence,today});
  assert.equal(audit.summary.retailerObservations,3);
- assert.equal(audit.summary.researched,76,'retailer observations must NOT increase carrier source coverage');
+ assert.equal(audit.summary.researched,total-2,'retailer observations must NOT increase carrier source coverage');
  assert.equal(audit.summary.notResearched,2);
  assert.equal(audit.summary.manuallyFullyReviewed,0);
  const page=renderResearchPage({catalog,ledger,research,retailerEvidence,today});
