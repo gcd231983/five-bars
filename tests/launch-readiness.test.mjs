@@ -4,9 +4,11 @@ import {readFileSync} from 'node:fs';
 import {assessReadiness,renderReadiness} from '../scripts/launch-readiness.mjs';
 import {rankMatches,phoneCost} from '../site/value-core.mjs';
 import {checkoutRecord} from './helpers/checkout-fixtures.mjs';
+import {activeResearchFixture} from './helpers/active-research-fixture.mjs';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const catalog=read('site/data/deals.json');
-const research=read('site/data/research-evidence.json');
+const research=activeResearchFixture(catalog,read('site/data/research-evidence.json'));
+const total=catalog.plans.length+catalog.phones.length;
 const retailerEvidence=read('site/data/retailer-evidence.json');
 const ledger={schema:1,offers:{}};
 const status=read('site/data/status.json');
@@ -34,8 +36,8 @@ test('public beta report uses repository evidence, not product page impressions 
  assert.equal(r.commercialStage,'blocked_pending_external_evidence');
  assert.deepEqual([r.source.total,r.source.researched,r.source.matched,r.source.partial,
   r.source.unresearched,r.source.retailerHolds,r.checkout.reviewed],
-  [78,76,71,4,2,3,0]);
- assert.equal(r.checkout.unverified,78);
+  [total,total-2,total-7,4,2,3,0]);
+ assert.equal(r.checkout.unverified,total);
  assert.equal(r.ownerGates.length,6);
  assert.ok(r.ownerGates.every(g=>g.state!=='complete'));
  const html=renderReadiness(r);
