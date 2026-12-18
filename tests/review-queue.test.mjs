@@ -5,6 +5,7 @@ import {checkoutRecord} from './helpers/checkout-fixtures.mjs';
 import {withTelloPromo} from './helpers/tello-promo-fixture.mjs';
 import {readFileSync} from 'node:fs';
 
+import {activeResearchFixture} from './helpers/active-research-fixture.mjs';
 const dt='2026-11-02T14:20:00.000Z';
 const today='2026-11-02';
 const mk=()=>({
@@ -85,15 +86,16 @@ test('queue output contains only public offer metadata, no scraped web page payl
 test('real catalog prioritizes partial research and held retailer paths without inventing checkouts',()=>{
  const liveCatalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
  const catalog=liveCatalog;
- const researchEvidence=JSON.parse(readFileSync(new URL('../site/data/research-evidence.json',import.meta.url),'utf8'));
+ const researchEvidence=activeResearchFixture(catalog,JSON.parse(readFileSync(new URL('../site/data/research-evidence.json',import.meta.url),'utf8')));
+ const total=catalog.plans.length+catalog.phones.length;
  const doc=buildReviewQueue({catalog,researchEvidence,today:'2026-11-23',
    generatedAt:'2026-11-23T15:00:00.000Z'});
- assert.equal(doc.summary.offers,78);
- assert.equal(doc.summary.withoutCurrentManualReview,78);
+ assert.equal(doc.summary.offers,total);
+ assert.equal(doc.summary.withoutCurrentManualReview,total);
  assert.equal(doc.summary.retailerHolds,3);
  assert.equal(doc.summary.stockHolds,6);
  assert.deepEqual(doc.summary.publicationEvidence,{
-   publishedMatches:71,partial:4,unresearched:2,aged:0,conflictsOrInvalid:1
+   publishedMatches:total-7,partial:4,unresearched:2,aged:0,conflictsOrInvalid:1
  });
  const missing=doc.items.find(x=>x.id==='wm-vzpre-a17');
  assert.ok(missing.reasonCodes.includes('published_research_missing'));
@@ -112,7 +114,8 @@ test('real catalog prioritizes partial research and held retailer paths without 
 
 test('official research conflict or invalid future research is critical, not a verified checkout',()=>{
  const catalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
- const researchEvidence=JSON.parse(readFileSync(new URL('../site/data/research-evidence.json',import.meta.url),'utf8'));
+ const researchEvidence=activeResearchFixture(catalog,JSON.parse(readFileSync(new URL('../site/data/research-evidence.json',import.meta.url),'utf8')));
+ const total=catalog.plans.length+catalog.phones.length;
  const changed=structuredClone(catalog);
  changed.plans.find(x=>x.id==='usm-starter').price=999;
  const conflict=buildReviewQueue({catalog:changed,researchEvidence,

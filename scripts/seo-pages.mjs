@@ -136,8 +136,8 @@ export function phoneFacts(phone){
  else if(!cost||!Number.isFinite(cost.year))excluded='Required plan price not confirmed';
  return {phone,cost,excluded,conditions:phoneConditions(phone)};
 }
-function rankPhones(phones){
- return phones.map(phoneFacts).sort((a,b)=>(!!a.excluded-!!b.excluded)||
+function rankPhones(phones,today){
+ return phones.filter(phone=>!pastEnd(phone.ends,today)).map(phoneFacts).sort((a,b)=>(!!a.excluded-!!b.excluded)||
   ((a.cost?.year??Infinity)-(b.cost?.year??Infinity))||a.phone.id.localeCompare(b.phone.id));
 }
 // ---------- shared page chrome ----------
@@ -295,7 +295,7 @@ export function renderSeoGuide(guide,data,{today=localDay(),affiliates=null}={})
  let itemList=[],quick='',topNames=[];
 
  if(guide.kind==='phones'){
-  const ranked=rankPhones(catalog.phones.filter(guide.filter));
+  const ranked=rankPhones(catalog.phones.filter(guide.filter),today);
   const live=ranked.filter(r=>!r.excluded),out=ranked.filter(r=>r.excluded);
   if(!live.length)throw Error('No rankable phone offers for '+guide.slug);
   topNames=live.map(r=>r.phone.carrier);
@@ -492,7 +492,7 @@ export function renderCarrierPage(name,data,{today=localDay(),affiliates=null}={
  const ctx={data,affiliates,usedAffiliate:false};
  const rows=rankPlans(plans,data,today);
  const live=rows.filter(r=>!r.held);
- const phones=rankPhones((catalog.phones||[]).filter(p=>p.carrier===name));
+ const phones=rankPhones((catalog.phones||[]).filter(p=>p.carrier===name),today);
  const nets=[...new Set(plans.map(p=>p.net))];
  const from=live.length?Math.min(...live.map(r=>r.monthly)):null;
  const fromAnnual=from!==null&&live.filter(r=>r.monthly===from).every(r=>r.annual);
@@ -577,7 +577,7 @@ export function renderBestHub(data,{today=localDay(),affiliates=null}={}){
  const cards=SEO_GUIDES.map(g=>{
   let top='';
   if(g.kind==='phones'){
-   const r=rankPhones(catalog.phones.filter(g.filter)).find(x=>!x.excluded);
+   const r=rankPhones(catalog.phones.filter(g.filter),today).find(x=>!x.excluded);
    if(r)top='Top pick: '+r.phone.phone+' at '+r.phone.carrier+', about '+money(r.cost.year)+' first year';
   } else if(g.kind==='family'){
    const r=rankFamily(catalog.plans.filter(g.filter),data,today,4).find(x=>!x.held&&x.totals[4].known);
