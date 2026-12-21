@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-20T15:42:39.088Z",
-  "today": "2026-12-20",
+  "generatedAt": "2026-12-21T19:50:37.551Z",
+  "today": "2026-12-21",
   "scope": "Review priorities only. Source reachability and partial price evidence do not verify all carrier terms.",
   "method": "Deterministic dated rules; no AI, no hidden prices, no user tracking, no automated manual verification.",
   "summary": {
@@ -22,7 +22,7 @@
       "aged": 74,
       "conflictsOrInvalid": 1
     },
-    "blockedProviders": 11
+    "blockedProviders": 12
   },
   "blockedProviders": [
     {
@@ -80,6 +80,14 @@
         "redpocket-essentials",
         "redpocket-plus",
         "redpocket-premium"
+      ]
+    },
+    {
+      "carrier": "MobileX",
+      "affected": 2,
+      "offerIds": [
+        "mobilex-unlimited10",
+        "mobilex-unlimited30"
       ]
     },
     {
@@ -1301,18 +1309,22 @@
       "reasonCodes": [
         "published_research_aged",
         "catalog_price_stale",
+        "offer_page_unavailable",
+        "official_evidence_missing",
         "full_terms_not_verified"
       ],
       "reasons": [
         "The dated official publication research is over 21 days old; review the original carrier terms.",
         "The catalog price reference is more than 21 days old; confirm and refresh it.",
+        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
+        "Scoped official price source could not be read. This is not a confirmed price change.",
         "Full offer terms do not have a current independent manual review."
       ],
-      "officialEvidenceState": "headline_matched",
-      "sourceStatus": "source_reachable",
+      "officialEvidenceState": "source_unavailable",
+      "sourceStatus": "source_unavailable",
       "officialResearchState": "aged",
       "manualReviewStatus": "unverified",
-      "linkUnavailableSince": null,
+      "linkUnavailableSince": "2026-12-21T19:50:37.551Z",
       "lastCatalogReference": "2026-11-02",
       "link": "https://mymobilex.com/all-faqs/"
     },
@@ -1326,18 +1338,22 @@
       "reasonCodes": [
         "published_research_aged",
         "catalog_price_stale",
+        "offer_page_unavailable",
+        "official_evidence_missing",
         "full_terms_not_verified"
       ],
       "reasons": [
         "The dated official publication research is over 21 days old; review the original carrier terms.",
         "The catalog price reference is more than 21 days old; confirm and refresh it.",
+        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
+        "Scoped official price source could not be read. This is not a confirmed price change.",
         "Full offer terms do not have a current independent manual review."
       ],
-      "officialEvidenceState": "headline_matched",
-      "sourceStatus": "source_reachable",
+      "officialEvidenceState": "source_unavailable",
+      "sourceStatus": "source_unavailable",
       "officialResearchState": "aged",
       "manualReviewStatus": "unverified",
-      "linkUnavailableSince": null,
+      "linkUnavailableSince": "2026-12-21T19:50:37.551Z",
       "lastCatalogReference": "2026-11-02",
       "link": "https://mymobilex.com/all-faqs/"
     },
