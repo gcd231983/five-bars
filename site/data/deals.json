@@ -88,8 +88,8 @@
     },
     {
       "name": "Good2Go annual plans",
-      "url": "https://annualplans.good2gomobile.com/home-page",
-      "what": "Official prepaid annual cost and terms"
+      "url": "https://www.good2gomobile.com/shop/plans/new",
+      "what": "Official prepaid plans page (replaces retired annualplans subdomain; client-rendered so automated HTML matching cannot verify annual rates)"
     },
     {
       "name": "H2O Wireless official homepage rates",
@@ -727,7 +727,7 @@
       "maxLines": 1,
       "priceNote": "$5/mo equivalent · $60 annual payment",
       "extra": "$60 paid upfront for 12 months, not $5 billed monthly. Network selection, taxes, renewal pricing and compatibility require confirmation.",
-      "url": "https://annualplans.good2gomobile.com/home-page",
+      "url": "https://www.good2gomobile.com/shop/plans/new",
       "priceSourceDate": "2026-11-02"
     },
     {
@@ -747,7 +747,7 @@
       "maxLines": 1,
       "priceNote": "$10/mo equivalent · $120 annual payment",
       "extra": "$120 due before 12 months of service; the $10 figure is not monthly billing. Network and taxes vary.",
-      "url": "https://annualplans.good2gomobile.com/home-page",
+      "url": "https://www.good2gomobile.com/shop/plans/new",
       "priceSourceDate": "2026-11-02"
     },
     {
@@ -767,7 +767,7 @@
       "maxLines": 1,
       "priceNote": "$20/mo equivalent · $240 annual payment",
       "extra": "$240 due before 12 months of service; the $20 figure is not monthly billing. Network, fees and renewal terms vary.",
-      "url": "https://annualplans.good2gomobile.com/home-page",
+      "url": "https://www.good2gomobile.com/shop/plans/new",
       "priceSourceDate": "2026-11-02"
     },
     {

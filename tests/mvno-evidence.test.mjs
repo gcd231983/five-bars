@@ -121,7 +121,7 @@ test('untrusted, failed or redirected sources never become price evidence',()=>{
  const entries=sources().map(x=>({...x}));
  const fail=entries.find(x=>x.url===MVNO_SOURCES.helium);fail.ok=false;
  const spoof=entries.find(x=>x.url===MVNO_SOURCES.mobilex);spoof.finalUrl='https://mymobilex.com.evil.example/all-faqs/';
- const wrong=entries.find(x=>x.url===MVNO_SOURCES.good2go);wrong.finalUrl='http://annualplans.good2gomobile.com/home-page';
+ const wrong=entries.find(x=>x.url===MVNO_SOURCES.good2go);wrong.finalUrl='http://www.good2gomobile.com/shop/plans/new';
  const spoofH2O=entries.find(x=>x.url===MVNO_SOURCES.h2o);spoofH2O.finalUrl='https://www.h2owireless.com.evil.example/';
  const {report,history}=evaluateMvnoEvidence({
    catalog:fixture(),sources:entries,day:'2026-11-02',checkedAt:'2026-11-02T14:00:00Z'
@@ -184,5 +184,12 @@ test('source allowlist contains only the four scoped official carriers',()=>{
  }
  assert.ok(!Object.values(MVNO_SOURCES).some(u=>u.includes('tello.com')||u.includes('redpocket.com')),
    'blocked carriers cannot be presented as automatically rate-validated');
+ assert.equal(MVNO_SOURCES.good2go,'https://www.good2gomobile.com/shop/plans/new');
  assert.equal(MVNO_SOURCES.h2o,'https://www.h2owireless.com/');
+ const spaShell='<!doctype html><html><head><title>Affordable Prepaid Cell Phone Plans | Good2Go Mobile</title></head><body><app-root></app-root></body></html>';
+ const {report}=run(fixture(),{...mark,good2go:spaShell});
+ for(const id of ['good2go-annual1','good2go-annual3','good2go-annual5']){
+  assert.equal(report.offers[id].state,'not_found');
+  assert.equal(report.offers[id].observedPrice,null);
+ }
 });
