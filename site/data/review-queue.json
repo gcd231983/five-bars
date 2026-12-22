@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21T19:50:37.551Z",
-  "today": "2026-12-21",
+  "generatedAt": "2026-12-22T10:45:12.352Z",
+  "today": "2026-12-22",
   "scope": "Review priorities only. Source reachability and partial price evidence do not verify all carrier terms.",
   "method": "Deterministic dated rules; no AI, no hidden prices, no user tracking, no automated manual verification.",
   "summary": {
-    "offers": 77,
-    "needAttention": 77,
+    "offers": 78,
+    "needAttention": 78,
     "critical": 1,
     "high": 5,
-    "medium": 71,
+    "medium": 72,
     "routine": 0,
-    "withoutCurrentManualReview": 77,
+    "withoutCurrentManualReview": 78,
     "prolongedConditionalPromos": 2,
     "retailerHolds": 3,
     "stockHolds": 6,
@@ -19,10 +19,10 @@
       "publishedMatches": 0,
       "partial": 0,
       "unresearched": 2,
-      "aged": 74,
+      "aged": 75,
       "conflictsOrInvalid": 1
     },
-    "blockedProviders": 12
+    "blockedProviders": 11
   },
   "blockedProviders": [
     {
@@ -80,14 +80,6 @@
         "redpocket-essentials",
         "redpocket-plus",
         "redpocket-premium"
-      ]
-    },
-    {
-      "carrier": "MobileX",
-      "affected": 2,
-      "offerIds": [
-        "mobilex-unlimited10",
-        "mobilex-unlimited30"
       ]
     },
     {
@@ -1192,6 +1184,29 @@
       "link": "https://www.metrobyt-mobile.com/cell-phone/samsung-galaxy-a37-5g"
     },
     {
+      "id": "metro-motog",
+      "carrier": "Metro by T-Mobile",
+      "offer": "Moto G 2026",
+      "kind": "phone",
+      "priority": "medium",
+      "score": 65,
+      "reasonCodes": [
+        "published_research_aged",
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "The dated official publication research is over 21 days old; review the original carrier terms.",
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "aged",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": null,
+      "link": "https://www.metrobyt-mobile.com/cell-phone/motorola-moto-g-2026"
+    },
+    {
       "id": "metro-premium",
       "carrier": "Metro by T-Mobile",
       "offer": "Unlimited Premium 5G Data",
@@ -1309,22 +1324,18 @@
       "reasonCodes": [
         "published_research_aged",
         "catalog_price_stale",
-        "offer_page_unavailable",
-        "official_evidence_missing",
         "full_terms_not_verified"
       ],
       "reasons": [
         "The dated official publication research is over 21 days old; review the original carrier terms.",
         "The catalog price reference is more than 21 days old; confirm and refresh it.",
-        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
-        "Scoped official price source could not be read. This is not a confirmed price change.",
         "Full offer terms do not have a current independent manual review."
       ],
-      "officialEvidenceState": "source_unavailable",
-      "sourceStatus": "source_unavailable",
+      "officialEvidenceState": "headline_matched",
+      "sourceStatus": "source_reachable",
       "officialResearchState": "aged",
       "manualReviewStatus": "unverified",
-      "linkUnavailableSince": "2026-12-21T19:50:37.551Z",
+      "linkUnavailableSince": null,
       "lastCatalogReference": "2026-11-02",
       "link": "https://mymobilex.com/all-faqs/"
     },
@@ -1338,22 +1349,18 @@
       "reasonCodes": [
         "published_research_aged",
         "catalog_price_stale",
-        "offer_page_unavailable",
-        "official_evidence_missing",
         "full_terms_not_verified"
       ],
       "reasons": [
         "The dated official publication research is over 21 days old; review the original carrier terms.",
         "The catalog price reference is more than 21 days old; confirm and refresh it.",
-        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
-        "Scoped official price source could not be read. This is not a confirmed price change.",
         "Full offer terms do not have a current independent manual review."
       ],
-      "officialEvidenceState": "source_unavailable",
-      "sourceStatus": "source_unavailable",
+      "officialEvidenceState": "headline_matched",
+      "sourceStatus": "source_reachable",
       "officialResearchState": "aged",
       "manualReviewStatus": "unverified",
-      "linkUnavailableSince": "2026-12-21T19:50:37.551Z",
+      "linkUnavailableSince": null,
       "lastCatalogReference": "2026-11-02",
       "link": "https://mymobilex.com/all-faqs/"
     },

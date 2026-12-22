@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21T19:50:37.551Z",
+  "generatedAt": "2026-12-22T10:45:12.352Z",
   "scope": "Official plan headline price and billing term ONLY; no taxes, renewal, eligibility or checkout confirmation.",
   "method": "Strict exact featured plan-card or plan-FAQ extraction from allowlisted official carrier pages; no AI and no automatic catalog rate edits.",
   "summary": {
     "plansChecked": 9,
-    "headlineMatches": 2,
+    "headlineMatches": 4,
     "priceMismatches": 0,
     "unresolvedMismatches": 0,
     "missingOrAmbiguous": 0,
-    "sourceUnavailable": 7,
-    "observationsRecorded": 2,
-    "needReview": 7
+    "sourceUnavailable": 5,
+    "observationsRecorded": 4,
+    "needReview": 5
   },
   "offers": {
     "helium-air": {
       "state": "headline_matched",
       "scope": "official_plan_rate_and_billing_term_headline",
-      "checkedAt": "2026-12-21T19:50:37.551Z",
+      "checkedAt": "2026-12-22T10:45:12.352Z",
       "sourceUrl": "https://support.hellohelium.com/en/articles/17734883-plans-pricing",
       "carrier": "Helium Mobile",
       "plan": "Air 10GB",
@@ -33,7 +33,7 @@
     "helium-infinity": {
       "state": "headline_matched",
       "scope": "official_plan_rate_and_billing_term_headline",
-      "checkedAt": "2026-12-21T19:50:37.551Z",
+      "checkedAt": "2026-12-22T10:45:12.352Z",
       "sourceUrl": "https://support.hellohelium.com/en/articles/17734883-plans-pricing",
       "carrier": "Helium Mobile",
       "plan": "Infinity Unlimited (36GB high-speed)",
@@ -47,41 +47,41 @@
       "note": "Official carrier page matches the advertised plan rate and billing term only. Taxes, checkout, and full terms NOT verified."
     },
     "mobilex-unlimited10": {
-      "state": "source_unavailable",
+      "state": "headline_matched",
       "scope": "official_plan_rate_and_billing_term_headline",
-      "checkedAt": "2026-12-21T19:50:37.551Z",
+      "checkedAt": "2026-12-22T10:45:12.352Z",
       "sourceUrl": "https://mymobilex.com/all-faqs/",
       "carrier": "MobileX",
       "plan": "Unlimited 10 (10GB high-speed)",
       "catalogPrice": 14.88,
       "catalogUpfront": null,
       "billingMonths": 1,
-      "observedPrice": null,
+      "observedPrice": 14.88,
       "observedUpfront": null,
-      "evidenceDigest": null,
+      "evidenceDigest": "2968096b5047ee129dbd",
       "fullTermsVerified": false,
-      "note": "Official carrier page blocked or failed; no current price validation available."
+      "note": "Official carrier page matches the advertised plan rate and billing term only. Taxes, checkout, and full terms NOT verified."
     },
     "mobilex-unlimited30": {
-      "state": "source_unavailable",
+      "state": "headline_matched",
       "scope": "official_plan_rate_and_billing_term_headline",
-      "checkedAt": "2026-12-21T19:50:37.551Z",
+      "checkedAt": "2026-12-22T10:45:12.352Z",
       "sourceUrl": "https://mymobilex.com/all-faqs/",
       "carrier": "MobileX",
       "plan": "Unlimited 30 (30GB high-speed)",
       "catalogPrice": 24.88,
       "catalogUpfront": null,
       "billingMonths": 1,
-      "observedPrice": null,
+      "observedPrice": 24.88,
       "observedUpfront": null,
-      "evidenceDigest": null,
+      "evidenceDigest": "0b93fe24e947f5795b31",
       "fullTermsVerified": false,
-      "note": "Official carrier page blocked or failed; no current price validation available."
+      "note": "Official carrier page matches the advertised plan rate and billing term only. Taxes, checkout, and full terms NOT verified."
     },
     "good2go-annual1": {
       "state": "source_unavailable",
       "scope": "official_plan_rate_and_billing_term_headline",
-      "checkedAt": "2026-12-21T19:50:37.551Z",
+      "checkedAt": "2026-12-22T10:45:12.352Z",
       "sourceUrl": "https://annualplans.good2gomobile.com/home-page",
       "carrier": "Good2Go Mobile",
       "plan": "Annual 1GB (pay $60 upfront)",
@@ -97,7 +97,7 @@
     "good2go-annual3": {
       "state": "source_unavailable",
       "scope": "official_plan_rate_and_billing_term_headline",
-      "checkedAt": "2026-12-21T19:50:37.551Z",
+      "checkedAt": "2026-12-22T10:45:12.352Z",
       "sourceUrl": "https://annualplans.good2gomobile.com/home-page",
       "carrier": "Good2Go Mobile",
       "plan": "Annual 3GB (pay $120 upfront)",
@@ -113,7 +113,7 @@
     "good2go-annual5": {
       "state": "source_unavailable",
       "scope": "official_plan_rate_and_billing_term_headline",
-      "checkedAt": "2026-12-21T19:50:37.551Z",
+      "checkedAt": "2026-12-22T10:45:12.352Z",
       "sourceUrl": "https://annualplans.good2gomobile.com/home-page",
       "carrier": "Good2Go Mobile",
       "plan": "Annual 5GB (pay $240 upfront)",
@@ -129,7 +129,7 @@
     "h2o-10gb": {
       "state": "source_unavailable",
       "scope": "official_plan_rate_and_billing_term_headline",
-      "checkedAt": "2026-12-21T19:50:37.551Z",
+      "checkedAt": "2026-12-22T10:45:12.352Z",
       "sourceUrl": "https://www.h2owireless.com/",
       "carrier": "H2O Wireless",
       "plan": "10GB Monthly",
@@ -145,7 +145,7 @@
     "h2o-unlimited": {
       "state": "source_unavailable",
       "scope": "official_plan_rate_and_billing_term_headline",
-      "checkedAt": "2026-12-21T19:50:37.551Z",
+      "checkedAt": "2026-12-22T10:45:12.352Z",
       "sourceUrl": "https://www.h2owireless.com/",
       "carrier": "H2O Wireless",
       "plan": "Unlimited (30GB high-speed)",
@@ -160,26 +160,6 @@
     }
   },
   "alerts": [
-    {
-      "id": "mobilex-unlimited10",
-      "type": "mvno_price_source_unavailable",
-      "reason": "Official carrier page blocked or failed; no current price validation available.",
-      "currentPrice": 14.88,
-      "observedPrice": null,
-      "currentUpfront": null,
-      "observedUpfront": null,
-      "source": "https://mymobilex.com/all-faqs/"
-    },
-    {
-      "id": "mobilex-unlimited30",
-      "type": "mvno_price_source_unavailable",
-      "reason": "Official carrier page blocked or failed; no current price validation available.",
-      "currentPrice": 24.88,
-      "observedPrice": null,
-      "currentUpfront": null,
-      "observedUpfront": null,
-      "source": "https://mymobilex.com/all-faqs/"
-    },
     {
       "id": "good2go-annual1",
       "type": "mvno_price_source_unavailable",
