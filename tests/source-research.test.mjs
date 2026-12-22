@@ -468,3 +468,21 @@ test('documented expired devices leave active catalog and report without breakin
  assert.ok(!build({catalog:reduced,research:evidence,today:after}).offers.some(x=>x.id===id));
  assert.doesNotMatch(renderResearchPage({catalog:reduced,ledger,research:evidence,today:after}),/data-offer-id="metro-expiry-fixture"/);
 });
+
+test('Metro extension survives the historical cutoff without claiming checkout or an inferred new date',()=>{
+ const id='metro-motog',offer=catalog.phones.find(p=>p.id===id),record=rawResearch.records[id];
+ if(!offer){ // A future documented expiry should not break the suite.
+  assert.ok(record?.publishedEndDate);
+  return;
+ }
+ if(record.publishedEndDate){ // Future dated replacement terms validate normally.
+  assert.equal(offer.ends,record.publishedEndDate);
+  return;
+ }
+ assert.equal(offer.ends,undefined);
+ assert.ok(expireKnownOffers(catalog,'2026-12-08').next.phones.some(p=>p.id===id));
+ assert.equal(publishedPriceRecheck(offer,record,'2026-12-08')?.observedOn,'2026-12-07');
+ const row=build({today:'2026-12-08'}).offers.find(x=>x.id===id);
+ assert.equal(row.manualReview,'unverified');
+ assert.match(offer.note,/Up to two lines.*180 days.*Checkout and stock are unverified/);
+});

@@ -151,6 +151,8 @@ function validate(d, prev) {
       errs.push(at + ': unknown lock timing requires lockUnknown=true and lock=0');
     if (p.listingHold!=null && (typeof p.listingHold!=='string'||p.listingHold.length<30))
       errs.push(at + ': listingHold requires a documented editorial hold reason');
+    if (p.guideTerms!==undefined && (typeof p.guideTerms!=='string' || !p.guideTerms.trim() || p.guideTerms.length>240))
+      errs.push(at + ': guideTerms must be a short published offer qualification');
     if (p.grossRetailPrice!=null && (!p.postpaid||!isNum(p.grossRetailPrice,0,5000)))
       errs.push(at + ': grossRetailPrice must be nonnegative financed handset retail amount');
     if (p.financingMonths!=null && (!p.postpaid||!Number.isInteger(p.financingMonths)||p.financingMonths<1||p.financingMonths>48))

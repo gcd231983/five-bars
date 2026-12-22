@@ -1447,28 +1447,27 @@
       "sources": [
         {
           "url": "https://www.metrobyt-mobile.com/deals/free-phones",
-          "supports": "Metro explicitly names the Moto G 2026, both service price paths, eligibility and its seasonal offer deadline."
+          "supports": "Metro identifies the Moto G 2026, the two service price paths, eligibility, and the extension with a two-line limit."
         }
       ],
       "supportedFacts": [
         "$0 device after instant discount with eligible transfer on Metro’s $40 Period plan, plus applicable device sales tax.",
         "The first service payment is $40 on the selected plan. The new-number plan has different upfront and AutoPay rates.",
-        "The carrier advertises the device offer through December 7, 2026 at 11:59 p.m. Central while supplies last."
+        "The original holiday placement listed December 7, 2026 at 11:59 p.m. Central. On December 7 Metro explicitly marked the offer extended, while supplies last, with a two-line limit and no new published end date."
       ],
       "unresolved": [
         "Verify eligible port, prior-carrier restrictions, stock, taxes, first payment and unlock terms before purchasing.",
-        "Carrier availability can end before the published deadline if supplies run out.",
-        "Confirm initial checkout charges and local taxes."
+        "The $40 Period scenario excludes Metro or T-Mobile customers in the last 180 days. Confirm exact availability and any later cutoff.",
+        "Confirm device tax and any shop charges; the device page says a $25 in-store activation fee may apply."
       ],
       "observedOn": "2026-11-23",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-07",
         "sourceUrl": "https://www.metrobyt-mobile.com/deals/free-phones",
         "price": 0,
         "planPrice": 40,
         "firstMonthPrice": 40
-      },
-      "publishedEndDate": "2026-12-07"
+      }
     },
     "boost-16e": {
       "kind": "phone",
