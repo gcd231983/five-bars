@@ -164,6 +164,34 @@ export async function fetchPublicResponse(url,{fetcher=fetch,headers={},signal,m
   return {response:null,error:'Too many redirects'};
 }
 
+// Read response body up to maxBytes. When stopAtMax is true (reachability-only
+// offer link checks), stop and cancel the stream once enough prefix HTML has
+// been collected instead of treating oversized carrier pages as unreachable.
+export async function readBoundedHtml(response,{maxBytes=1_500_000,stopAtMax=false}={}){
+  const reader=response.body?.getReader?.();
+  if(!reader)throw new Error('Empty response');
+  const chunks=[];
+  let size=0;
+  try{
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      const chunk=Buffer.from(value);
+      size+=chunk.length;
+      if(size>maxBytes){
+        if(stopAtMax){
+          const keep=maxBytes-(size-chunk.length);
+          if(keep>0)chunks.push(chunk.subarray(0,keep));
+          break;
+        }
+        throw new Error('Page exceeded 1.5 MB safety limit');
+      }
+      chunks.push(chunk);
+    }
+  }finally{await reader.cancel().catch(()=>{});}
+  return Buffer.concat(chunks).toString('utf8');
+}
+
 export function safeSourceUrl(url) {
   try {
     const u = new URL(url);

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
-  isExpired, expireKnownOffers, phoneCosts,
+  isExpired, expireKnownOffers, phoneCosts, readBoundedHtml,
   parseBoostCandidates, reviewBoostCandidates, offerDiff, safeSourceUrl,
 } from '../scripts/auto-core.mjs';
 
@@ -243,4 +243,28 @@ test('only public HTTPS source URLs are accepted', () => {
   assert.equal(safeSourceUrl('http://example.com'), false);
   assert.equal(safeSourceUrl('https://127.0.0.1/'), false);
   assert.equal(safeSourceUrl('https://user:pass@example.com'), false);
+});
+
+test('readBoundedHtml rejects oversized parsed sources but reads a bounded prefix for reachability', async () => {
+  const makeResponse = (chunks, onCancel = () => {}) => ({
+    body: new ReadableStream({
+      start(controller) {
+        for (const chunk of chunks) controller.enqueue(Buffer.from(chunk));
+        controller.close();
+      },
+      cancel: onCancel,
+    }),
+  });
+  await assert.rejects(
+    readBoundedHtml(makeResponse(['<html>', 'a'.repeat(200), '</html>']), { maxBytes: 100 }),
+    /1\.5 MB safety limit/
+  );
+  let cancelled = false;
+  const html = await readBoundedHtml(
+    makeResponse(['<html><title>Google Fi Wireless</title>', 'b'.repeat(200), '</html>'], () => { cancelled = true; }),
+    { maxBytes: 64, stopAtMax: true }
+  );
+  assert.equal(Buffer.byteLength(html), 64);
+  assert.match(html, /Google Fi Wireless/);
+  assert.equal(cancelled, true);
 });
