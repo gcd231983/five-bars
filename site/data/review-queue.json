@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-25T00:53:31.432Z",
+  "generatedAt": "2026-12-25T01:00:19.908Z",
   "today": "2026-12-24",
   "scope": "Review priorities only. Source reachability and partial price evidence do not verify all carrier terms.",
   "method": "Deterministic dated rules; no AI, no hidden prices, no user tracking, no automated manual verification.",
@@ -22,7 +22,7 @@
       "aged": 75,
       "conflictsOrInvalid": 1
     },
-    "blockedProviders": 8
+    "blockedProviders": 7
   },
   "blockedProviders": [
     {
@@ -53,15 +53,6 @@
         "usm-starter",
         "usm-light",
         "usm-p11"
-      ]
-    },
-    {
-      "carrier": "Good2Go Mobile",
-      "affected": 3,
-      "offerIds": [
-        "good2go-annual1",
-        "good2go-annual3",
-        "good2go-annual5"
       ]
     },
     {
@@ -794,24 +785,22 @@
       "reasonCodes": [
         "published_research_aged",
         "catalog_price_stale",
-        "offer_page_unavailable",
         "official_evidence_missing",
         "full_terms_not_verified"
       ],
       "reasons": [
         "The dated official publication research is over 21 days old; review the original carrier terms.",
         "The catalog price reference is more than 21 days old; confirm and refresh it.",
-        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
-        "Scoped official price source could not be read. This is not a confirmed price change.",
+        "Expected official plan price wording was not found; verify directly.",
         "Full offer terms do not have a current independent manual review."
       ],
-      "officialEvidenceState": "source_unavailable",
-      "sourceStatus": "source_unavailable",
+      "officialEvidenceState": "not_found",
+      "sourceStatus": "source_reachable",
       "officialResearchState": "aged",
       "manualReviewStatus": "unverified",
-      "linkUnavailableSince": "2026-11-26T19:41:41.753Z",
+      "linkUnavailableSince": null,
       "lastCatalogReference": "2026-11-02",
-      "link": "https://annualplans.good2gomobile.com/home-page"
+      "link": "https://www.good2gomobile.com/shop/plans/new"
     },
     {
       "id": "good2go-annual3",
@@ -823,24 +812,22 @@
       "reasonCodes": [
         "published_research_aged",
         "catalog_price_stale",
-        "offer_page_unavailable",
         "official_evidence_missing",
         "full_terms_not_verified"
       ],
       "reasons": [
         "The dated official publication research is over 21 days old; review the original carrier terms.",
         "The catalog price reference is more than 21 days old; confirm and refresh it.",
-        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
-        "Scoped official price source could not be read. This is not a confirmed price change.",
+        "Expected official plan price wording was not found; verify directly.",
         "Full offer terms do not have a current independent manual review."
       ],
-      "officialEvidenceState": "source_unavailable",
-      "sourceStatus": "source_unavailable",
+      "officialEvidenceState": "not_found",
+      "sourceStatus": "source_reachable",
       "officialResearchState": "aged",
       "manualReviewStatus": "unverified",
-      "linkUnavailableSince": "2026-11-26T19:41:41.753Z",
+      "linkUnavailableSince": null,
       "lastCatalogReference": "2026-11-02",
-      "link": "https://annualplans.good2gomobile.com/home-page"
+      "link": "https://www.good2gomobile.com/shop/plans/new"
     },
     {
       "id": "good2go-annual5",
@@ -852,24 +839,22 @@
       "reasonCodes": [
         "published_research_aged",
         "catalog_price_stale",
-        "offer_page_unavailable",
         "official_evidence_missing",
         "full_terms_not_verified"
       ],
       "reasons": [
         "The dated official publication research is over 21 days old; review the original carrier terms.",
         "The catalog price reference is more than 21 days old; confirm and refresh it.",
-        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
-        "Scoped official price source could not be read. This is not a confirmed price change.",
+        "Expected official plan price wording was not found; verify directly.",
         "Full offer terms do not have a current independent manual review."
       ],
-      "officialEvidenceState": "source_unavailable",
-      "sourceStatus": "source_unavailable",
+      "officialEvidenceState": "not_found",
+      "sourceStatus": "source_reachable",
       "officialResearchState": "aged",
       "manualReviewStatus": "unverified",
-      "linkUnavailableSince": "2026-11-26T19:41:41.753Z",
+      "linkUnavailableSince": null,
       "lastCatalogReference": "2026-11-02",
-      "link": "https://annualplans.good2gomobile.com/home-page"
+      "link": "https://www.good2gomobile.com/shop/plans/new"
     },
     {
       "id": "fi",
