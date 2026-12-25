@@ -10,7 +10,7 @@ import { buildReviewQueue } from './review-queue.mjs';
 import { buildAlertFeed } from './alert-engine.mjs';
 import { withSourceHistory, withOfferLinkHistory, persistentSourceFailures } from './source-health.mjs';
 import {
-  easternDate, expireKnownOffers, offerDiff,
+  easternDate, expireKnownOffers, offerDiff, readBoundedHtml,
   parseBoostCandidates, reviewBoostCandidates, safeSourceUrl, fetchPublicResponse, visiblePromoCandidates,
 } from './auto-core.mjs';
 
@@ -30,6 +30,7 @@ const dryRun = process.argv.includes('--dry-run');
 const concurrency = 5;
 const requestTimeoutMs = 12000;
 const maxBytes = 1_500_000;
+const reachabilityMaxBytes = 131_072;
 const BOOST_URL = BOOST_SOURCE;
 
 async function json(url, fallback = null) {
@@ -41,7 +42,7 @@ async function writeJson(url, data) {
   await rename(temp, url);
 }
 
-async function download(url) {
+async function download(url, { reachabilityOnly = false } = {}) {
   if (!safeSourceUrl(url)) return { ok: false, error: 'Non-public or invalid HTTPS URL' };
   try {
     const received = await fetchPublicResponse(url,{
@@ -61,21 +62,10 @@ async function download(url) {
     if (contentType && !/(text\/|html|xml)/i.test(contentType)) {
       return { ok: false, error: 'Source did not return text or HTML' };
     }
-    const chunks = [];
-    let size = 0;
-    const reader = r.body?.getReader();
-    if (!reader) return { ok: false, error: 'Empty response' };
-    try {
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        size += value.length;
-        if (size > maxBytes) throw new Error('Page exceeded 1.5 MB safety limit');
-        chunks.push(value);
-      }
-    } finally { await reader.cancel().catch(() => {}); }
-    const bytes = Buffer.concat(chunks);
-    const html = bytes.toString('utf8');
+    const html = await readBoundedHtml(r, {
+      maxBytes: reachabilityOnly ? reachabilityMaxBytes : maxBytes,
+      stopAtMax: reachabilityOnly,
+    });
     if (html.trim().length < 100) return { ok: false, error: 'Page too short to verify' };
     if (/<title>\s*(?:access denied|just a moment|attention required|captcha)/i.test(html)) {
       return { ok: false, error: 'Source blocked automated access' };
@@ -180,7 +170,7 @@ alerts.push(...mvnoEvidence.alerts);
 // price, promotion, or activation condition still exists.
 const allOffers = [...next.plans, ...next.phones];
 const urlList = [...new Set(allOffers.map(p => p.url).filter(safeSourceUrl))];
-const scannedLinks = await mapped(urlList, async url => ({ url, ...(await download(url)) }));
+const scannedLinks = await mapped(urlList, async url => ({ url, ...(await download(url, { reachabilityOnly: true })) }));
 const linkMap = new Map(scannedLinks.map(({ url, ok, status, error }) => [url, { ok, status, error }]));
 const offerStatuses = {};
 for (const offer of allOffers) {

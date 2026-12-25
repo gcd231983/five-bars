@@ -106,20 +106,28 @@ test('carrier pages escape catalog text and link to official sources',()=>{
  assert.throws(()=>renderCarrierPage('Not A Carrier',data,fixed),/No catalog plans/);
 });
 
-
-test('published handset expiry removes the offer from guide and carrier pages after its last day',()=>{
- const id='handset-expiry-static-fixture',carrier='Metro by T-Mobile';
- const name='Test handset expiry SKU';
- const phone={...data.catalog.phones.find(x=>x.id==='metro-a17'),id,phone:name,ends:'2026-12-07'};
- const active={...data,catalog:{...data.catalog,phones:[...data.catalog.phones,phone]}};
- const pages=today=>[
-  renderSeoGuide(guide('free-phone-deals'),active,{today}),
-  renderCarrierPage(carrier,active,{today})
- ];
- assert.ok(pages('2026-12-07').every(html=>html.includes(name)));
- assert.ok(pages('2026-12-08').every(html=>!html.includes(name)));
- const schema=[...pages('2026-12-08')[0].matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+test('dated handset expiry clears static guide rows and ItemList, while undated terms stay visible',()=>{
+ const id='metro-expiry-static-fixture',carrier='Metro by T-Mobile';
+ const name='Test Moto G expiry SKU';
+ const phone={...data.catalog.phones.find(x=>x.id==='metro-a17'),id,phone:name,
+  ends:'2026-12-07',guideTerms:'Up to two lines while supplies last; verify fees.'};
+ const siteFor=offer=>({...data,catalog:{...data.catalog,phones:[...data.catalog.phones,offer]}});
+ function pages(offer,today){
+  const mock=siteFor(offer);
+  return [
+   renderSeoGuide(guide('free-phone-deals'),mock,{today}),
+   renderCarrierPage(carrier,mock,{today})
+  ];
+ }
+ for(const html of pages(phone,'2026-12-07'))assert.match(html,/Test Moto G expiry SKU/);
+ const expiredPages=pages(phone,'2026-12-08');
+ for(const html of expiredPages)assert.doesNotMatch(html,/Test Moto G expiry SKU/);
+ const schema=[...expiredPages[0].matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
    .map(match=>JSON.parse(match[1])).find(row=>row['@type']==='ItemList');
  assert.ok(schema && schema.itemListElement.length>0);
  assert.ok(!JSON.stringify(schema).includes(name));
+ for(const html of pages({...phone,ends:undefined},'2026-12-08')){
+  assert.match(html,/Test Moto G expiry SKU/);
+  assert.match(html,/Up to two lines while supplies last; verify fees/);
+ }
 });

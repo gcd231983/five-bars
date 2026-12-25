@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-24",
   "scope": "Repository-derived evidence only; no independently certified shopping cart, tax quotation, traffic, legal approval or paid partnerships.",
   "technicalStage": "public_beta_engineering",
   "commercialStage": "blocked_pending_external_evidence",
   "source": {
-    "total": 77,
-    "researched": 75,
+    "total": 78,
+    "researched": 76,
     "matched": 0,
     "partial": 0,
     "unresearched": 2,
@@ -16,13 +16,13 @@
   },
   "checkout": {
     "reviewed": 0,
-    "unverified": 77,
+    "unverified": 78,
     "coveragePercent": 0,
     "note": "Human checkout evidence is valid only for a documented customer scenario and expires or invalidates after material changes."
   },
   "automation": {
-    "lastScan": "2026-12-21T19:50:37.551Z",
-    "scanAgeDays": 1,
+    "lastScan": "2026-12-24T17:19:09.004Z",
+    "scanAgeDays": 0,
     "scanStatus": "recent",
     "note": "Automated source reachability and partial headline matching never establish full checkout terms."
   },

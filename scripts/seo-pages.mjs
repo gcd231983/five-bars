@@ -125,6 +125,7 @@ function phoneConditions(phone){
  if(Number(phone.stay)>0)out.push('Keep service '+phone.stay+' months');
  if(Number(phone.lock)>0)out.push(phone.lock>=12?'Locked to carrier '+phone.lock+' months':'Unlocks after about '+(phone.lock*30)+' days');
  else out.push('Unlock terms: check carrier');
+ if(typeof phone.guideTerms==='string'&&phone.guideTerms.trim())out.push(phone.guideTerms.trim());
  return out;
 }
 export function phoneFacts(phone){
