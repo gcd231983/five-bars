@@ -3,10 +3,13 @@
 // Tello, H2O and Red Pocket currently block automated access; never bypass it.
 import {createHash} from 'node:crypto';
 
+// annualplans.good2gomobile.com/home-page returned 404 starting 2026-11-26;
+// www.good2gomobile.com/shop/plans/new is live (200) but client-rendered, so
+// static HTML parsing honestly reports not_found rather than fabricating matches.
 export const MVNO_SOURCES = Object.freeze({
   helium: 'https://support.hellohelium.com/en/articles/17734883-plans-pricing',
   mobilex: 'https://mymobilex.com/all-faqs/',
-  good2go: 'https://annualplans.good2gomobile.com/home-page',
+  good2go: 'https://www.good2gomobile.com/shop/plans/new',
   h2o: 'https://www.h2owireless.com/',
 });
 
