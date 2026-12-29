@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-28T20:51:45.608Z",
-  "today": "2026-12-28",
+  "generatedAt": "2026-12-29T18:07:11.883Z",
+  "today": "2026-12-29",
   "scope": "Review priorities only. Source reachability and partial price evidence do not verify all carrier terms.",
   "method": "Deterministic dated rules; no AI, no hidden prices, no user tracking, no automated manual verification.",
   "summary": {
@@ -22,7 +22,7 @@
       "aged": 75,
       "conflictsOrInvalid": 1
     },
-    "blockedProviders": 7
+    "blockedProviders": 8
   },
   "blockedProviders": [
     {
@@ -79,6 +79,13 @@
       "offerIds": [
         "ultra",
         "ultra-4"
+      ]
+    },
+    {
+      "carrier": "AT&T Prepaid",
+      "affected": 1,
+      "offerIds": [
+        "att-pre-motog"
       ]
     },
     {
@@ -285,18 +292,20 @@
       "reasonCodes": [
         "published_research_aged",
         "catalog_price_stale",
+        "offer_page_unavailable",
         "full_terms_not_verified"
       ],
       "reasons": [
         "The dated official publication research is over 21 days old; review the original carrier terms.",
         "The catalog price reference is more than 21 days old; confirm and refresh it.",
+        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
         "Full offer terms do not have a current independent manual review."
       ],
       "officialEvidenceState": null,
-      "sourceStatus": "source_reachable",
+      "sourceStatus": "source_unavailable",
       "officialResearchState": "aged",
       "manualReviewStatus": "unverified",
-      "linkUnavailableSince": null,
+      "linkUnavailableSince": "2026-12-29T18:07:11.883Z",
       "lastCatalogReference": "2026-11-23",
       "link": "https://www.att.com/buy/prepaid-phones/motorola-moto-g-2026-prepaid.html"
     },
