@@ -131,6 +131,7 @@ function statusNode(offer) {
     manual.title='A person checked one specific checkout for this offer. Your own price can still differ.';
     wrapper.append(manual);
   }
+  if(s.status==='changed'||s.status==='stale')warn(s.label,'The offer changed after a person last reviewed it.');
   if(offer.listingHold)warn('Store price under review','We could not confirm the store price or the plan it needs.');
   if(offer.availability==='out_of_stock')warn('Out of stock as of '+(shortDay(offer.availabilityObservedOn)||'last check'),
     'The carrier showed this phone as out of stock when we last checked.');
@@ -151,7 +152,7 @@ function statusNode(offer) {
       status==='aged'?'Last checked '+(day||'a while ago'):
       status==='published_partial'?'Plan price not published':
       'Checked on carrier site '+(day||'');
-    const cls=status==='conflict'||status==='invalid'?'fb-evidence-warning':status==='aged'?'fb-evidence-neutral':'fb-evidence-match';
+    const cls=status==='conflict'||status==='invalid'?'fb-evidence-warning':status==='published_match'?'fb-evidence-match':'fb-evidence-neutral';
     const link=element('a',label,'fb-status fb-source-line '+cls);
     link.href='source-research.html#research-'+encodeURIComponent(offer.id);
     link.title='See the carrier page this price came from. Always confirm the final price at checkout.';

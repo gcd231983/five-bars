@@ -1119,7 +1119,7 @@ function planCalc(p){
   const m = live ? Math.min(promo.months, 12) : 0;
   const year1 = live ? promoPrice*m + reg*(12-m) : reg*12;
   const annualPrepaid = p.billingMonths===12 && Number.isFinite(p.billingUpfront) && p.billingUpfront>0 && L===1;
-  const firstMonthAdjusted=!annualPrepaid && L===1 && Number.isFinite(p.firstMonthPrice) && p.firstMonthPrice>=0;
+  const firstMonthAdjusted=!annualPrepaid && L===1 && !live && Number.isFinite(p.firstMonthPrice) && p.firstMonthPrice>=0;
   const firstMonthDue=firstMonthAdjusted?p.firstMonthPrice:(live?promoPrice:reg);
   const year=annualPrepaid?p.billingUpfront:year1*L+(firstMonthAdjusted?firstMonthDue-(live?promoPrice:reg):0)+knownMonthlyFee*12+knownActivationFee;
   const vals = p.family ? Object.values(p.family) : [];

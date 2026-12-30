@@ -693,12 +693,12 @@
         }
       ],
       "supportedFacts": [
-        "Selected $0 Galaxy A17 offer requires a new-line number transfer and Supreme Unlimited service",
+        "Selected $0 Galaxy A17 offer requires activating a new line on Supreme Unlimited; Cricket no longer lists a number transfer as required (Dec 30, 2026)",
         "Carrier states first service month and applicable tax are due at sale",
         "Broad catalog titles may differ from the more specific device selection"
       ],
       "unresolved": [
-        "Verify customer/new-line transfer eligibility and stock",
+        "Verify new-line eligibility and stock",
         "Confirm tax, activation and actual checkout amount",
         "Confirm unlock policy and any switch restrictions"
       ],
@@ -718,14 +718,13 @@
         }
       ],
       "supportedFacts": [
-        "Published online Google Pixel 10a headline is $49.99 conditional on a $60 Unlimited Premium plan and number transfer",
-        "Selected online headline does not itself establish the first checkout bill, future-service commitment or unlock eligibility",
+        "Boost’s deals page lists the Google Pixel 10a free online with a number transfer and 2 months of the $60/mo Unlimited Premium plan (Dec 30, 2026).",
         "Service is $60/mo with AutoPay or $65/mo without it; default estimates use the latter."
       ],
       "unresolved": [
-        "Check if the $49.99 online selection and required $60 plan are available to this customer and ZIP code",
-        "Verify taxes, activation and any prepaid months actually collected online versus separate in-store offers",
-        "Confirm device locking, service-change restrictions, any retail-price clawback and full checkout total"
+        "Check that the online offer and required plan are available for this customer and ZIP code",
+        "Verify taxes, activation and the two prepaid service months collected at checkout",
+        "Confirm device locking, service-change restrictions and full checkout total"
       ],
       "observedOn": "2026-12-30",
       "publishedUndiscountedPlanPrice": 65,
@@ -1176,7 +1175,7 @@
         }
       ],
       "supportedFacts": [
-        "Metro Premium 5G single-line service is $65 first month, then $60 with eligible AutoPay.",
+        "Metro Premium 5G single-line service is $60 first month, then $55 with eligible AutoPay ($60 without), per Metro’s plans page on Dec 30, 2026.",
         "This plan advertises 25GB mobile hotspot, taxes included and additional qualifying benefits."
       ],
       "unresolved": [
@@ -1492,13 +1491,12 @@
         }
       ],
       "supportedFacts": [
-        "$0 device after instant discount with eligible transfer on Metro’s $40 Period plan, plus applicable device sales tax.",
-        "The first service payment is $40 on the selected plan. The new-number plan has different upfront and AutoPay rates.",
-        "The original holiday placement listed December 7, 2026 at 11:59 p.m. Central. On December 7 Metro explicitly marked the offer extended, while supplies last, with a two-line limit and no new published end date."
+        "$0 Moto G 2026 with an eligible number transfer on Metro’s $55/mo AutoPay unlimited plan, plus device sales tax (Metro free-phones page, Dec 30, 2026).",
+        "The first service payment is $60; the plan is $60/mo without AutoPay. A new-number option uses a $50 AutoPay plan and is not counted here."
       ],
       "unresolved": [
         "Verify eligible port, prior-carrier restrictions, stock, taxes, first payment and unlock terms before purchasing.",
-        "The $40 Period scenario excludes Metro or T-Mobile customers in the last 180 days. Confirm exact availability and any later cutoff.",
+        "Confirm any line limit or prior-customer restriction for the current offer at checkout.",
         "Confirm device tax and any shop charges; the device page says a $25 in-store activation fee may apply."
       ],
       "observedOn": "2026-12-30",
@@ -1865,11 +1863,11 @@
         }
       ],
       "supportedFacts": [
-        "Selected handset price is $0.00 when switching with the required Total MAX 5G plan.",
-        "The selected offer requires 1 service month(s); the regular service reference is $55/month. Optional AutoPay savings are not assumed."
+        "Total lists the Moto G Stylus 5G 2025 at $0.00 with purchase and activation of the Total MAX 5G plan (Dec 30, 2026).",
+        "The offer now requires 3 service months; the regular service reference is $55/month. Optional AutoPay savings are not assumed."
       ],
       "unresolved": [
-        "Confirm the selected customer and number-transfer eligibility at checkout.",
+        "Confirm whether a number transfer is still required and the customer eligibility at checkout.",
         "Confirm device taxes, activation, shipping and other mandatory charges.",
         "Confirm live inventory, renewal terms, unlock policy and early-exit consequences."
       ],
@@ -2332,8 +2330,8 @@
         }
       ],
       "supportedFacts": [
-        "Exact base Google Pixel 11 product publication advertises $539 with a newly purchased annual plan or $624 without.",
-        "The page selects a locked device configuration. Exact lock duration and annual service amount remain unresolved."
+        "US Mobile’s Pixel 11 product page lists $399 with a new 12- or 18-month plan, or $499 without a plan (Dec 30, 2026).",
+        "The page selects a locked device configuration. Exact lock duration and the plan amount remain unresolved."
       ],
       "unresolved": [
         "Verify current eligible new annual-plan selection and exact annual service prepayment, not an expired code.",

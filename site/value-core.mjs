@@ -192,7 +192,9 @@ export function planCost(plan, count = 1, options = {}) {
   const regularMonthTotal=regular*lines+knownMonthlyFeeTotal;
   const annual = plan.billingMonths===12 && Number.isFinite(plan.billingUpfront) && plan.billingUpfront>0 && lines===1;
   // A documented first month is charged once, not as a recurring monthly rate.
-  const firstMonthAdjusted=!annual && lines===1 && Number.isFinite(plan.firstMonthPrice) && plan.firstMonthPrice>=0;
+  // An active intro promotion already sets month one, so it wins over the
+  // standard first-month bill (e.g. Metro's $15 intro vs its $30 first month).
+  const firstMonthAdjusted=!annual && lines===1 && introMonths===0 && Number.isFinite(plan.firstMonthPrice) && plan.firstMonthPrice>=0;
   const firstMonthDue=firstMonthAdjusted?plan.firstMonthPrice:discounted;
   const year=annual?plan.billingUpfront:(discounted*introMonths+regular*(12-introMonths))*lines+
     (firstMonthAdjusted?firstMonthDue-discounted:0)+knownMonthlyFeeTotal*12+knownActivationFeeTotal;

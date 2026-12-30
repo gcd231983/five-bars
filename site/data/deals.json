@@ -320,7 +320,7 @@
       "pri": null,
       "hot": "25GB hotspot per line",
       "video": null,
-      "extra": "Premium 5G single-line rate. Carrier advertises 25GB hotspot and taxes/fees included. Family offers vary; confirm separate multi-line checkout totals. With AutoPay unconfirmed, Five Bars defaults to the documented $65 recurring service rate; the lower rate appears only after the shopper confirms qualifying AutoPay enrollment.",
+      "extra": "Premium 5G single-line rate. Carrier advertises 25GB hotspot and taxes/fees included. Family offers vary; confirm separate multi-line checkout totals. With AutoPay unconfirmed, Five Bars uses the $60 rate; the $55 rate appears after you confirm AutoPay.",
       "url": "https://www.metrobyt-mobile.com/phone-plans",
       "firstMonthPrice": 60,
       "maxLines": 1,
@@ -845,7 +845,7 @@
       "lock": 12,
       "url": "https://www.metrobyt-mobile.com/cell-phone/motorola-moto-g-2026",
       "note": "Free with an eligible number transfer on Metro’s $55/mo AutoPay unlimited plan ($60 first month and without AutoPay). Device sales tax and a possible $25 in-store activation fee are extra. Stock varies.",
-      "guideTerms": "Up to two lines while supplies last; no Metro or T-Mobile in the last 180 days. Device tax and possible $25 in-store activation extra.",
+      "guideTerms": "Needs a number transfer and the $55/mo AutoPay plan ($60 first month). Device tax and possible $25 in-store activation extra.",
       "firstMonthPlanPrice": 60,
       "undiscountedPlanPrice": 60,
       "planDiscountCondition": "autopay"
@@ -943,7 +943,7 @@
       "port": false,
       "lock": 12,
       "url": "https://www.cricketwireless.com/shop/smartphones/samsung-galaxy-a17-5g-black",
-      "note": "Selected $0 online number-transfer offer needs a new line on Supreme Unlimited ($60/mo); first month and taxes due at purchase. Confirm exact eligibility.",
+      "note": "Selected $0 online offer needs a new line on Supreme Unlimited ($60/mo); first month and taxes due at purchase. Confirm exact eligibility.",
       "warn": "Cricket devices purchased July 1, 2026 or later generally require 365 days of paid service on that device before unlock eligibility, plus other conditions."
     },
     {

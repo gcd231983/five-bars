@@ -481,3 +481,23 @@ test('Metro extension survives the historical cutoff without claiming checkout o
  assert.equal(row.manualReview,'unverified');
  assert.match(offer.note,/number transfer/);
 });
+
+test('long multi-year promotions are source-bound: a changed promo conflicts and an out-of-range term is invalid',()=>{
+ const offer=get('visible-pro'),record=research.records['visible-pro'];
+ assert.deepEqual({price:offer.promo.price,months:offer.promo.months,req:offer.promo.req},{price:39,months:60,req:'new'});
+ assert.equal(researchStatus(offer,record,{today:date}).state,'published_match');
+ assert.equal(researchStatus({...offer,promo:{...offer.promo,price:29}},record,{today:date}).state,'conflict');
+ assert.equal(researchStatus(offer,{...record,publishedPromoMonths:61},{today:date}).state,'invalid');
+ assert.equal(planCost(offer,1,{today:date}).year,540,'new-member code is not assumed');
+ assert.equal(planCost(offer,1,{today:date,newCustomer:true}).year,468);
+});
+test('an active intro promotion sets the first bill instead of the standard first-month charge',()=>{
+ const metro=get('metro');
+ assert.equal(metro.firstMonthPrice,30);
+ const intro=planCost(metro,1,{today:date,newCustomer:true,discountQualified:true});
+ assert.equal(intro.upfrontDue,15);
+ assert.equal(intro.year,15*3+25*9);
+ const standard=planCost(metro,1,{today:date,discountQualified:true});
+ assert.equal(standard.upfrontDue,30);
+ assert.equal(standard.year,30+25*11);
+});
