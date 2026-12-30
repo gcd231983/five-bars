@@ -164,6 +164,9 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
 .fb-card-actions a{font-size:.9rem}
 .fb-subtle{color:var(--muted);font-size:.9rem}
 .fb-review{grid-column:1/-1;margin-top:8px;color:var(--muted);font-size:.8rem}
+.fb-source-line{border:0!important;background:none!important;padding:0!important;color:var(--muted)!important;font-weight:600;text-decoration:none}
+.fb-source-line.fb-evidence-match::before{content:"✓ ";color:var(--accent)}
+.fb-source-line:hover{text-decoration:underline}
 .fb-status{display:inline-block;margin:6px 0;padding:3px 7px;border-radius:6px;border:1px solid var(--line);font-size:.78rem;font-weight:650}
 .fb-status.fb-verified{border-color:var(--accent);color:var(--accent)}
 .fb-status.fb-stale,.fb-status.fb-changed{color:var(--bad)}
@@ -1285,7 +1288,7 @@ function renderPlans(){
     ['conflict','invalid'].includes(RESEARCH_AUDIT?.offers?.find(x=>x.id===p.id)?.researchState);
   rows.sort((a,b)=> Number(priceUnderReview(a.p))-Number(priceUnderReview(b.p)) ||
     (state.lines>1 && a.c.famKnown!==b.c.famKnown ? (a.c.famKnown?-1:1) : by(a,b)));
-  $("#c-plans").textContent = " ("+PLANS.length+")";
+  $("#c-plans").textContent = PLANS.length;
   const L = state.lines;
   const active=[];
   if(state.t.unl)active.push("Unlimited data only");
@@ -1313,8 +1316,8 @@ function renderPlans(){
     String(!searchText&&eligibleRows.length===PLANS.length));
 
   $("#plans-note").textContent = L>1
-    ? "12-month cost covers all " + L + " lines. Annual prepaid plans without an explicit multi-line upfront quote are excluded. Other unknown multi-line prices are estimated from one-line rates. Intro discounts are excluded for multiple lines unless eligibility is explicitly recorded."
-    : "New-customer, port-in, and AutoPay/eBilling/Auto-Refill discounts are excluded until you confirm eligibility. Known carrier provider and activation fees are included only where documented. Taxes and unknown charges may add more. Annual prepaid amounts are due upfront.";
+    ? "Yearly cost covers all " + L + " lines. Annual plans without a published multi-line price are left out, and intro deals aren't counted for extra lines."
+    : "Prices leave out new-customer, number-transfer and AutoPay discounts until you tick that they apply to you. Taxes may add a little more.";
   const list = $("#plans-list");
   if(!rows.length){
     if(searchText){
