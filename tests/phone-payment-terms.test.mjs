@@ -12,7 +12,7 @@ const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const catalog=JSON.parse(read('site/data/deals.json'));
 const research=JSON.parse(read('site/data/research-evidence.json'));
 const get=id=>catalog.phones.find(p=>p.id===id);
-const today='2026-11-23';
+const today='2026-12-30';
 const scenario={lines:1,currentMonthly:100,canPort:true,today,horizon:12};
 const switchFor=(offer,extra={})=>simulateSwitch({catalog:{plans:[],phones:[offer]},type:'phone',
  id:offer.id,researchEvidence:research,scenario:{...scenario,...extra}});

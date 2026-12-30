@@ -138,7 +138,9 @@ test('US Mobile introductory quote never assumes AutoPay based on a confirmed po
  state.lines=1;
  context.today='2026-11-06';
  for(const [id,regular,promo] of [['usm-starter',25,15],['usm-premium',44,25]]){
-  const offer=catalog.plans.find(x=>x.id===id);
+  // Fixture: US Mobile's real port-in intro ended Nov 30, 2026; keep the AutoPay+port rule covered.
+  const offer={...catalog.plans.find(x=>x.id===id),promo:{price:promo,months:6,req:'port',autopayRequired:true,
+   text:'Fixture port-in promotion with AutoPay. Confirm at checkout'}};
   state.t={canport:true};
   const withoutPayment=functions.planCalc(offer);
   assert.equal(withoutPayment.now,regular);

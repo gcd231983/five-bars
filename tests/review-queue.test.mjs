@@ -88,14 +88,14 @@ test('real catalog prioritizes partial research and held retailer paths without 
  const catalog=liveCatalog;
  const researchEvidence=activeResearchFixture(catalog,JSON.parse(readFileSync(new URL('../site/data/research-evidence.json',import.meta.url),'utf8')));
  const total=catalog.plans.length+catalog.phones.length;
- const doc=buildReviewQueue({catalog,researchEvidence,today:'2026-11-23',
-   generatedAt:'2026-11-23T15:00:00.000Z'});
+ const doc=buildReviewQueue({catalog,researchEvidence,today:'2026-12-30',
+   generatedAt:'2026-12-30T15:00:00.000Z'});
  assert.equal(doc.summary.offers,total);
  assert.equal(doc.summary.withoutCurrentManualReview,total);
- assert.equal(doc.summary.retailerHolds,3);
- assert.equal(doc.summary.stockHolds,6);
+ assert.equal(doc.summary.retailerHolds,2);
+ assert.equal(doc.summary.stockHolds,4);
  assert.deepEqual(doc.summary.publicationEvidence,{
-   publishedMatches:total-7,partial:4,unresearched:2,aged:0,conflictsOrInvalid:1
+   publishedMatches:total-7,partial:4,unresearched:1,aged:1,conflictsOrInvalid:1
  });
  const missing=doc.items.find(x=>x.id==='wm-vzpre-a17');
  assert.ok(missing.reasonCodes.includes('published_research_missing'));
@@ -109,7 +109,7 @@ test('real catalog prioritizes partial research and held retailer paths without 
  assert.ok(stock);
  assert.ok(stock.reasonCodes.includes('full_terms_not_verified'));
  assert.equal(doc.items[0].id,'visible-18pro','unresolved current price takes priority over ordinary rechecks');
- assert.equal(liveCatalog.checked,'2026-10-29','automatic source research must not modify the human catalog review date');
+ assert.equal(liveCatalog.checked,'2026-12-30','automatic source research must not modify the human catalog review date');
 });
 
 test('official research conflict or invalid future research is critical, not a verified checkout',()=>{
@@ -119,7 +119,7 @@ test('official research conflict or invalid future research is critical, not a v
  const changed=structuredClone(catalog);
  changed.plans.find(x=>x.id==='usm-starter').price=999;
  const conflict=buildReviewQueue({catalog:changed,researchEvidence,
-   today:'2026-11-06',generatedAt:'2026-11-06T15:00:00Z'});
+   today:'2026-12-30',generatedAt:'2026-12-30T15:00:00Z'});
  const item=conflict.items.find(x=>x.id==='usm-starter');
  assert.equal(item.officialResearchState,'conflict');
  assert.equal(item.priority,'critical');

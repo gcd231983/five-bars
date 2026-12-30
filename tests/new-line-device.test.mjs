@@ -11,17 +11,17 @@ const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'ut
 const catalog=read('site/data/deals.json');
 const research=read('site/data/research-evidence.json');
 const get=id=>catalog.phones.find(x=>x.id===id);
-const day='2026-11-23';
+const day='2026-12-30';
 const eligible={lines:1,currentMonthly:95,horizon:12,today:day,canPort:false,newCustomer:true};
 const run=(id,scenario=eligible)=>simulateSwitch({catalog,type:'phone',id,scenario,researchEvidence:research});
 
 test('five new first-party handset records are published-only and material new-line requirements are source-bound',()=>{
  assert.equal(Object.keys(research.records).length,76);
- for(const id of ['att-pre-motog','vzpre-a17','vzpre-16e','mint-p11','mint-s26fe']){
+ for(const id of ['att-pre-motog','vzpre-a17','vzpre-16e','mint-p11']){
   const p=get(id),r=research.records[id];
   assert.equal(p.newLineRequired,true,id);
   assert.equal(r.publishedNewLineRequired,true,id);
-  assert.equal(r.observedOn,id==='att-pre-motog'?day:'2026-11-02');
+  assert.equal(r.observedOn,day);
   assert.equal(researchStatus(p,r,{today:day}).state,'published_match');
   assert.equal(researchStatus({...p,newLineRequired:false},r,{today:day}).state,'conflict');
   assert.notEqual(offerSignature(p),offerSignature({...p,newLineRequired:false}));
@@ -69,7 +69,7 @@ test('Verizon Unlimited first month and conditional Auto Pay renewal are not con
 });
 
 test('Mint bundles count annual prepaid service exactly once and respect observed stock hold',()=>{
- const p=get('mint-p11'),blocked=get('mint-s26fe');
+ const p=get('mint-p11');
  assert.equal(p.price,579);
  assert.equal(p.bundle,12);
  assert.equal(p.planPrice,15);
@@ -79,15 +79,13 @@ test('Mint bundles count annual prepaid service exactly once and respect observe
  assert.equal(research.records['mint-p11'].publishedBundleRenewalUnverified,true);
  assert.equal(researchStatus({...p,bundleRenewalUnverified:undefined},research.records['mint-p11'],{today:day}).state,'conflict');
  assert.throws(()=>run('mint-p11'),/renewal rate after month 12 is unknown/i);
- assert.equal(blocked.availability,'out_of_stock');
- assert.equal(blocked.bundleRenewalUnverified,true);
- assert.equal(phoneCost(blocked,{newCustomer:true}).due,null);
- assert.throws(()=>run('mint-s26fe'),/out of stock/i);
+ assert.equal(get('mint-s26fe'),undefined,'ended Galaxy S26 FE bundle is removed');
+ assert.ok(research.records['mint-s26fe'].publishedEndDate<=day,'removed bundle keeps a documented end date');
 });
 
 test('US Mobile Pixel annual price is unproven; retain device reference but no invented service cost',()=>{
  const p=get('usm-p11');
- assert.equal(p.price,539);
+ assert.equal(p.price,399);
  assert.equal(p.prepay,12);
  assert.equal(p.planPrice,null);
  assert.equal(p.newLineRequired,true);

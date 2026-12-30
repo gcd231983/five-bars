@@ -2,7 +2,7 @@
   "schema": 1,
   "observedOn": "2026-11-02",
   "scope": "Published official plan pages, broadband consumer labels, official FAQ or promotion notice. NOT carrier checkout, customer eligibility, independent full-terms certification, or a price guarantee.",
-  "methodologicalNote": "Values were researched from official public carrier material on November 2, 2026. The source pages can change without notice; recheck expiry, line count, taxes, fees, network coverage, eSIM/IMEI, financing and actual checkout before purchase. Review status stays unverified until an authorized human signs a separate full-terms ledger.",
+  "methodologicalNote": "Values were researched from official public carrier material on November 2, 2026 and rechecked on December 30, 2026. The source pages can change without notice; recheck expiry, line count, taxes, fees, network coverage, eSIM/IMEI, financing and actual checkout before purchase. Review status stays unverified until an authorized human signs a separate full-terms ledger.",
   "records": {
     "usm-starter": {
       "carrier": "US Mobile",
@@ -24,6 +24,10 @@
         {
           "url": "https://www.usmobile.com/blog/cell-phone-plans/",
           "supports": "Separate October 20 carrier pricing article describes alternate FBF10/FBF20 coupon rates; channels and code availability must not be conflated with selected public plans page."
+        },
+        {
+          "url": "https://www.usmobile.com/blog/best-unlimited-data-plan-december-2026/",
+          "supports": "Official page re-read on 2026-12-30"
         }
       ],
       "supportedFacts": [
@@ -38,12 +42,9 @@
         "Confirm any extra multi-line, smartwatch and activation charges for the intended order",
         "US Mobile's plan selector and October 20 promotional articles advertise different port-in campaigns. Confirm exact channel, current code, and eligible price at checkout; never assume they stack."
       ],
-      "observedOn": "2026-11-02",
-      "publishedPromoPrice": 15,
-      "publishedPromoMonths": 6,
-      "publishedPromoRequirement": "port",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.usmobile.com/broadband-facts",
         "price": 25
       }
@@ -82,12 +83,9 @@
         "Confirm video quality options, taxes/fees and all checkout totals",
         "US Mobile's plan selector and October 20 promotional articles advertise different port-in campaigns. Confirm exact channel, current code, and eligible price at checkout; never assume they stack."
       ],
-      "observedOn": "2026-11-02",
-      "publishedPromoPrice": 25,
-      "publishedPromoMonths": 6,
-      "publishedPromoRequirement": "port",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.usmobile.com/broadband-facts",
         "price": 44
       }
@@ -116,9 +114,9 @@
         "Confirm data after 2GB and hotspot allowance, top-ups and any bundle discounts",
         "Confirm activation, payment and taxes for the intended line"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.usmobile.com/broadband-facts",
         "price": 10
       }
@@ -151,12 +149,15 @@
         "Check device eSIM/IMEI, exact coverage and any speed-prioritization limitations",
         "Confirm checkout and any activation or optional add-on charges"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.visible.com/plans",
         "price": 25
-      }
+      },
+      "publishedPromoPrice": 19,
+      "publishedPromoMonths": 12,
+      "publishedPromoRequirement": "new"
     },
     "visible-plus": {
       "carrier": "Visible",
@@ -187,12 +188,15 @@
         "Verify premium data policy on the intended device and coverage",
         "Check smartwatch, international and activation/checkout details"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.visible.com/plans",
         "price": 35
-      }
+      },
+      "publishedPromoPrice": 29,
+      "publishedPromoMonths": 36,
+      "publishedPromoRequirement": "new"
     },
     "visible-pro": {
       "carrier": "Visible",
@@ -223,12 +227,15 @@
         "Check 5G Ultra Wideband coverage, international availability and smartwatch conditions",
         "Confirm checkout charges and plan feature conditions"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.visible.com/plans",
         "price": 45
-      }
+      },
+      "publishedPromoPrice": 39,
+      "publishedPromoMonths": 60,
+      "publishedPromoRequirement": "new"
     },
     "tello": {
       "carrier": "Tello",
@@ -261,9 +268,9 @@
         "Observe exact first bill and renewal checkout totals, including location-specific taxes and any applicable cost-recovery charge (up to $0.30, not a confirmed fixed fee)",
         "Confirm SIM/eSIM and IMEI compatibility, coverage and other account-specific conditions"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://tello.com/buy/custom_plans",
         "price": 15
       }
@@ -292,9 +299,9 @@
         "Confirm 2GB high-speed use and what happens afterward",
         "Confirm device compatibility and coverage"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://tello.com/buy/custom_plans",
         "price": 10
       }
@@ -323,9 +330,9 @@
         "Confirm local taxes, cost-recovery charges and actual bill",
         "Confirm device and coverage suitability"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://tello.com/buy/custom_plans",
         "price": 20
       }
@@ -363,9 +370,9 @@
         "Confirm actual taxes/cost-recovery and any current new-line price",
         "Confirm device compatibility and hotspot policies"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://tello.com/buy/custom_plans",
         "price": 25
       }
@@ -405,9 +412,9 @@
         "Confirm taxes/fees, refund/cancellation rules, renewal rate and family payment plans",
         "Confirm IMEI/eSIM and account eligibility; do not assume household monthly billing"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.mintmobile.com/phone-plans/12-month-plans/?selected=MINT-UNLIMITED-12",
         "price": 30,
         "upfront": 360
@@ -433,6 +440,10 @@
         {
           "url": "https://www.cricketwireless.com/shop/cell-phone-plans/select",
           "supports": "The published Supreme Unlimited baseline is $60/mo; qualified AutoPay can reduce later single-line bills to $55."
+        },
+        {
+          "url": "https://www.cricketwireless.com/plans/phone",
+          "supports": "Official page re-read on 2026-12-30"
         }
       ],
       "supportedFacts": [
@@ -446,9 +457,9 @@
         "Confirm store versus online activation charges and device promotion requirements",
         "Confirm international, cancellation and phone unlocking terms"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.cricketwireless.com/shop/cell-phone-plans/select",
         "price": 60
       }
@@ -476,12 +487,12 @@
         "Confirm initial checkout charges and local taxes.",
         "Confirm offer eligibility and duration for the selected new line and device."
       ],
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "publishedFirstMonthPrice": 30,
       "publishedUndiscountedPrice": 30,
       "publishedDiscountCondition": "autopay",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.totalwireless.com/m/plans/smartphone",
         "price": 25
       }
@@ -506,9 +517,9 @@
         "Confirm taxes, activation, renewal and any roaming fees",
         "Confirm device acceptance, coverage and high-speed/hotspot terms"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.h2owireless.com/plan/monthly",
         "price": 20
       }
@@ -533,9 +544,9 @@
         "Confirm taxes, activation and extra international charges",
         "Confirm handset, underlying network and coverage"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.h2owireless.com/plan/monthly",
         "price": 30
       }
@@ -553,6 +564,10 @@
         {
           "url": "https://www.metrobyt-mobile.com/cell-phone/apple-iphone-16e",
           "supports": "Metro handset purchase terms describe the device price, $60 first month/$55 AutoPay and the $100 delayed virtual card."
+        },
+        {
+          "url": "https://www.metrobyt-mobile.com/deals/apple",
+          "supports": "Official page re-read on 2026-12-30"
         }
       ],
       "supportedFacts": [
@@ -565,11 +580,11 @@
         "Verify $100 reward eligibility, claim process, time limit and account standing",
         "Verify device lock terms, identity restrictions and carrier exclusions"
       ],
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "publishedUndiscountedPlanPrice": 60,
       "publishedPlanDiscountCondition": "autopay",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.metrobyt-mobile.com/cell-phone/apple-iphone-16e",
         "price": 99.99,
         "planPrice": 55,
@@ -600,7 +615,7 @@
         "Verify AutoPay and actual first payment, activation and taxes",
         "Confirm locking, unlock rules and any plan changes"
       ],
-      "observedOn": "2026-11-02"
+      "observedOn": "2026-12-30"
     },
     "cricket-16e": {
       "kind": "phone",
@@ -630,7 +645,7 @@
         "Verify $180 service payment plus taxes, device tax and any extra fees in checkout",
         "Confirm device unlocking, return and activation restrictions"
       ],
-      "observedOn": "2026-11-02"
+      "observedOn": "2026-12-30"
     },
     "cricket-stylus": {
       "kind": "phone",
@@ -656,9 +671,9 @@
         "Verify taxes, service first payment, device stock and actual checkout",
         "Confirm device unlock policy and rate plan restrictions"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.cricketwireless.com/shop/smartphones/motorola-moto-g-stylus-2025-gibraltar-sea",
         "price": 0,
         "planPrice": 60
@@ -669,7 +684,7 @@
       "carrier": "Cricket",
       "publishedDevicePrice": 0,
       "publishedPlanMonthly": 60,
-      "publishedPortRequired": true,
+      "publishedPortRequired": false,
       "term": "conditional_public_offer_selection_not_checkout",
       "sources": [
         {
@@ -687,12 +702,12 @@
         "Confirm tax, activation and actual checkout amount",
         "Confirm unlock policy and any switch restrictions"
       ],
-      "observedOn": "2026-11-02"
+      "observedOn": "2026-12-30"
     },
     "boost-p10a": {
       "kind": "phone",
       "carrier": "Boost Mobile",
-      "publishedDevicePrice": 49.99,
+      "publishedDevicePrice": 0,
       "publishedPlanMonthly": 60,
       "publishedPortRequired": true,
       "term": "conditional_public_device_headline_not_checkout",
@@ -712,9 +727,10 @@
         "Verify taxes, activation and any prepaid months actually collected online versus separate in-store offers",
         "Confirm device locking, service-change restrictions, any retail-price clawback and full checkout total"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedUndiscountedPlanPrice": 65,
-      "publishedPlanDiscountCondition": "autopay"
+      "publishedPlanDiscountCondition": "autopay",
+      "publishedPrepayMonths": 2
     },
     "boost-razr": {
       "kind": "phone",
@@ -741,7 +757,7 @@
         "Check exact service stay, possible early-exit clawback and unlocking rules",
         "Verify device tax, activation fees, storage configuration, online stock and order channel"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedUndiscountedPlanPrice": 65,
       "publishedPlanDiscountCondition": "autopay"
     },
@@ -768,11 +784,11 @@
         "Confirm first service bill, taxes, upfront fees and inventory",
         "Check cancellation clawback, device locking and plan-change restrictions"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedUndiscountedPlanPrice": 65,
       "publishedPlanDiscountCondition": "autopay",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.boostmobile.com/deals",
         "price": 0,
         "planPrice": 60
@@ -839,9 +855,9 @@
         "Check tax/fees, eligibility and exact checkout amount.",
         "Verify hotspot/data top-up, roaming and renewal conditions."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://support.hellohelium.com/en/articles/17734883-plans-pricing",
         "price": 15
       }
@@ -865,9 +881,9 @@
         "Confirm hotspot limits and how post-36GB speed management works.",
         "Confirm taxes, activation, roaming and any extra data fees."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://support.hellohelium.com/en/articles/17734883-plans-pricing",
         "price": 30
       }
@@ -891,11 +907,11 @@
         "Check taxes, carrier regulatory fees and final checkout charge.",
         "Confirm SIM/eSIM network/device support, hotspot and international rates."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "billingMonths": 12,
       "billingUpfront": 192,
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.h2owireless.com/plan/monthly",
         "price": 16,
         "upfront": 192
@@ -920,11 +936,11 @@
         "Check taxes, regulatory surcharges and exact purchase price.",
         "Confirm device network compatibility, roaming and speed management."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "billingMonths": 12,
       "billingUpfront": 288,
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.h2owireless.com/plan/monthly",
         "price": 24,
         "upfront": 288
@@ -938,6 +954,10 @@
         {
           "url": "https://annualplans.good2gomobile.com/home-page",
           "supports": "Official Good2Go Mobile page documents Good2Go lists 1GB per month for a single $60 yearly prepaid payment.; The plan includes unlimited talk and text and advertises global calls to many destinations."
+        },
+        {
+          "url": "https://annualplans.good2gomobile.com/home",
+          "supports": "Official page re-read on 2026-12-30"
         }
       ],
       "supportedFacts": [
@@ -949,11 +969,11 @@
         "Check renewal price and whether auto-renewal is required.",
         "Confirm which underlying network, SIM/eSIM and handset are supported."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "billingMonths": 12,
       "billingUpfront": 60,
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://annualplans.good2gomobile.com/home-page",
         "price": 5,
         "upfront": 60
@@ -967,6 +987,10 @@
         {
           "url": "https://annualplans.good2gomobile.com/home-page",
           "supports": "Official Good2Go Mobile page documents Good2Go lists 3GB monthly high-speed data with a $120 payment for 12 months.; The carrier advertises unlimited talk, text, and international calling to selected destinations."
+        },
+        {
+          "url": "https://annualplans.good2gomobile.com/home",
+          "supports": "Official page re-read on 2026-12-30"
         }
       ],
       "supportedFacts": [
@@ -978,11 +1002,11 @@
         "Check actual renewal price and data speed after the monthly allowance.",
         "Confirm BYO device and network compatibility."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "billingMonths": 12,
       "billingUpfront": 120,
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://annualplans.good2gomobile.com/home-page",
         "price": 10,
         "upfront": 120
@@ -996,6 +1020,10 @@
         {
           "url": "https://annualplans.good2gomobile.com/home-page",
           "supports": "Official Good2Go Mobile page documents Good2Go lists 5GB monthly high-speed data for a single $240 annual service payment.; The published plan also advertises unlimited talk and text and selected international calling."
+        },
+        {
+          "url": "https://annualplans.good2gomobile.com/home",
+          "supports": "Official page re-read on 2026-12-30"
         }
       ],
       "supportedFacts": [
@@ -1007,11 +1035,11 @@
         "Check any renewal-rate increase or annual term change.",
         "Confirm SIM/eSIM eligibility, network coverage and data-management terms."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "billingMonths": 12,
       "billingUpfront": 240,
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://annualplans.good2gomobile.com/home-page",
         "price": 20,
         "upfront": 240
@@ -1036,9 +1064,9 @@
         "Check taxes, activation and any discounted first month conditions.",
         "Confirm renewal, hotspot and international usage policies."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://my.redpocket.com/plans",
         "price": 10
       }
@@ -1066,12 +1094,15 @@
         "Confirm port-in channel and exact discount at checkout.",
         "Confirm first payment, monthly fees, taxes and activation terms."
       ],
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://my.redpocket.com/plans",
         "price": 20
-      }
+      },
+      "publishedPromoPrice": 10,
+      "publishedPromoMonths": 1,
+      "publishedPromoRequirement": "new"
     },
     "redpocket-premium": {
       "carrier": "Red Pocket Mobile",
@@ -1096,12 +1127,15 @@
         "Confirm port-in channel and exact discount at checkout.",
         "Confirm first payment, monthly fees, taxes and activation terms."
       ],
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://my.redpocket.com/plans",
         "price": 30
-      }
+      },
+      "publishedPromoPrice": 10,
+      "publishedPromoMonths": 1,
+      "publishedPromoRequirement": "new"
     },
     "metro": {
       "carrier": "Metro by T-Mobile",
@@ -1123,14 +1157,17 @@
         "Confirm the selected single-line plan and IMEI/eSIM acceptance.",
         "Confirm the qualifying payment/billing enrollment before assuming the discounted recurring rate; the full rate is the conservative default."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedFirstMonthPrice": 30,
       "publishedUndiscountedPrice": 30,
-      "publishedDiscountCondition": "autopay"
+      "publishedDiscountCondition": "autopay",
+      "publishedPromoPrice": 15,
+      "publishedPromoMonths": 3,
+      "publishedPromoRequirement": "new"
     },
     "metro-premium": {
       "carrier": "Metro by T-Mobile",
-      "publishedMonthly": 60,
+      "publishedMonthly": 55,
       "term": "single_line_premium_autopay",
       "sources": [
         {
@@ -1148,9 +1185,9 @@
         "Confirm selected device, hotspot, network-priority and multi-line alternatives.",
         "Confirm the qualifying payment/billing enrollment before assuming the discounted recurring rate; the full rate is the conservative default."
       ],
-      "observedOn": "2026-11-02",
-      "publishedFirstMonthPrice": 65,
-      "publishedUndiscountedPrice": 65,
+      "observedOn": "2026-12-30",
+      "publishedFirstMonthPrice": 60,
+      "publishedUndiscountedPrice": 60,
       "publishedDiscountCondition": "autopay"
     },
     "boost": {
@@ -1173,11 +1210,11 @@
         "Confirm AutoPay before relying on the lower recurring rate; family pricing is not assumed.",
         "Confirm initial checkout charges and local taxes."
       ],
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "publishedUndiscountedPrice": 30,
       "publishedDiscountCondition": "autopay",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.boostmobile.com/plans",
         "price": 25
       }
@@ -1202,9 +1239,9 @@
         "Confirm service activation, taxes, regulatory charges and full amount before purchase.",
         "Confirm mobile data policies, SIM/eSIM support and any international features."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.ultramobile.com/product/unlimited-prepaid-plan/",
         "price": 49
       }
@@ -1229,9 +1266,9 @@
         "Confirm SIM/eSIM device eligibility, activation and network acceptance.",
         "Confirm taxes, fees, current total and service renewal terms."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.ultramobile.com/product/4gb-prepaid-plan/",
         "price": 19
       }
@@ -1255,9 +1292,9 @@
         "Confirm unlocked-phone compatibility and any eSIM/SIM eligibility restrictions.",
         "Confirm usage/speed policy, video optimization and network coverage."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://mymobilex.com/all-faqs/",
         "price": 14.88
       }
@@ -1281,9 +1318,9 @@
         "Confirm taxes, activation and all checkout charges.",
         "Confirm current speed-management, video limitations and plan renewal conditions."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://mymobilex.com/all-faqs/",
         "price": 24.88
       }
@@ -1308,9 +1345,9 @@
         "Verify exact taxes, activation charges and any separately advertised Pixel offer deadline.",
         "Confirm international roaming, multi-line price and use-case limits compared with Fi Premium."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://fi.google.com/about/plans",
         "price": 35
       }
@@ -1327,6 +1364,10 @@
         {
           "url": "https://www.consumercellular.com/shopping/choose/plan",
           "supports": "Official Broadband Facts: $3.99 operational compliance/phone, $1.00 federal universal service fund, $0.01 FCC regulatory monthly; $10 per-line activation."
+        },
+        {
+          "url": "https://savings.consumercellular.com/cell-phone-plans/seniors",
+          "supports": "Official page re-read on 2026-12-30"
         }
       ],
       "supportedFacts": [
@@ -1341,13 +1382,13 @@
         "Check device eligibility, underlying coverage and AARP or other discount stacking rules.",
         "Confirm the qualifying payment/billing enrollment before assuming the discounted recurring rate; the full rate is the conservative default."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedUndiscountedPrice": 25,
       "publishedDiscountCondition": "autopay_ebilling",
       "publishedKnownMonthlyFee": 5,
       "publishedKnownActivationFee": 10,
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.consumercellular.com/shopping/choose/plan",
         "price": 20
       }
@@ -1374,12 +1415,12 @@
         "Verify hotspot cap, phone compatibility and full usage limitations.",
         "Confirm the qualifying payment/billing enrollment before assuming the discounted recurring rate; the full rate is the conservative default."
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedUndiscountedPrice": 50,
       "publishedDiscountCondition": "auto_refill",
       "publishedFirstMonthPrice": 50,
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.tracfone.com/plans/tracfone-freedom-30-days",
         "price": 45
       }
@@ -1404,9 +1445,9 @@
         "Confirm first payment, SIM type, taxes and the exact continuation requirements before assuming a discount.",
         "Confirm initial checkout charges and local taxes."
       ],
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.straighttalk.com/whyst/bring-your-own-phone",
         "price": 25
       }
@@ -1434,16 +1475,16 @@
         "Confirm premium hotspot speed and plan perks for selected service",
         "Determine a reliable multi-line first payment and AutoPay setup before offering family cash totals"
       ],
-      "observedOn": "2026-11-02"
+      "observedOn": "2026-12-30"
     },
     "metro-motog": {
       "kind": "phone",
       "carrier": "Metro by T-Mobile",
       "publishedDevicePrice": 0,
-      "publishedPlanMonthly": 40,
+      "publishedPlanMonthly": 55,
       "publishedPortRequired": true,
-      "publishedFirstMonthPlanPrice": 40,
-      "term": "conditional_port_device_40_period",
+      "publishedFirstMonthPlanPrice": 60,
+      "term": "conditional_port_device_55_autopay",
       "sources": [
         {
           "url": "https://www.metrobyt-mobile.com/deals/free-phones",
@@ -1460,14 +1501,16 @@
         "The $40 Period scenario excludes Metro or T-Mobile customers in the last 180 days. Confirm exact availability and any later cutoff.",
         "Confirm device tax and any shop charges; the device page says a $25 in-store activation fee may apply."
       ],
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-12-07",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.metrobyt-mobile.com/deals/free-phones",
         "price": 0,
-        "planPrice": 40,
-        "firstMonthPrice": 40
-      }
+        "planPrice": 55,
+        "firstMonthPrice": 60
+      },
+      "publishedUndiscountedPlanPrice": 60,
+      "publishedPlanDiscountCondition": "autopay"
     },
     "boost-16e": {
       "kind": "phone",
@@ -1492,7 +1535,7 @@
         "Confirm first service bill, taxes, activation and any upfront prepayment",
         "Confirm lock/cancellation restrictions, 3-month conditions, retail clawback and available storage"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedUndiscountedPlanPrice": 65,
       "publishedPlanDiscountCondition": "autopay"
     },
@@ -1519,11 +1562,11 @@
         "Confirm actual first service bill and any activation or shipping fees",
         "Check device unlock policy, 3-month stay and potential retail clawback"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedUndiscountedPlanPrice": 55,
       "publishedPlanDiscountCondition": "autopay",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.boostmobile.com/deals",
         "price": 0,
         "planPrice": 50
@@ -1552,11 +1595,11 @@
         "Check service prepayment, activation, taxes and all checkout charges",
         "Confirm lock period, required 3-month service and retail-price clawback"
       ],
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedUndiscountedPlanPrice": 55,
       "publishedPlanDiscountCondition": "autopay",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.boostmobile.com/deals",
         "price": 0,
         "planPrice": 50
@@ -1587,7 +1630,8 @@
         "Confirm new account, transfer, prepaid service and taxes at checkout",
         "Confirm financing versus full-pay selection and unlocking/return terms"
       ],
-      "observedOn": "2026-11-02"
+      "observedOn": "2026-11-02",
+      "publishedEndDate": "2026-12-29"
     },
     "cricket-razr": {
       "kind": "phone",
@@ -1614,7 +1658,7 @@
         "Confirm port eligibility, the $180 prepaid service due and checkout taxes",
         "Confirm unlock, store-versus-online activation fees and penalties"
       ],
-      "observedOn": "2026-11-02"
+      "observedOn": "2026-12-30"
     },
     "cricket-a37": {
       "kind": "phone",
@@ -1639,9 +1683,9 @@
         "Verify online tax, service bill and any in-store activation fee",
         "Verify device unlock rules and current promotional terms"
       ],
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.cricketwireless.com/shop/smartphones/samsung-galaxy-a37-5g-awesome-charcoal",
         "price": 0,
         "planPrice": 60
@@ -1650,7 +1694,7 @@
     "metro-a17": {
       "carrier": "Metro by T-Mobile",
       "kind": "phone",
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedDevicePrice": 0,
       "publishedPlanMonthly": 40,
       "publishedPortRequired": true,
@@ -1680,7 +1724,7 @@
       ],
       "publishedFirstMonthPlanPrice": 40,
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.metrobyt-mobile.com/deals/free-phones",
         "price": 0,
         "planPrice": 40,
@@ -1690,7 +1734,7 @@
     "metro-a37": {
       "carrier": "Metro by T-Mobile",
       "kind": "phone",
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedDevicePrice": 0,
       "publishedPlanMonthly": 40,
       "publishedPortRequired": true,
@@ -1707,6 +1751,10 @@
         {
           "url": "https://www.metrobyt-mobile.com/deals",
           "supports": "Metro publishes a $0 handset price after instant discount with eligible transfer and a $40 first service charge on its $40 Period plan."
+        },
+        {
+          "url": "https://www.metrobyt-mobile.com/deals/free-phones",
+          "supports": "Official page re-read on 2026-12-30"
         }
       ],
       "supportedFacts": [
@@ -1720,17 +1768,18 @@
       ],
       "publishedFirstMonthPlanPrice": 40,
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.metrobyt-mobile.com/deals",
         "price": 0,
         "planPrice": 40,
         "firstMonthPrice": 40
-      }
+      },
+      "publishedEndDate": "2026-12-30"
     },
     "cricket-power": {
       "carrier": "Cricket",
       "kind": "phone",
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedDevicePrice": 0,
       "publishedPlanMonthly": 60,
       "publishedPortRequired": false,
@@ -1756,7 +1805,7 @@
       ],
       "publishedAvailability": "out_of_stock",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.cricketwireless.com/shop/smartphones/motorola-moto-g-power-2026-evening-blue",
         "price": 0,
         "planPrice": 60
@@ -1765,7 +1814,7 @@
     "cricket-motog": {
       "carrier": "Cricket",
       "kind": "phone",
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedDevicePrice": 0,
       "publishedPlanMonthly": 60,
       "publishedPortRequired": false,
@@ -1791,7 +1840,7 @@
       ],
       "publishedAvailability": "out_of_stock",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.cricketwireless.com/shop/smartphones/motorola-moto-g-2026-slipstream",
         "price": 0,
         "planPrice": 60
@@ -1800,7 +1849,7 @@
     "total-stylus": {
       "carrier": "Total Wireless",
       "kind": "phone",
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedDevicePrice": 0,
       "publishedPlanMonthly": 55,
       "publishedPortRequired": true,
@@ -1823,12 +1872,13 @@
         "Confirm the selected customer and number-transfer eligibility at checkout.",
         "Confirm device taxes, activation, shipping and other mandatory charges.",
         "Confirm live inventory, renewal terms, unlock policy and early-exit consequences."
-      ]
+      ],
+      "publishedPrepayMonths": 3
     },
     "total-a27": {
       "carrier": "Total Wireless",
       "kind": "phone",
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "publishedDevicePrice": 39.99,
       "publishedPlanMonthly": 55,
       "publishedPortRequired": true,
@@ -1855,7 +1905,7 @@
       ],
       "publishedPrepayMonths": 2,
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.totalwireless.com/buy/phones/samsung-galaxy-a27-prepaid",
         "price": 39.99,
         "planPrice": 55
@@ -1864,7 +1914,7 @@
     "total-a36": {
       "carrier": "Total Wireless",
       "kind": "phone",
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "publishedDevicePrice": 0,
       "publishedPlanMonthly": 55,
       "publishedPortRequired": true,
@@ -1891,7 +1941,7 @@
       ],
       "publishedPrepayMonths": 2,
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.totalwireless.com/buy/phones/samsung-galaxy-a36-5g-prepaid",
         "price": 0,
         "planPrice": 55
@@ -1900,7 +1950,7 @@
     "total-16e": {
       "carrier": "Total Wireless",
       "kind": "phone",
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedDevicePrice": 199.99,
       "publishedPlanMonthly": 65,
       "publishedPortRequired": true,
@@ -1929,7 +1979,7 @@
     "st-a17": {
       "carrier": "Straight Talk",
       "kind": "phone",
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedDevicePrice": 0,
       "publishedPlanMonthly": 45,
       "publishedPortRequired": false,
@@ -1953,9 +2003,9 @@
         "Confirm device taxes, activation, shipping and other mandatory charges.",
         "Confirm live inventory, renewal terms, unlock policy and early-exit consequences."
       ],
-      "publishedEndDate": "2027-01-10",
+      "publishedEndDate": "2027-01-14",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.straighttalk.com/all-phones/samsung-galaxy-a17-5g-prepaid",
         "price": 0,
         "planPrice": 45
@@ -1964,7 +2014,7 @@
     "st-stylus": {
       "carrier": "Straight Talk",
       "kind": "phone",
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedDevicePrice": 0,
       "publishedPlanMonthly": 45,
       "publishedPortRequired": false,
@@ -1990,7 +2040,7 @@
       ],
       "publishedEndDate": "2027-01-10",
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.straighttalk.com/all-phones/moto-g-stylus-5g-2025-prepaid",
         "price": 0,
         "planPrice": 45
@@ -1999,7 +2049,7 @@
     "tracfone-a17": {
       "carrier": "Tracfone",
       "kind": "phone",
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedDevicePrice": 0,
       "publishedPlanMonthly": 50,
       "publishedPortRequired": false,
@@ -2029,12 +2079,13 @@
         "Confirm that the published $135 90-day block qualifies for this selected device and whether renewal is another block or monthly service."
       ],
       "publishedPrepayMonths": 3,
-      "publishedPrepaidServiceTotal": 135
+      "publishedPrepaidServiceTotal": 135,
+      "publishedEndDate": "2027-01-05"
     },
     "boost-stylus": {
       "carrier": "Boost Mobile",
       "kind": "phone",
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "publishedDevicePrice": 0,
       "publishedPlanMonthly": 50,
       "publishedPortRequired": true,
@@ -2063,7 +2114,7 @@
     },
     "att-pre-motog": {
       "kind": "phone",
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "term": "conditional_device_headline",
       "publishedPortRequired": false,
       "carrier": "AT&T Prepaid",
@@ -2090,7 +2141,7 @@
       ],
       "publishedNewLineRequired": true,
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.att.com/buy/prepaid-phones/motorola-moto-g-2026-prepaid.html",
         "price": 9.99,
         "planPrice": 45
@@ -2098,7 +2149,7 @@
     },
     "vzpre-a17": {
       "kind": "phone",
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "term": "conditional_device_headline",
       "publishedPortRequired": false,
       "carrier": "Verizon Prepaid",
@@ -2131,7 +2182,7 @@
     },
     "vzpre-16e": {
       "kind": "phone",
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "term": "conditional_device_headline",
       "publishedPortRequired": false,
       "carrier": "Verizon Prepaid",
@@ -2150,6 +2201,10 @@
         {
           "url": "https://www.verizon.com/prepaid/",
           "supports": "Published qualifying Unlimited service base $60 for first month and subsequent $50 Auto Pay rate when eligible"
+        },
+        {
+          "url": "https://www.verizon.com/prepaid/deals/",
+          "supports": "Official page re-read on 2026-12-30"
         }
       ],
       "supportedFacts": [
@@ -2167,7 +2222,7 @@
     },
     "mint-p11": {
       "kind": "phone",
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "term": "conditional_device_headline",
       "publishedPortRequired": false,
       "carrier": "Mint Mobile",
@@ -2227,10 +2282,11 @@
         "Confirm the actual rate and required prepaid amount after the 12 included months; never reuse the first-year $15/month effective equivalent as the renewal price."
       ],
       "publishedNewLineRequired": true,
-      "publishedBundleRenewalUnverified": true
+      "publishedBundleRenewalUnverified": true,
+      "publishedEndDate": "2026-12-29"
     },
     "cricket-25": {
-      "observedOn": "2026-11-02",
+      "observedOn": "2026-12-30",
       "carrier": "Cricket",
       "kind": "plan",
       "term": "annual_prepaid_bring_your_own_phone",
@@ -2253,18 +2309,18 @@
         "Confirm plan's high-speed/hotspot features and the subsequent annual renewal rate/terms."
       ],
       "priceRecheck": {
-        "observedOn": "2026-11-23",
+        "observedOn": "2026-12-30",
         "sourceUrl": "https://www.cricketwireless.com/shop/cell-phone-plans/select",
         "price": 25,
         "upfront": 300
       }
     },
     "usm-p11": {
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "carrier": "US Mobile",
       "kind": "phone",
       "term": "device_headline_with_unpriced_required_annual_service",
-      "publishedDevicePrice": 539,
+      "publishedDevicePrice": 399,
       "publishedPlanMonthly": null,
       "publishedServiceUnpriced": true,
       "publishedPortRequired": false,
@@ -2286,7 +2342,7 @@
       ]
     },
     "tmo-18pro": {
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "carrier": "T-Mobile",
       "kind": "phone",
       "term": "conditional_financed_net_headline_not_checkout",
@@ -2305,6 +2361,10 @@
         {
           "url": "https://www.t-mobile.com/responsibility/consumer-info/policies/sim-unlock-policy",
           "supports": "Carrier payoff and active-service unlocking conditions."
+        },
+        {
+          "url": "https://www.t-mobile.com/offers/apple-iphone-deals",
+          "supports": "Official page re-read on 2026-12-30"
         }
       ],
       "supportedFacts": [
@@ -2320,7 +2380,7 @@
       "publishedNewLineRequired": false
     },
     "vz-18pro": {
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "carrier": "Verizon",
       "kind": "phone",
       "term": "conditional_financed_net_headline_not_checkout",
@@ -2359,7 +2419,7 @@
       "publishedNewLineRequired": false
     },
     "att-18pro": {
-      "observedOn": "2026-11-23",
+      "observedOn": "2026-12-30",
       "carrier": "AT&T",
       "kind": "phone",
       "term": "conditional_financed_net_headline_not_checkout",
@@ -2389,7 +2449,8 @@
         "Obtain itemized initial charge, all compulsory taxes/fees, service prepayment and recurring service bill for the chosen ZIP and number of lines.",
         "Confirm credit timing, plan renewal, unlock conditions, cancellations and early-exit balances using the actual offer agreement.",
         "Obtain actual agreement showing financed amount, trade-in valuation, credit schedule and remaining balance if the line or plan changes."
-      ]
+      ],
+      "publishedEndDate": "2027-01-07"
     },
     "wm-st-a17": {
       "carrier": "Straight Talk at Walmart",

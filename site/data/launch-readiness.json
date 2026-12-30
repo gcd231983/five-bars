@@ -1,28 +1,28 @@
 {
   "schema": 1,
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-30",
   "scope": "Repository-derived evidence only; no independently certified shopping cart, tax quotation, traffic, legal approval or paid partnerships.",
   "technicalStage": "public_beta_engineering",
   "commercialStage": "blocked_pending_external_evidence",
   "source": {
-    "total": 78,
-    "researched": 76,
-    "matched": 0,
-    "partial": 0,
-    "unresearched": 2,
+    "total": 75,
+    "researched": 74,
+    "matched": 68,
+    "partial": 4,
+    "unresearched": 1,
     "conflicts": 1,
-    "retailerHolds": 3,
-    "stockHolds": 6
+    "retailerHolds": 2,
+    "stockHolds": 4
   },
   "checkout": {
     "reviewed": 0,
-    "unverified": 78,
+    "unverified": 75,
     "coveragePercent": 0,
     "note": "Human checkout evidence is valid only for a documented customer scenario and expires or invalidates after material changes."
   },
   "automation": {
     "lastScan": "2026-12-29T18:07:11.883Z",
-    "scanAgeDays": 0,
+    "scanAgeDays": 1,
     "scanStatus": "recent",
     "note": "Automated source reachability and partial headline matching never establish full checkout terms."
   },
@@ -37,7 +37,7 @@
       "id": "retailer_holds",
       "label": "Retailer activation promotions",
       "state": "pending",
-      "note": "3 retailer-specific price holds remain; never infer a free device from a product page."
+      "note": "2 retailer-specific price holds remain; never infer a free device from a product page."
     },
     {
       "id": "private_support",

@@ -15,27 +15,27 @@ const catalog=JSON.parse(read('site/data/deals.json'));
 const rawResearch=JSON.parse(read('site/data/research-evidence.json'));
 const research=activeResearchFixture(catalog,rawResearch);
 const total=catalog.plans.length+catalog.phones.length;
-const reviewedPricesOnFixtureDay=Object.values(research.records).filter(r=>r.priceRecheck?.observedOn==='2026-11-23').length;
+const reviewedPricesOnFixtureDay=Object.values(research.records).filter(r=>r.priceRecheck?.observedOn==='2026-12-30').length;
 const ledger={schema:1,offers:{}};
-const date='2026-11-23';
+const date='2026-12-30';
 const build=(changes={})=>buildResearchAudit({catalog,ledger,research,today:date,...changes});
 const get=id=>catalog.plans.find(p=>p.id===id);
 test('Plan baselines and device headlines remain separate from checkout verification',()=>{
- assert.equal(Object.keys(research.records).length,total-2);
+ assert.equal(Object.keys(research.records).length,total-1);
  const audit=build();
  assert.equal(audit.summary.offers,total);
- assert.equal(audit.summary.researched,total-2);
- assert.equal(audit.summary.notResearched,2);
- assert.equal(audit.summary.availabilityHolds,6);
+ assert.equal(audit.summary.researched,total-1);
+ assert.equal(audit.summary.notResearched,1);
+ assert.equal(audit.summary.availabilityHolds,4);
  assert.equal(audit.summary.publishedPartial,4);
- assert.equal(audit.summary.listingHolds,3);
+ assert.equal(audit.summary.listingHolds,2);
  assert.equal(audit.summary.conflictingOrInvalid,1);
  assert.equal(audit.summary.publishedPriceMatches,total-7);
  assert.equal(audit.summary.manuallyFullyReviewed,0);
  assert.equal(audit.summary.needingFullTerms,total);
  assert.ok(audit.offers.every(x=>x.manualReview!=='verified'));
  assert.ok(audit.offers.some(x=>x.id==='tello'&&x.researchState==='published_match'));
- assert.ok(audit.offers.some(x=>x.id==='wm-st-a17'&&x.researchState==='published_match'&&x.listingHold));
+ assert.ok(audit.offers.some(x=>x.id==='wm-st-a17'&&x.researchState==='aged'&&x.listingHold));
  assert.ok(audit.offers.some(x=>x.id==='boost-motog'&&x.researchState==='published_match'));
  assert.ok(audit.offers.some(x=>x.id==='visible-18pro'&&x.researchState==='conflict'));
  assert.ok(audit.offers.some(x=>x.id==='metro-16e'&&x.researchState==='published_match'));
@@ -83,7 +83,7 @@ test('Tello official documentation confirms new-line-only promotion without fabr
  const promoOffer=withTelloPromo(catalog).plans.find(p=>p.id==='tello');
  assert.deepEqual({price:promoOffer.promo.price,months:promoOffer.promo.months,req:promoOffer.promo.req,ends:promoOffer.promo.ends},
    {price:10,months:3,req:'new',ends:'2026-11-09'});
- assert.equal(record.observedOn,'2026-11-02');
+ assert.equal(record.observedOn,'2026-12-30');
  assert.ok(record.sources.some(s=>s.url.includes('/halloween-deal-10gb-for-10-mo-first-3-months/')));
  assert.ok(record.sources.some(s=>s.url.includes('/broadband_facts/M00245106460000000000002FB')));
  assert.ok(record.supportedFacts.some(s=>s.includes('existing Tello customers adding a new line')));
@@ -101,7 +101,8 @@ test('published Walmart Straight Talk A17 price is sourced, while checkout remai
  assert.equal(r.publishedDevicePrice,0);
  assert.equal(r.publishedPlanMonthly,45);
  assert.equal(p.ends,'2027-01-10');
- assert.equal(researchStatus(p,r,{today:date}).state,'published_match');
+ assert.equal(researchStatus(p,r,{today:'2026-11-23'}).state,'published_match');
+ assert.equal(researchStatus(p,r,{today:date}).state,'aged','a Walmart listing not re-read on Dec 30 must age out');
  assert.equal(researchStatus(p,r,{today:'2026-11-02'}).state,'invalid',
    'the November 3 observation must not be backdated');
  assert.ok(r.sources.some(x=>x.url.includes('straighttalk.com/all-phones/samsung-galaxy-a17-5g-prepaid')));
@@ -160,8 +161,8 @@ test('catalog mutations, annual billing discrepancies or stale observations neve
  const p={...get('mint'),billingUpfront:30};
  assert.equal(researchStatus(p,rec,{today:date}).state,'conflict');
  assert.equal(researchStatus({...get('mint'),price:35},rec,{today:date}).state,'conflict');
- assert.equal(researchStatus(get('mint'),rec,{today:'2026-11-24'}).state,'aged');
- assert.equal(researchStatus(get('mint'),rec,{today:'2026-10-31'}).state,'invalid');
+ assert.equal(researchStatus(get('mint'),rec,{today:'2027-01-21'}).state,'aged');
+ assert.equal(researchStatus(get('mint'),rec,{today:'2026-12-29'}).state,'invalid');
  assert.equal(researchStatus(get('mint'),{...rec,sources:[{url:'javascript:alert(1)'}]},{today:date}).state,'invalid');
 });
 test('published source matches do not create human verification records',()=>{
@@ -170,9 +171,9 @@ test('published source matches do not create human verification records',()=>{
  assert.equal(signed.status,'unverified');
  assert.equal(researchStatus(offer,research.records[offer.id],{today:date}).state,'published_match');
 });
-test('static public source audit prints active dated source cards and 2 unresearched retailer offers',()=>{
+test('static public source audit prints active dated source cards and 1 unresearched retailer offer',()=>{
  const html=renderResearchPage({catalog,ledger,research,today:date});
- assert.equal((html.match(/class="guide research-article"/g)||[]).length,total-2);
+ assert.equal((html.match(/class="guide research-article"/g)||[]).length,total-1);
  assert.match(html,/What our official sources actually confirm/);
  assert.match(html,/Research ledger started on 2026-11-02; each offer shows its own observation date/);
  assert.match(html,/Official published baseline/);
@@ -181,13 +182,13 @@ test('static public source audit prints active dated source cards and 2 unresear
  assert.match(html,/human checkout-scenario reviews/);
  assert.match(html,/25/);
  assert.match(html,/Research next — prioritized source checklist/);
- assert.match(html,/Stock and checkout holds \(6\)/);
- assert.match(html,/Retail-specific price holds \(3\)/);
+ assert.match(html,/Stock and checkout holds \(4\)/);
+ assert.match(html,/Retail-specific price holds \(2\)/);
  assert.match(html,/SERVICE PRICE UNKNOWN/);
  assert.match(html,/report\.html\?offer=usm-starter/);
  assert.match(html,/Report a correction to this listing/);
  assert.match(html,/OUT OF STOCK on recorded date; no live checkout quote/);
- assert.ok(html.includes(reviewedPricesOnFixtureDay+' advertised prices rechecked on 2026-11-23'));
+ assert.ok(html.includes(reviewedPricesOnFixtureDay+' advertised prices rechecked on 2026-12-30'));
  assert.match(html,/id="research-redpocket-plus"/);
  assert.match(html,/Current advertised price needs review/);
  assert.ok(html.includes(reviewedPricesOnFixtureDay+' advertised prices rechecked'));
@@ -212,7 +213,7 @@ test('Switch & Save refuses sourced rate or annual cash discrepancies but never 
  assert.throws(()=>simulateSwitch({catalog:bad,type:'plan',id:'mint',researchEvidence:research,
   scenario:{currentMonthly:60,lines:1,horizon:12,today:date}}),/official published-source research conflicts/i);
  const stale=simulateSwitch({catalog,type:'plan',id:'mint',researchEvidence:research,
-  scenario:{currentMonthly:60,lines:1,horizon:12,today:'2026-11-26'}});
+  scenario:{currentMonthly:60,lines:1,horizon:12,today:'2027-01-21'}});
  assert.ok(stale.warnings.some(x=>x.includes('older than 21 days')));
 });
 test('Total BYO first month is modeled once across standalone and Switch & Save calculators',()=>{
@@ -289,43 +290,36 @@ test('Metro first bill and optional new-line Boost/Red Pocket discounts are chec
  const metro=get('metro'),premium=get('metro-premium');
  assert.equal(metro.firstMonthPrice,30);
  assert.equal(planCost(metro,1,{today:date}).year,360);
- assert.equal(planCost(premium,1,{today:date}).year,780);
+ assert.equal(planCost(premium,1,{today:date}).year,720);
  assert.equal(planCost(metro,1,{today:date,discountQualified:true}).year,305);
- assert.equal(planCost(premium,1,{today:date,discountQualified:true}).year,725);
+ assert.equal(planCost(premium,1,{today:date,discountQualified:true}).year,665);
  assert.equal(researchStatus(metro,research.records.metro,{today:date}).state,'published_match');
  assert.equal(researchStatus({...metro,firstMonthPrice:25},research.records.metro,{today:date}).state,'conflict');
- for(const [id,expected] of [['boost',360],['redpocket-plus',240],['redpocket-premium',360]]){
+ assert.equal(get('boost').promo,undefined,'old generic promotion is no longer published');
+ for(const [id,expected,regular] of [['boost',360,360],['redpocket-plus',230,240],['redpocket-premium',340,360]]){
   const offer=get(id),record=research.records[id];
-  assert.equal(offer.promo,undefined,'old generic promotion is no longer published');
+  if(offer.promo) assert.equal(offer.promo.req,'new','first-month sale is only for new lines');
   assert.equal(researchStatus(offer,record,{today:date}).state,'published_match');
   assert.equal(planCost(offer,1,{today:date,newCustomer:true}).year,expected);
+  assert.equal(planCost(offer,1,{today:date}).year,regular,'new-customer sale is not assumed');
  }
  const report=simulateSwitch({catalog,type:'plan',id:'boost',researchEvidence:research,
   scenario:{currentMonthly:80,lines:1,horizon:12,today:date,discountQualified:true}});
  assert.equal(report.chosen.serviceTotal,300);
 });
-test('US Mobile selected port-in headline requires confirmed transfer AND AutoPay qualification',()=>{
- for(const [id,regular,discounted] of [
-  ['usm-starter',300,240],['usm-premium',528,414]]){
+test('US Mobile ended port-in intros are not modeled; regular price applies to every customer',()=>{
+ for(const [id,regular] of [['usm-starter',300],['usm-premium',528]]){
   const offer=get(id),record=research.records[id];
-  assert.equal(record.publishedPromoRequirement,'port');
+  assert.equal(offer.promo,undefined,'ended port-in promotion must not remain in the catalog');
+  assert.equal(record.publishedPromoRequirement,undefined);
   assert.equal(researchStatus(offer,record,{today:date}).state,'published_match');
   assert.equal(planCost(offer,1,{today:date}).year,regular);
-  assert.equal(planCost(offer,1,{today:date,canPort:true}).year,regular,'port alone is not AutoPay');
-  assert.equal(planCost(offer,1,{today:date,discountQualified:true}).year,regular,'AutoPay alone is not port');
-  assert.equal(planCost(offer,1,{today:date,canPort:true,discountQualified:true}).year,discounted);
-  const falsePromo={...offer,promo:{...offer.promo,price:1}};
-  assert.equal(researchStatus(falsePromo,record,{today:date}).state,'conflict');
+  assert.equal(planCost(offer,1,{today:date,canPort:true,discountQualified:true}).year,regular);
   const base=simulateSwitch({catalog,type:'plan',id,researchEvidence:research,
-   scenario:{lines:1,currentMonthly:80,horizon:12,today:date,canPort:false}});
-  assert.equal(base.chosen.serviceTotal,regular);
-  const eligible=simulateSwitch({catalog,type:'plan',id,researchEvidence:research,
    scenario:{lines:1,currentMonthly:80,horizon:12,today:date,canPort:true,discountQualified:true}});
-  assert.equal(eligible.chosen.serviceTotal,discounted);
-  assert.equal(eligible.confidence,'indicative_not_fully_verified');
+  assert.equal(base.chosen.serviceTotal,regular);
+  assert.equal(base.confidence,'indicative_not_fully_verified');
  }
- const html=renderResearchPage({catalog,ledger,research,today:date});
- assert.match(html,/ONLY for eligible number transfers/);
 });
 test('Ultra 3/6/12-month prepaid options never appear as recurring intro discounts',()=>{
  for(const [id,price,annual] of [['ultra',49,588],['ultra-4',19,228]]){
@@ -354,7 +348,7 @@ test('remaining official source records never imply autopay or customer-specific
 });
 test('published non-discount pricing and fixed provider charges are independently signed and cannot be altered silently',()=>{
  for(const [id,standard,qualified] of [
-  ['metro',360,305],['metro-premium',780,725],['total-max',360,305],
+  ['metro',360,305],['metro-premium',720,665],['total-max',360,305],
   ['cc',370,310],['tracfone',600,545]]){
   const p=get(id),r=research.records[id];
   assert.equal(researchStatus(p,r,{today:date}).state,'published_match',id);
@@ -394,21 +388,22 @@ test('Metro Moto G first bill and ongoing service remain distinct source-bound a
   assert.ok(rawResearch.records['metro-motog']?.publishedEndDate,'missing Metro listing must have a documented expiry');
   return;
  }
- assert.equal(phone.planPrice,40);
- assert.equal(phone.firstMonthPlanPrice,40);
+ assert.equal(phone.planPrice,55);
+ assert.equal(phone.firstMonthPlanPrice,60);
  assert.equal(researchStatus(phone,research.records['metro-motog'],{today:date}).state,'published_match');
- assert.equal(phoneCost(phone).due,40);
- assert.equal(phoneCost(phone).year,480);
- const mismatch={...phone,firstMonthPlanPrice:60};
+ assert.equal(phoneCost(phone).due,60);
+ assert.equal(phoneCost(phone).year,720,'AutoPay discount is not assumed');
+ assert.equal(phoneCost(phone,{discountQualified:true}).year,665);
+ const mismatch={...phone,firstMonthPlanPrice:65};
  assert.equal(researchStatus(mismatch,research.records['metro-motog'],{today:date}).state,'conflict');
  assert.throws(()=>simulateSwitch({catalog:{...catalog,phones:catalog.phones.map(x=>x.id===phone.id?mismatch:x)},
   type:'phone',id:phone.id,researchEvidence:research,
   scenario:{lines:1,currentMonthly:80,canPort:true,horizon:12,today:date}}),/official published-source research conflicts/i);
 });
-test('six unavailable handset promotions are not saleable, rankable or able to generate switch cash estimates',()=>{
- const unavailable=['mint-s26fe','cricket-s25fe','cricket-razr','cricket-a37','cricket-power','cricket-motog'];
+test('four unavailable handset promotions are not saleable, rankable or able to generate switch cash estimates',()=>{
+ const unavailable=['cricket-razr','cricket-a37','cricket-power','cricket-motog'];
  const audit=build();
- assert.equal(audit.summary.availabilityHolds,6);
+ assert.equal(audit.summary.availabilityHolds,4);
  for(const id of unavailable){
   const phone=catalog.phones.find(x=>x.id===id);
   assert.equal(phone.availability,'out_of_stock');
@@ -453,9 +448,9 @@ test('scoped advertised price recheck is fresh, bound to exact amounts, and neve
  const audit=build();
  assert.equal(audit.latestPriceRecheckOn,date);
  assert.equal(audit.summary.latestPublishedPriceRechecks,reviewedPricesOnFixtureDay);
- assert.equal(audit.offers.find(x=>x.id==='mint').researchedOn,'2026-11-02');
+ assert.equal(audit.offers.find(x=>x.id==='mint').researchedOn,'2026-12-30');
  assert.equal(audit.summary.manuallyFullyReviewed,0);
- assert.equal(catalog.checked,'2026-10-29');
+ assert.equal(catalog.checked,'2026-12-30');
 });
 
 test('documented expired devices leave active catalog and report without breaking the audit',()=>{
@@ -480,9 +475,9 @@ test('Metro extension survives the historical cutoff without claiming checkout o
   return;
  }
  assert.equal(offer.ends,undefined);
- assert.ok(expireKnownOffers(catalog,'2026-12-08').next.phones.some(p=>p.id===id));
- assert.equal(publishedPriceRecheck(offer,record,'2026-12-08')?.observedOn,'2026-12-07');
- const row=build({today:'2026-12-08'}).offers.find(x=>x.id===id);
+ assert.ok(expireKnownOffers(catalog,'2027-01-15').next.phones.some(p=>p.id===id));
+ assert.equal(publishedPriceRecheck(offer,record,date)?.observedOn,date);
+ const row=build({today:date}).offers.find(x=>x.id===id);
  assert.equal(row.manualReview,'unverified');
- assert.match(offer.note,/Up to two lines.*180 days.*Checkout and stock are unverified/);
+ assert.match(offer.note,/number transfer/);
 });

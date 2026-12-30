@@ -11,7 +11,7 @@ import {activeResearchFixture} from './helpers/active-research-fixture.mjs';
 const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
 const catalog=read('site/data/deals.json'),research=activeResearchFixture(catalog,read('site/data/research-evidence.json'));
 const total=catalog.plans.length+catalog.phones.length;
-const ledger={schema:1,offers:{}},today='2026-11-23';
+const ledger={schema:1,offers:{}},today='2026-12-30';
 const retailerEvidence=read('site/data/retailer-evidence.json');
 const device=id=>catalog.phones.find(p=>p.id===id);
 const plan=id=>catalog.plans.find(p=>p.id===id);
@@ -32,11 +32,11 @@ test('Cricket yearly BYOD rate is $300 due upfront, never $25 due monthly',()=>{
  assert.equal(verificationState(p,ledger.offers?.['cricket-25'],today).status,'unverified');
 });
 
-test('Three retailer price holds persist despite one published in-store headline',()=>{
- for(const id of ['wm-vzpre-a17','wm-st-a17','simple-a16']){
+test('Two retailer price holds persist despite one published in-store headline',()=>{
+ for(const id of ['wm-vzpre-a17','wm-st-a17']){
   const p=device(id);
   assert.ok(p.listingHold.length>30);
-  if(id==='wm-st-a17')assert.equal(researchStatus(p,research.records[id],{today}).state,'published_match');
+  if(id==='wm-st-a17')assert.equal(researchStatus(p,research.records[id],{today:'2026-11-23'}).state,'published_match');
   else assert.equal(research.records[id],undefined,'other retailer claims not supported by official carrier research');
   assert.equal(phoneCost(p).due,null);
   assert.equal(phoneCosts(p).dueToday,null);
@@ -81,15 +81,15 @@ test('Audit accurately separates published matching baselines, partial financing
  const audit=buildResearchAudit({catalog,research,ledger,today});
  assert.deepEqual([audit.summary.offers,audit.summary.researched,audit.summary.publishedPriceMatches,
   audit.summary.publishedPartial,audit.summary.notResearched,audit.summary.listingHolds,audit.summary.manuallyFullyReviewed],
-  [total,total-2,total-7,4,2,3,0]);
- assert.ok(['wm-vzpre-a17','wm-st-a17','simple-a16'].every(id=>
-  audit.offers.some(x=>x.id===id&&x.researchState===(id==='wm-st-a17'?'published_match':'not_researched')&&x.listingHold)));
+  [total,total-1,total-7,4,1,2,0]);
+ assert.ok(['wm-vzpre-a17','wm-st-a17'].every(id=>
+  audit.offers.some(x=>x.id===id&&x.researchState===(id==='wm-st-a17'?'aged':'not_researched')&&x.listingHold)));
 });
 
 test('Retailer product observations never convert unsupported zero-dollar promotions into approved checkout amounts',()=>{
  const observations=validateRetailerEvidence({catalog,retailerEvidence});
- assert.equal(observations.count,3);
- for(const id of ['wm-vzpre-a17','wm-st-a17','simple-a16']){
+ assert.equal(observations.count,2);
+ for(const id of ['wm-vzpre-a17','wm-st-a17']){
   const record=observations.records[id],offer=device(id);
   assert.equal(record.selectedPromotionVerified,false);
   assert.equal(record.observedOn,'2026-11-02');
@@ -102,17 +102,15 @@ test('Retailer product observations never convert unsupported zero-dollar promot
   assert.equal(observations.records[id].observedOnlineDevicePrice,99.88);
   assert.equal(observations.records[id].sourceType,'retailer_online_listing');
  }
- assert.equal(observations.records['simple-a16'].observedOnlineDevicePrice,null);
  const audit=buildResearchAudit({catalog,ledger,research,retailerEvidence,today});
- assert.equal(audit.summary.retailerObservations,3);
- assert.equal(audit.summary.researched,total-2,'retailer observations must NOT increase carrier source coverage');
- assert.equal(audit.summary.notResearched,2);
+ assert.equal(audit.summary.retailerObservations,2);
+ assert.equal(audit.summary.researched,total-1,'retailer observations must NOT increase carrier source coverage');
+ assert.equal(audit.summary.notResearched,1);
  assert.equal(audit.summary.manuallyFullyReviewed,0);
  const page=renderResearchPage({catalog,ledger,research,retailerEvidence,today});
  assert.match(page,/Separate dated page observation/);
  assert.match(page,/Observed retailer ONLINE device price: \$99\.88/);
  assert.match(page,/NOT a verified activation offer/);
- assert.match(page,/Online device price not independently established/);
 });
 
 test('Reject retailer evidence that overclaims an activation, changes source or uses invented cash',()=>{
@@ -123,7 +121,7 @@ test('Reject retailer evidence that overclaims an activation, changes source or 
  };
  assert.throws(update('wm-vzpre-a17',{selectedPromotionVerified:true}),/cannot be treated/);
  assert.throws(update('wm-st-a17',{url:'https://example.com/fake-offer'}),/cannot be treated/);
- assert.throws(update('simple-a16',{observedOnlineDevicePrice:0}),/cannot be treated/);
+ assert.throws(update('wm-st-a17',{observedOnlineDevicePrice:-1}),/cannot be treated/);
  assert.throws(update('wm-vzpre-a17',{sourceType:'carrier_dynamic_page_inconclusive'}),/cannot be treated/);
  const extra=structuredClone(retailerEvidence);
  extra.records['made-up']={...extra.records['wm-vzpre-a17']};

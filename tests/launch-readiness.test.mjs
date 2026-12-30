@@ -12,7 +12,7 @@ const total=catalog.plans.length+catalog.phones.length;
 const retailerEvidence=read('site/data/retailer-evidence.json');
 const ledger={schema:1,offers:{}};
 const status=read('site/data/status.json');
-const today='2026-11-23';
+const today='2026-12-30';
 const model=()=>assessReadiness({catalog,research,retailerEvidence,ledger,status,today});
 
 test('new-line finder forwards confirmed eligibility into phone cost and does not invent unconfirmed savings',()=>{
@@ -36,7 +36,7 @@ test('public beta report uses repository evidence, not product page impressions 
  assert.equal(r.commercialStage,'blocked_pending_external_evidence');
  assert.deepEqual([r.source.total,r.source.researched,r.source.matched,r.source.partial,
   r.source.unresearched,r.source.retailerHolds,r.checkout.reviewed],
-  [total,total-2,total-7,4,2,3,0]);
+  [total,total-1,total-7,4,1,2,0]);
  assert.equal(r.checkout.unverified,total);
  assert.equal(r.ownerGates.length,6);
  assert.ok(r.ownerGates.every(g=>g.state!=='complete'));

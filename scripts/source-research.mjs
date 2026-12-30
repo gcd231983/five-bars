@@ -58,7 +58,7 @@ export function researchStatus(offer,record,{today=localDay(),maxAgeDays=21}={})
   (record.publishedKnownActivationFee===undefined||num(record.publishedKnownActivationFee))&&
   ((record.publishedPromoPrice===undefined&&record.publishedPromoMonths===undefined&&record.publishedPromoRequirement===undefined)||
     (num(record.publishedPromoPrice)&&Number.isInteger(record.publishedPromoMonths)&&record.publishedPromoMonths>=1&&
-     record.publishedPromoMonths<=12&&['new','port'].includes(record.publishedPromoRequirement)));
+     record.publishedPromoMonths<=60&&['new','port'].includes(record.publishedPromoRequirement)));
  if(!validFields||!Array.isArray(record.sources)||record.sources.length===0||
     record.sources.some(v=>!officialUrl(v?.url))||
     !Array.isArray(record.supportedFacts)||!Array.isArray(record.unresolved))

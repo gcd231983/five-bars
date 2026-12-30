@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-30",
   "researchObservedOn": "2026-11-02",
-  "latestPriceRecheckOn": null,
+  "latestPriceRecheckOn": "2026-12-30",
   "scope": "Public official pages and consumer labels only; NOT checkout validation, actual product eligibility, complete terms or guaranteed pricing.",
   "summary": {
-    "latestPublishedPriceRechecks": 0,
-    "offers": 78,
-    "researched": 76,
-    "publishedPriceMatches": 0,
-    "publishedPartial": 0,
-    "listingHolds": 3,
-    "retailerObservations": 3,
+    "latestPublishedPriceRechecks": 51,
+    "offers": 75,
+    "researched": 74,
+    "publishedPriceMatches": 68,
+    "publishedPartial": 4,
+    "listingHolds": 2,
+    "retailerObservations": 2,
     "conflictingOrInvalid": 1,
-    "aged": 75,
-    "notResearched": 2,
+    "aged": 1,
+    "notResearched": 1,
     "manuallyFullyReviewed": 0,
-    "needingFullTerms": 78,
-    "availabilityHolds": 6
+    "needingFullTerms": 75,
+    "availabilityHolds": 4
   },
   "offers": [
     {
@@ -33,16 +33,21 @@
       "catalogPrice": 25,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.usmobile.com/broadband-facts"
+      },
       "sourceUrls": [
         "https://www.usmobile.com/broadband-facts",
         "https://www.usmobile.com/plans",
         "https://www.usmobile.com/help/docs/our-plans/core-plans/unlimited-data-plans",
-        "https://www.usmobile.com/blog/cell-phone-plans/"
+        "https://www.usmobile.com/blog/cell-phone-plans/",
+        "https://www.usmobile.com/blog/best-unlimited-data-plan-december-2026/"
       ]
     },
     {
@@ -58,11 +63,15 @@
       "catalogPrice": 44,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.usmobile.com/broadband-facts"
+      },
       "sourceUrls": [
         "https://www.usmobile.com/broadband-facts",
         "https://www.usmobile.com/plans",
@@ -83,11 +92,15 @@
       "catalogPrice": 25,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.visible.com/plans"
+      },
       "sourceUrls": [
         "https://www.visible.com/buy/plans",
         "https://www.visible.com/content/value/visible/en/help/about-visible/plan-features.html",
@@ -107,11 +120,15 @@
       "catalogPrice": 35,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.visible.com/plans"
+      },
       "sourceUrls": [
         "https://www.visible.com/buy/plans",
         "https://www.visible.com/content/value/visible/en/help/about-visible/plan-features.html",
@@ -131,11 +148,15 @@
       "catalogPrice": 45,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.visible.com/plans"
+      },
       "sourceUrls": [
         "https://www.visible.com/buy/plans",
         "https://www.visible.com/content/value/visible/en/help/about-visible/plan-features.html",
@@ -155,11 +176,15 @@
       "catalogPrice": 25,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.totalwireless.com/m/plans/smartphone"
+      },
       "sourceUrls": [
         "https://www.totalwireless.com/m/plans/smartphone",
         "https://www.totalwireless.com/m/byop"
@@ -178,11 +203,11 @@
       "catalogPrice": 60,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.totalwireless.com/m/plans"
       ]
@@ -200,11 +225,15 @@
       "catalogPrice": 30,
       "billingMonths": 12,
       "billingUpfront": 360,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.mintmobile.com/phone-plans/12-month-plans/?selected=MINT-UNLIMITED-12"
+      },
       "sourceUrls": [
         "https://www.mintmobile.com/phone-plans/12-month-plans/",
         "https://www.mintmobile.com/phone-plans/3-month-plans/",
@@ -225,11 +254,11 @@
       "catalogPrice": 25,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.metrobyt-mobile.com/phone-plans"
       ]
@@ -244,14 +273,14 @@
       "listingHold": null,
       "listedUrl": "https://www.metrobyt-mobile.com/phone-plans",
       "retailerObservation": null,
-      "catalogPrice": 60,
+      "catalogPrice": 55,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.metrobyt-mobile.com/phone-plans"
       ]
@@ -269,11 +298,15 @@
       "catalogPrice": 25,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.boostmobile.com/plans"
+      },
       "sourceUrls": [
         "https://www.boostmobile.com/plans"
       ]
@@ -291,11 +324,15 @@
       "catalogPrice": 25,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.straighttalk.com/whyst/bring-your-own-phone"
+      },
       "sourceUrls": [
         "https://www.straighttalk.com/whyst/bring-your-own-phone"
       ]
@@ -313,11 +350,15 @@
       "catalogPrice": 25,
       "billingMonths": 12,
       "billingUpfront": 300,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.cricketwireless.com/shop/cell-phone-plans/select"
+      },
       "sourceUrls": [
         "https://www.cricketwireless.com/shop/cell-phone-plans/select"
       ]
@@ -335,16 +376,21 @@
       "catalogPrice": 60,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.cricketwireless.com/shop/cell-phone-plans/select"
+      },
       "sourceUrls": [
         "https://www.cricketwireless.com/support/plans-and-features/plans",
         "https://qrcricket.cricketwireless.com/en_US/unl50.html",
         "https://qrcricket.cricketwireless.com/en_US/rate-plan-mutli.html",
-        "https://www.cricketwireless.com/shop/cell-phone-plans/select"
+        "https://www.cricketwireless.com/shop/cell-phone-plans/select",
+        "https://www.cricketwireless.com/plans/phone"
       ]
     },
     {
@@ -360,11 +406,15 @@
       "catalogPrice": 45,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.tracfone.com/plans/tracfone-freedom-30-days"
+      },
       "sourceUrls": [
         "https://www.tracfone.com/plans/tracfone-freedom-30-days"
       ]
@@ -382,11 +432,15 @@
       "catalogPrice": 49,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.ultramobile.com/product/unlimited-prepaid-plan/"
+      },
       "sourceUrls": [
         "https://www.ultramobile.com/product/unlimited-prepaid-plan/"
       ]
@@ -404,11 +458,15 @@
       "catalogPrice": 35,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://fi.google.com/about/plans"
+      },
       "sourceUrls": [
         "https://fi.google.com/about/plans"
       ]
@@ -426,11 +484,15 @@
       "catalogPrice": 10,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.usmobile.com/broadband-facts"
+      },
       "sourceUrls": [
         "https://www.usmobile.com/broadband-facts",
         "https://www.usmobile.com/plans"
@@ -449,11 +511,15 @@
       "catalogPrice": 19,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.ultramobile.com/product/4gb-prepaid-plan/"
+      },
       "sourceUrls": [
         "https://www.ultramobile.com/product/4gb-prepaid-plan/"
       ]
@@ -471,11 +537,15 @@
       "catalogPrice": 15,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://tello.com/buy/custom_plans"
+      },
       "sourceUrls": [
         "https://tello.com/buy/custom_plans",
         "https://blog.tello.com/news/halloween-deal-10gb-for-10-mo-first-3-months/",
@@ -495,14 +565,19 @@
       "catalogPrice": 20,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.consumercellular.com/shopping/choose/plan"
+      },
       "sourceUrls": [
         "https://www.consumercellular.com/shopping/choose/plan",
-        "https://www.consumercellular.com/shopping/choose/plan"
+        "https://www.consumercellular.com/shopping/choose/plan",
+        "https://savings.consumercellular.com/cell-phone-plans/seniors"
       ]
     },
     {
@@ -518,11 +593,15 @@
       "catalogPrice": 10,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://tello.com/buy/custom_plans"
+      },
       "sourceUrls": [
         "https://tello.com/buy/custom_plans",
         "https://tello.com/buy/custom_plans?plan=2000-unlimited"
@@ -541,11 +620,15 @@
       "catalogPrice": 20,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://tello.com/buy/custom_plans"
+      },
       "sourceUrls": [
         "https://tello.com/buy/custom_plans",
         "https://tello.com/buy/custom_plans?plan=unlimited-unlim-unlim"
@@ -564,11 +647,15 @@
       "catalogPrice": 25,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://tello.com/buy/custom_plans"
+      },
       "sourceUrls": [
         "https://tello.com/buy/custom_plans",
         "https://tello.com/buy/custom_plans?plan=unlimited-unlim-unlim",
@@ -589,11 +676,15 @@
       "catalogPrice": 20,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.h2owireless.com/plan/monthly"
+      },
       "sourceUrls": [
         "https://www.h2owireless.com/plan/monthly"
       ]
@@ -611,11 +702,15 @@
       "catalogPrice": 30,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.h2owireless.com/plan/monthly"
+      },
       "sourceUrls": [
         "https://www.h2owireless.com/plan/monthly"
       ]
@@ -633,11 +728,15 @@
       "catalogPrice": 15,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://support.hellohelium.com/en/articles/17734883-plans-pricing"
+      },
       "sourceUrls": [
         "https://support.hellohelium.com/en/articles/17734883-plans-pricing"
       ]
@@ -655,11 +754,15 @@
       "catalogPrice": 30,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://support.hellohelium.com/en/articles/17734883-plans-pricing"
+      },
       "sourceUrls": [
         "https://support.hellohelium.com/en/articles/17734883-plans-pricing"
       ]
@@ -677,11 +780,15 @@
       "catalogPrice": 14.88,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://mymobilex.com/all-faqs/"
+      },
       "sourceUrls": [
         "https://mymobilex.com/all-faqs/"
       ]
@@ -699,11 +806,15 @@
       "catalogPrice": 24.88,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://mymobilex.com/all-faqs/"
+      },
       "sourceUrls": [
         "https://mymobilex.com/all-faqs/"
       ]
@@ -721,11 +832,15 @@
       "catalogPrice": 10,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://my.redpocket.com/plans"
+      },
       "sourceUrls": [
         "https://my.redpocket.com/plans"
       ]
@@ -743,11 +858,15 @@
       "catalogPrice": 20,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://my.redpocket.com/plans"
+      },
       "sourceUrls": [
         "https://my.redpocket.com/plans",
         "https://www.redpocket.com/"
@@ -766,11 +885,15 @@
       "catalogPrice": 30,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://my.redpocket.com/plans"
+      },
       "sourceUrls": [
         "https://my.redpocket.com/plans",
         "https://www.redpocket.com/"
@@ -789,13 +912,18 @@
       "catalogPrice": 5,
       "billingMonths": 12,
       "billingUpfront": 60,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://annualplans.good2gomobile.com/home-page"
+      },
       "sourceUrls": [
-        "https://annualplans.good2gomobile.com/home-page"
+        "https://annualplans.good2gomobile.com/home-page",
+        "https://annualplans.good2gomobile.com/home"
       ]
     },
     {
@@ -811,13 +939,18 @@
       "catalogPrice": 10,
       "billingMonths": 12,
       "billingUpfront": 120,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://annualplans.good2gomobile.com/home-page"
+      },
       "sourceUrls": [
-        "https://annualplans.good2gomobile.com/home-page"
+        "https://annualplans.good2gomobile.com/home-page",
+        "https://annualplans.good2gomobile.com/home"
       ]
     },
     {
@@ -833,13 +966,18 @@
       "catalogPrice": 20,
       "billingMonths": 12,
       "billingUpfront": 240,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://annualplans.good2gomobile.com/home-page"
+      },
       "sourceUrls": [
-        "https://annualplans.good2gomobile.com/home-page"
+        "https://annualplans.good2gomobile.com/home-page",
+        "https://annualplans.good2gomobile.com/home"
       ]
     },
     {
@@ -855,11 +993,15 @@
       "catalogPrice": 16,
       "billingMonths": 12,
       "billingUpfront": 192,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.h2owireless.com/plan/monthly"
+      },
       "sourceUrls": [
         "https://www.h2owireless.com/plan/monthly"
       ]
@@ -877,11 +1019,15 @@
       "catalogPrice": 24,
       "billingMonths": 12,
       "billingUpfront": 288,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.h2owireless.com/plan/monthly"
+      },
       "sourceUrls": [
         "https://www.h2owireless.com/plan/monthly"
       ]
@@ -899,11 +1045,15 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.metrobyt-mobile.com/deals/free-phones"
+      },
       "sourceUrls": [
         "https://www.metrobyt-mobile.com/deals/free-phones"
       ]
@@ -921,11 +1071,15 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.metrobyt-mobile.com/deals/free-phones"
+      },
       "sourceUrls": [
         "https://www.metrobyt-mobile.com/cell-phone/samsung-galaxy-a17-5g",
         "https://www.metrobyt-mobile.com/deals/40period",
@@ -945,15 +1099,20 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.metrobyt-mobile.com/deals"
+      },
       "sourceUrls": [
         "https://www.metrobyt-mobile.com/cell-phone/samsung-galaxy-a37-5g",
         "https://www.metrobyt-mobile.com/deals/40period",
-        "https://www.metrobyt-mobile.com/deals"
+        "https://www.metrobyt-mobile.com/deals",
+        "https://www.metrobyt-mobile.com/deals/free-phones"
       ]
     },
     {
@@ -969,13 +1128,18 @@
       "catalogPrice": 99.99,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.metrobyt-mobile.com/cell-phone/apple-iphone-16e"
+      },
       "sourceUrls": [
-        "https://www.metrobyt-mobile.com/cell-phone/apple-iphone-16e"
+        "https://www.metrobyt-mobile.com/cell-phone/apple-iphone-16e",
+        "https://www.metrobyt-mobile.com/deals/apple"
       ]
     },
     {
@@ -991,11 +1155,15 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.cricketwireless.com/shop/smartphones/motorola-moto-g-power-2026-evening-blue"
+      },
       "sourceUrls": [
         "https://www.cricketwireless.com/shop/smartphones/motorola-moto-g-power-2026-evening-blue",
         "https://www.cricketwireless.com/plans/phone"
@@ -1014,11 +1182,15 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.cricketwireless.com/shop/smartphones/motorola-moto-g-2026-slipstream"
+      },
       "sourceUrls": [
         "https://www.cricketwireless.com/shop/smartphones/motorola-moto-g-2026-slipstream",
         "https://www.cricketwireless.com/plans/phone"
@@ -1037,11 +1209,11 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.cricketwireless.com/shop/smartphones/samsung-galaxy-a17-5g-black"
       ]
@@ -1059,11 +1231,15 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.cricketwireless.com/shop/smartphones/motorola-moto-g-stylus-2025-gibraltar-sea"
+      },
       "sourceUrls": [
         "https://www.cricketwireless.com/shop/smartphones/motorola-moto-g-stylus-2025-gibraltar-sea"
       ]
@@ -1081,36 +1257,14 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.cricketwireless.com/shop/smartphones/apple-iphone-16e-128gb-black",
         "https://www.cricketwireless.com/current-phone-and-plan-deals/all-deals"
-      ]
-    },
-    {
-      "id": "cricket-s25fe",
-      "carrier": "Cricket",
-      "offer": "Samsung Galaxy S25 FE",
-      "kind": "phone",
-      "availability": "out_of_stock",
-      "availabilityObservedOn": "2026-11-02",
-      "listingHold": null,
-      "listedUrl": "https://www.cricketwireless.com/shop/smartphones/samsung-galaxy-s25-fe-jetblack",
-      "retailerObservation": null,
-      "catalogPrice": 29.99,
-      "billingMonths": 1,
-      "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
-      "issues": [],
-      "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
-      "sourceUrls": [
-        "https://www.cricketwireless.com/shop/smartphones/samsung-galaxy-s25-fe-jetblack"
       ]
     },
     {
@@ -1126,11 +1280,11 @@
       "catalogPrice": 29.99,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.cricketwireless.com/shop/smartphones/motorola-razr-2025-parfait-pink"
       ]
@@ -1148,11 +1302,15 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.cricketwireless.com/shop/smartphones/samsung-galaxy-a37-5g-awesome-charcoal"
+      },
       "sourceUrls": [
         "https://www.cricketwireless.com/shop/smartphones/samsung-galaxy-a37-5g-awesome-charcoal"
       ]
@@ -1170,11 +1328,15 @@
       "catalogPrice": 9.99,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.att.com/buy/prepaid-phones/motorola-moto-g-2026-prepaid.html"
+      },
       "sourceUrls": [
         "https://www.att.com/buy/prepaid-phones/motorola-moto-g-2026-prepaid.html",
         "https://www.att.com/buy/prepaid-phones/browse/motorola/"
@@ -1193,11 +1355,11 @@
       "catalogPrice": 29.99,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.boostmobile.com/deals"
       ]
@@ -1212,14 +1374,14 @@
       "listingHold": null,
       "listedUrl": "https://www.boostmobile.com/shop/pixel-10a-002729.html",
       "retailerObservation": null,
-      "catalogPrice": 49.99,
+      "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.boostmobile.com/deals"
       ]
@@ -1237,11 +1399,11 @@
       "catalogPrice": 29.99,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.boostmobile.com/deals"
       ]
@@ -1259,11 +1421,15 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.boostmobile.com/deals"
+      },
       "sourceUrls": [
         "https://www.boostmobile.com/deals"
       ]
@@ -1281,11 +1447,15 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.boostmobile.com/deals"
+      },
       "sourceUrls": [
         "https://www.boostmobile.com/deals"
       ]
@@ -1303,11 +1473,15 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.boostmobile.com/deals"
+      },
       "sourceUrls": [
         "https://www.boostmobile.com/deals"
       ]
@@ -1325,11 +1499,11 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.boostmobile.com/deals",
         "https://www.boostmobile.com/shop/moto-g-stylus-2025.html"
@@ -1348,11 +1522,11 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.totalwireless.com/buy/smartphones/samsung-galaxy-a17-5g-prepaid"
       ]
@@ -1370,11 +1544,11 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.totalwireless.com/buy/phones/moto-g-stylus-5g-2025-prepaid",
         "https://www.totalwireless.com/m/plans"
@@ -1393,11 +1567,15 @@
       "catalogPrice": 39.99,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.totalwireless.com/buy/phones/samsung-galaxy-a27-prepaid"
+      },
       "sourceUrls": [
         "https://www.totalwireless.com/buy/phones/samsung-galaxy-a27-prepaid",
         "https://www.totalwireless.com/m/bundles"
@@ -1416,11 +1594,15 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.totalwireless.com/buy/phones/samsung-galaxy-a36-5g-prepaid"
+      },
       "sourceUrls": [
         "https://www.totalwireless.com/buy/phones/samsung-galaxy-a36-5g-prepaid",
         "https://www.totalwireless.com/m/bundles"
@@ -1439,11 +1621,11 @@
       "catalogPrice": 199.99,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.totalwireless.com/buy/phones/apple-iphone-16e-prepaid",
         "https://www.totalwireless.com/m/plans"
@@ -1462,11 +1644,11 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.verizon.com/prepaid/deals/",
         "https://www.verizon.com/prepaid/"
@@ -1485,14 +1667,15 @@
       "catalogPrice": 349.99,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.verizon.com/smartphones/apple-iphone-16e-prepaid/",
-        "https://www.verizon.com/prepaid/"
+        "https://www.verizon.com/prepaid/",
+        "https://www.verizon.com/prepaid/deals/"
       ]
     },
     {
@@ -1553,7 +1736,7 @@
       "billingMonths": 1,
       "billingUpfront": null,
       "researchState": "aged",
-      "researchLabel": "Published evidence is 56 days old; reconfirm",
+      "researchLabel": "Published evidence is 57 days old; reconfirm",
       "issues": [],
       "manualReview": "unverified",
       "researchedOn": "2026-11-03",
@@ -1575,11 +1758,15 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.straighttalk.com/all-phones/samsung-galaxy-a17-5g-prepaid"
+      },
       "sourceUrls": [
         "https://www.straighttalk.com/all-phones/samsung-galaxy-a17-5g-prepaid",
         "https://www.straighttalk.com/all-plans"
@@ -1598,11 +1785,15 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
+      "publishedPriceRecheck": {
+        "observedOn": "2026-12-30",
+        "sourceUrl": "https://www.straighttalk.com/all-phones/moto-g-stylus-5g-2025-prepaid"
+      },
       "sourceUrls": [
         "https://www.straighttalk.com/all-phones/moto-g-stylus-5g-2025-prepaid",
         "https://www.straighttalk.com/all-plans"
@@ -1621,48 +1812,16 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.tracfone.com/phone/samsung-galaxy-a17-5g-prepaid",
         "https://www.tracfone.com/plans/tracfone-freedom-90-days",
         "https://www.tracfone.com/products/plans-and-services/phone-service-plans.html"
       ]
-    },
-    {
-      "id": "simple-a16",
-      "carrier": "Simple Mobile",
-      "offer": "Samsung Galaxy A16",
-      "kind": "phone",
-      "availability": null,
-      "availabilityObservedOn": null,
-      "listingHold": "Simple Mobile's dynamic handset store has not yielded an attributable carrier-published $0 Galaxy A16 plus $50 plan offer for this specific selected purchase path. Do not treat third-party comparison snippets as an official checkout, customer eligibility or current stock confirmation.",
-      "listedUrl": "https://shop.simplemobile.com/shop/en/simplemobile/phones/sm-samsung-galaxy-a16-5g",
-      "retailerObservation": {
-        "observedOn": "2026-11-02",
-        "sourceType": "carrier_dynamic_page_inconclusive",
-        "url": "https://shop.simplemobile.com/shop/en/simplemobile/phones/sm-samsung-galaxy-a16-5g",
-        "observedOnlineDevicePrice": null,
-        "selectedPromotionVerified": false,
-        "summary": "The selected Simple Mobile dynamic product page did not yield a reliably attributable published $0 Galaxy A16 handset with a $50 plan; no online price observation is certified.",
-        "unresolved": [
-          "Obtain accessible first-party offer price and required service plan for the exact Galaxy A16 model.",
-          "Observe checkout taxes, activation charges, selected eligibility and current stock.",
-          "Confirm the current offer URL, device lock policy, renewal and early-cancellation rules."
-        ]
-      },
-      "catalogPrice": 0,
-      "billingMonths": 1,
-      "billingUpfront": null,
-      "researchState": "not_researched",
-      "researchLabel": "No official-source research recorded",
-      "issues": [],
-      "manualReview": "unverified",
-      "researchedOn": null,
-      "sourceUrls": []
     },
     {
       "id": "mint-p11",
@@ -1677,36 +1836,13 @@
       "catalogPrice": 579,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
+      "researchState": "published_match",
+      "researchLabel": "Official conditional device headline matched on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.mintmobile.com/devices/google-pixel-11/13630805/",
-        "https://www.mintmobile.com/deals/"
-      ]
-    },
-    {
-      "id": "mint-s26fe",
-      "carrier": "Mint Mobile",
-      "offer": "Samsung Galaxy S26 FE + 12 months unlimited",
-      "kind": "phone",
-      "availability": "out_of_stock",
-      "availabilityObservedOn": "2026-11-02",
-      "listingHold": null,
-      "listedUrl": "https://www.mintmobile.com/deals/",
-      "retailerObservation": null,
-      "catalogPrice": 480,
-      "billingMonths": 1,
-      "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 57 days old; reconfirm",
-      "issues": [],
-      "manualReview": "unverified",
-      "researchedOn": "2026-11-02",
-      "sourceUrls": [
-        "https://www.mintmobile.com/devices/samsung-galaxy-s26-fe/13893739/",
         "https://www.mintmobile.com/deals/"
       ]
     },
@@ -1720,14 +1856,14 @@
       "listingHold": null,
       "listedUrl": "https://app.usmobile.com/shop/product/google-pixel-11",
       "retailerObservation": null,
-      "catalogPrice": 539,
+      "catalogPrice": 399,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_partial",
+      "researchLabel": "Official conditional device facts published; qualifying service cash remains unpriced on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://app.usmobile.com/shop/product/google-pixel-11"
       ]
@@ -1771,14 +1907,15 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_partial",
+      "researchLabel": "Official conditional device facts published; qualifying service cash remains unpriced on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.t-mobile.com/offers/promotional-offer-details/?msockid=2793d0ace9df64da067ac653e87665dc",
-        "https://www.t-mobile.com/responsibility/consumer-info/policies/sim-unlock-policy"
+        "https://www.t-mobile.com/responsibility/consumer-info/policies/sim-unlock-policy",
+        "https://www.t-mobile.com/offers/apple-iphone-deals"
       ]
     },
     {
@@ -1794,11 +1931,11 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_partial",
+      "researchLabel": "Official conditional device facts published; qualifying service cash remains unpriced on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.verizon.com/support/pro-plus-early-upgrade-faqs/",
         "https://www.verizon.com/about/news/iphone-duo-verizon-offers",
@@ -1818,11 +1955,11 @@
       "catalogPrice": 0,
       "billingMonths": 1,
       "billingUpfront": null,
-      "researchState": "aged",
-      "researchLabel": "Published evidence is 36 days old; reconfirm",
+      "researchState": "published_partial",
+      "researchLabel": "Official conditional device facts published; qualifying service cash remains unpriced on 2026-12-30",
       "issues": [],
       "manualReview": "unverified",
-      "researchedOn": "2026-11-23",
+      "researchedOn": "2026-12-30",
       "sourceUrls": [
         "https://www.att.com/cfd/wireless/",
         "https://www.att.com/buy/phones/apple-iphone-18-pro.html"
