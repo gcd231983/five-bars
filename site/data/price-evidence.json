@@ -1,61 +1,61 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-30T17:43:23.100Z",
+  "generatedAt": "2026-12-30T21:46:35.370Z",
   "source": "https://www.boostmobile.com/deals",
   "scope": "Exact advertised device price, required service plan and number-port headline only; no financing/unlocking/fees/checkout confirmation.",
   "method": "Conservative strict official-page text extraction. No AI, no automatic catalog price edits.",
   "summary": {
     "offersChecked": 3,
-    "headlineMatches": 3,
+    "headlineMatches": 1,
     "priceMismatches": 0,
-    "missingOrAmbiguous": 0,
+    "missingOrAmbiguous": 2,
     "sourceUnavailable": 0,
-    "observationsRecorded": 3,
-    "needReview": 0
+    "observationsRecorded": 1,
+    "needReview": 2
   },
   "offers": {
     "boost-motog": {
       "scope": "advertised_device_and_plan_headline",
-      "state": "headline_matched",
-      "checkedAt": "2026-12-30T17:43:23.100Z",
+      "state": "not_found",
+      "checkedAt": "2026-12-30T21:46:35.370Z",
       "sourceUrl": "https://www.boostmobile.com/deals",
       "sourceHost": "boostmobile.com",
       "model": "Moto G 2026",
       "catalogPrice": 0,
       "catalogPlanPrice": 60,
       "catalogPort": true,
-      "observedPrice": 0,
-      "observedPlanPrice": 60,
-      "observedPort": true,
-      "observedPlanName": "Unlimited Premium",
-      "evidenceDigest": "50e038309a23e8966546",
-      "modelOccurrences": 1,
+      "observedPrice": null,
+      "observedPlanPrice": null,
+      "observedPort": null,
+      "observedPlanName": null,
+      "evidenceDigest": null,
+      "modelOccurrences": 0,
       "fullTermsVerified": false,
-      "note": "Official page text matches the device price, required plan and number transfer; other conditions are NOT verified."
+      "note": "Exact model/price/plan wording not found. It may have changed or disappeared."
     },
     "boost-a17": {
       "scope": "advertised_device_and_plan_headline",
-      "state": "headline_matched",
-      "checkedAt": "2026-12-30T17:43:23.100Z",
+      "state": "not_found",
+      "checkedAt": "2026-12-30T21:46:35.370Z",
       "sourceUrl": "https://www.boostmobile.com/deals",
       "sourceHost": "boostmobile.com",
       "model": "Samsung Galaxy A17 5G",
       "catalogPrice": 0,
       "catalogPlanPrice": 50,
       "catalogPort": true,
-      "observedPrice": 0,
-      "observedPlanPrice": 50,
-      "observedPort": true,
-      "observedPlanName": "Unlimited+",
-      "evidenceDigest": "24c56093d385f90ef0c0",
-      "modelOccurrences": 1,
+      "observedPrice": null,
+      "observedPlanPrice": null,
+      "observedPort": null,
+      "observedPlanName": null,
+      "evidenceDigest": null,
+      "modelOccurrences": 0,
       "fullTermsVerified": false,
-      "note": "Official page text matches the device price, required plan and number transfer; other conditions are NOT verified."
+      "note": "Exact model/price/plan wording not found. It may have changed or disappeared."
     },
     "boost-gplay": {
       "scope": "advertised_device_and_plan_headline",
       "state": "headline_matched",
-      "checkedAt": "2026-12-30T17:43:23.100Z",
+      "checkedAt": "2026-12-30T21:46:35.370Z",
       "sourceUrl": "https://www.boostmobile.com/deals",
       "sourceHost": "boostmobile.com",
       "model": "Moto G Play 2026",
@@ -72,5 +72,26 @@
       "note": "Official page text matches the device price, required plan and number transfer; other conditions are NOT verified."
     }
   },
-  "alerts": []
+  "alerts": [
+    {
+      "id": "boost-motog",
+      "type": "price_evidence_not_found",
+      "reason": "Exact model/price/plan wording not found. It may have changed or disappeared.",
+      "currentPrice": 0,
+      "observedPrice": null,
+      "currentPlanPrice": 60,
+      "observedPlanPrice": null,
+      "source": "https://www.boostmobile.com/deals"
+    },
+    {
+      "id": "boost-a17",
+      "type": "price_evidence_not_found",
+      "reason": "Exact model/price/plan wording not found. It may have changed or disappeared.",
+      "currentPrice": 0,
+      "observedPrice": null,
+      "currentPlanPrice": 50,
+      "observedPlanPrice": null,
+      "source": "https://www.boostmobile.com/deals"
+    }
+  ]
 }
