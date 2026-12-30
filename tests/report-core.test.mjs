@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {ISSUE_URL,REPORT_TYPES,reportLink,findReportOffer,reportSource,buildReport}
   from '../site/report-core.mjs';
-const catalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
+const catalog=JSON.parse(readFileSync(new URL('./fixtures/catalog/deals.json',import.meta.url),'utf8'));
 const today='2026-11-02';
 const params={offerId:'usm-starter',category:'price',observedAt:today,
  sourceUrl:'https://www.usmobile.com/plans',

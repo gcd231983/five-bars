@@ -180,7 +180,7 @@ test('port-in prices and phone promotions cannot rank as available without posit
  assert.equal(c({canport:true,noport:true}).year,300);
 });
 test('ultra multi-month promotional equivalents are not used as monthly payments',()=>{
- const catalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
+ const catalog=JSON.parse(readFileSync(new URL('./fixtures/catalog/deals.json',import.meta.url),'utf8'));
  const unlimited=catalog.plans.find(x=>x.id==='ultra'), four=catalog.plans.find(x=>x.id==='ultra-4');
  assert.equal(unlimited.promo,undefined);
  assert.equal(four.promo,undefined);
@@ -334,7 +334,7 @@ test('pure client-side UI file contains no AI API or paid service dependency',()
   assert.match(js,/localStorage/);
 });
 test('verification records are human-maintained and never populated by the source scanner',()=>{
-  const r=JSON.parse(readFileSync(new URL('../site/data/verifications.json',import.meta.url),'utf8'));
+  const r=JSON.parse(readFileSync(new URL('./fixtures/catalog/verifications.json',import.meta.url),'utf8'));
   assert.equal(r.schema,1);
   assert.ok(r.offers && !Array.isArray(r.offers) && typeof r.offers === 'object');
   const scanner=readFileSync(new URL('../scripts/auto-update.mjs',import.meta.url),'utf8');
@@ -343,7 +343,7 @@ test('verification records are human-maintained and never populated by the sourc
 });
 
 test('US Mobile port-in promos require separately confirmed AutoPay, preserving the regular price otherwise',()=>{
- const catalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
+ const catalog=JSON.parse(readFileSync(new URL('./fixtures/catalog/deals.json',import.meta.url),'utf8'));
  for(const [id,promoPrice,regular] of [['usm-starter',15,25],['usm-premium',25,44]]){
   const real=catalog.plans.find(p=>p.id===id);
   assert.ok(real,id+' must exist');
@@ -369,7 +369,7 @@ test('US Mobile port-in promos require separately confirmed AutoPay, preserving 
 });
 
 test('price-only comparison reports lowest selected estimate without mistaking it for best plan',()=>{
- const catalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
+ const catalog=JSON.parse(readFileSync(new URL('./fixtures/catalog/deals.json',import.meta.url),'utf8'));
  const names=['cc','cricket-supreme','tello-power'];
  const choices=names.map(id=>catalog.plans.find(plan=>plan.id===id));
  assert.ok(choices.every(Boolean));
@@ -400,7 +400,7 @@ test('price-only comparison withholds ranking for financing, expired and held ha
 
 
 test('Finder gives shoppers all 38 plans and unlimited-only results beyond the top five',()=>{
- const catalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
+ const catalog=JSON.parse(readFileSync(new URL('./fixtures/catalog/deals.json',import.meta.url),'utf8'));
  const all=rankMatches(catalog,{lines:1,dataPreference:'any'},'2026-11-06');
  assert.equal(catalog.plans.length,38);
  assert.equal(all.planMatches,38);
@@ -419,7 +419,7 @@ test('Finder gives shoppers all 38 plans and unlimited-only results beyond the t
  assert.ok(withBudget.planMatches<=unlimited.planMatches);
 });
 test('Finder returns every eligible phone match without a hidden five-item ceiling',()=>{
- const catalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
+ const catalog=JSON.parse(readFileSync(new URL('./fixtures/catalog/deals.json',import.meta.url),'utf8'));
  const ranked=rankMatches(catalog,{lines:1,newCustomer:true,canPort:true},'2026-11-06');
  assert.equal(ranked.phones.length,ranked.phoneMatches);
  assert.ok(ranked.phones.length>5);

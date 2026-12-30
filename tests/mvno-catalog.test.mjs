@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext,Script} from 'node:vm';
 import {planCost,rankMatches,offerSignature,verificationState} from '../site/value-core.mjs';
 
-const data=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
+const data=JSON.parse(readFileSync(new URL('./fixtures/catalog/deals.json',import.meta.url),'utf8'));
 const byId=id=>data.plans.find(p=>p.id===id);
 const introduced=['tello-starter','tello-power','tello-max','h2o-10gb','h2o-unlimited',
   'helium-air','helium-infinity','mobilex-unlimited10','mobilex-unlimited30',

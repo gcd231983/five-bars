@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-30T17:43:23.100Z",
+  "today": "2026-12-30",
+  "scope": "Alert triggers represent catalog deadlines and narrowly scoped observed official headline evidence. No full checkout guarantees.",
+  "summary": {
+    "active": 0,
+    "critical": 0,
+    "high": 0,
+    "historical": 2
+  },
+  "events": [
+    {
+      "offerId": "metro-motog",
+      "kind": "phone",
+      "offer": "Moto G 2026",
+      "carrier": "Metro by T-Mobile",
+      "sourceUrl": "https://www.metrobyt-mobile.com/cell-phone/motorola-moto-g-2026",
+      "key": "deadline:phone:metro-motog:2026-12-07",
+      "type": "deadline",
+      "severity": "high",
+      "dueDate": "2026-12-07",
+      "daysUntil": 0,
+      "notify": true,
+      "title": "Metro by T-Mobile Moto G 2026 — catalog promotion end date 2026-12-07",
+      "description": "The catalog lists a promotion end date 2026-12-07 (today). The carrier has not independently reconfirmed this deadline or checkout eligibility.",
+      "action": "Open the official offer page; verify end date, eligibility, required plan and checkout terms before updating the listing.",
+      "evidenceScope": "catalog_end_date_not_carrier_reconfirmed",
+      "active": false,
+      "firstSeen": "2026-11-30",
+      "lastSeen": "2026-12-07"
+    },
+    {
+      "offerId": "tello",
+      "kind": "plan",
+      "offer": "Everyday 10GB",
+      "carrier": "Tello",
+      "sourceUrl": "https://blog.tello.com/news/halloween-deal-10gb-for-10-mo-first-3-months/",
+      "key": "deadline:plan:tello:2026-11-09",
+      "type": "deadline",
+      "severity": "high",
+      "dueDate": "2026-11-09",
+      "daysUntil": 0,
+      "notify": false,
+      "title": "Tello Everyday 10GB — carrier-published promotion end date 2026-11-09",
+      "description": "The official carrier announcement (checked 2026-11-02) corroborates the published promotion end date 2026-11-09 (today). This confirms published terms only, NOT a live or customer-specific checkout total or eligibility.",
+      "action": "Keep the dated deadline visible; the scheduled Eastern-date scan removes only the introductory plan discount after the deadline. Check individual checkout taxes, charges and eligibility before purchase.",
+      "evidenceScope": "carrier_published_deadline_not_checkout",
+      "officialEvidenceObservedOn": "2026-11-02",
+      "active": false,
+      "firstSeen": "2026-11-02",
+      "lastSeen": "2026-11-09"
+    }
+  ]
+}

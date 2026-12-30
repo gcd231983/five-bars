@@ -178,7 +178,7 @@ test('one observation per day and 90 observation-day history limit',()=>{
 test('source allowlist contains only the four scoped official carriers',()=>{
  assert.deepEqual(Object.keys(MVNO_SOURCES).sort(),['good2go','h2o','helium','mobilex']);
  assert.equal(Object.keys(MVNO_PLAN_RULES).length,9);
- const d=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
+ const d=JSON.parse(readFileSync(new URL('./fixtures/catalog/deals.json',import.meta.url),'utf8'));
  for(const [key,url] of Object.entries(MVNO_SOURCES)){
    assert.ok(d.sources.some(x=>x.url===url),'source '+key+' absent from catalog');
  }

@@ -9,7 +9,7 @@ import {withTelloPromo} from './helpers/tello-promo-fixture.mjs';
 // These tests execute the actual homepage function bodies, not copies of the
 // pricing formulas. A future change to either surface must preserve parity.
 const html=readFileSync(new URL('../site/index.html',import.meta.url),'utf8');
-const catalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
+const catalog=JSON.parse(readFileSync(new URL('./fixtures/catalog/deals.json',import.meta.url),'utf8'));
 function extract(name){
  const source=html.match(new RegExp('^function '+name+'\\([^\\n]*\\)\\{[\\s\\S]*?^\\}','m'))?.[0];
  assert.ok(source,'Homepage function '+name+' must remain independently testable');

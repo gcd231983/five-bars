@@ -5,14 +5,14 @@ import {offerState,sourceUrl,validOffers} from '../site/holiday-core.mjs';
 import {visiblePromoCandidates} from '../scripts/auto-core.mjs';
 
 const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
-const data=read('site/data/holiday-offers-2026.json');
+const data=read('tests/fixtures/catalog/holiday-offers-2026.json');
 const byId=id=>data.offers.find(row=>row.id==='holiday-'+id);
 const at=value=>new Date(value);
 test('holiday prices and published evidence stay in the read-only tracker, outside baseline data and checkout ledger',()=>{
  assert.ok(validOffers(data));
- const regular=read('site/data/deals.json');
+ const regular=read('tests/fixtures/catalog/deals.json');
  const ids=new Set([...regular.plans,...regular.phones].map(row=>row.id));
- const ledger=read('site/data/verifications.json').offers;
+ const ledger=read('tests/fixtures/catalog/verifications.json').offers;
  assert.ok(data.offers.every(row=>!ids.has(row.id)&&!Object.hasOwn(ledger,row.id)));
  assert.deepEqual(regular.plans.filter(x=>x.carrier==='Visible').map(x=>x.price),[25,35,45]);
  assert.match(byId('visible-annual').price,/\$225 upfront.*BLACKFRIDAY/);

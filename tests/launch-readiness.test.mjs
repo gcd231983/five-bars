@@ -6,12 +6,12 @@ import {rankMatches,phoneCost} from '../site/value-core.mjs';
 import {checkoutRecord} from './helpers/checkout-fixtures.mjs';
 import {activeResearchFixture} from './helpers/active-research-fixture.mjs';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
-const catalog=read('site/data/deals.json');
-const research=activeResearchFixture(catalog,read('site/data/research-evidence.json'));
+const catalog=read('tests/fixtures/catalog/deals.json');
+const research=activeResearchFixture(catalog,read('tests/fixtures/catalog/research-evidence.json'));
 const total=catalog.plans.length+catalog.phones.length;
-const retailerEvidence=read('site/data/retailer-evidence.json');
+const retailerEvidence=read('tests/fixtures/catalog/retailer-evidence.json');
 const ledger={schema:1,offers:{}};
-const status=read('site/data/status.json');
+const status=read('tests/fixtures/catalog/status.json');
 const today='2026-12-30';
 const model=()=>assessReadiness({catalog,research,retailerEvidence,ledger,status,today});
 

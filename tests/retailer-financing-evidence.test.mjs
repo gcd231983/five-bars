@@ -9,10 +9,10 @@ import {checkoutFixture} from './helpers/checkout-fixtures.mjs';
 
 import {activeResearchFixture} from './helpers/active-research-fixture.mjs';
 const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
-const catalog=read('site/data/deals.json'),research=activeResearchFixture(catalog,read('site/data/research-evidence.json'));
+const catalog=read('tests/fixtures/catalog/deals.json'),research=activeResearchFixture(catalog,read('tests/fixtures/catalog/research-evidence.json'));
 const total=catalog.plans.length+catalog.phones.length;
 const ledger={schema:1,offers:{}},today='2026-12-30';
-const retailerEvidence=read('site/data/retailer-evidence.json');
+const retailerEvidence=read('tests/fixtures/catalog/retailer-evidence.json');
 const device=id=>catalog.phones.find(p=>p.id===id);
 const plan=id=>catalog.plans.find(p=>p.id===id);
 const switchPhone=id=>simulateSwitch({catalog,type:'phone',id,researchEvidence:research,

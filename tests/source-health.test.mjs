@@ -140,7 +140,7 @@ test('official Tello publication remains an attributed historical fallback, not 
 });
 
 test('November US Mobile first-party guide links remain dated historical alternatives when scans are blocked',()=>{
- const catalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
+ const catalog=JSON.parse(readFileSync(new URL('./fixtures/catalog/deals.json',import.meta.url),'utf8'));
  const names=['US Mobile family plan guide','US Mobile prepaid plan guide'];
  const refs=names.map(name=>catalog.sources.find(s=>s.name===name));
  for(const src of refs){
