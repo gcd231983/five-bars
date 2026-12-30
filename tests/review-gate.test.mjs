@@ -7,6 +7,9 @@ import {checkoutFixture} from './helpers/checkout-fixtures.mjs';
 
 const catalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
 const offer=catalog.plans.find(x=>x.id==='usm-starter');
+// Synthetic port-in promotion so the gate's number-transfer scenario stays covered
+// after the real US Mobile port-in offer ended. Never written back to the catalog.
+offer.promo={price:15,months:6,req:'port',text:'Fixture port-in promotion. Confirm at checkout'};
 const good=()=>checkoutFixture(offer,'2026-11-02');
 const request=(options={})=>validateReviewRequest({
  operation:'verify',id:'usm-starter',evidenceUrl:'https://www.usmobile.com/plans',

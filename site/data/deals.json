@@ -1,5 +1,5 @@
 {
-  "checked": "2026-10-29",
+  "checked": "2026-12-30",
   "sources": [
     {
       "name": "PrepaidCompare deals",
@@ -110,18 +110,11 @@
       "net": "multi",
       "unl": true,
       "price": 25,
-      "promo": {
-        "price": 15,
-        "months": 6,
-        "text": "$15/mo for 6 months with eligible number transfer and AutoPay; then $25/mo. Confirm at checkout",
-        "req": "port",
-        "autopayRequired": true
-      },
       "tax": true,
       "pri": false,
       "hot": "20GB hotspot",
       "video": "SD video by default; higher resolution may require a plan/network upgrade",
-      "extra": "First 6 months at $15/mo for eligible port-ins on current monthly offer, then $25/mo; annual option is distinct. Unlimited Starter 20GB hotspot on Dark Star; hotspot and high-speed data terms vary by network. The current plans page shows this selected offer; separate official US Mobile October articles advertise alternate codes/prices. An eligible number transfer and AutoPay enrollment are both required; carrier limits this promotion to five per household. Do not assume campaigns stack, that every additional line qualifies, or that checkout guarantees the discount.",
+      "extra": "Regular $25/mo with taxes and fees included. The earlier $15-for-6-months port-in offer ended Nov 30, 2026. US Mobile now runs separate new-line and annual offers; confirm the current code at checkout. 20GB hotspot on Dark Star; hotspot and high-speed limits vary by network.",
       "url": "https://www.usmobile.com/plans",
       "family": {
         "2": 25,
@@ -129,7 +122,7 @@
         "4": 25,
         "5": 25
       },
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "usm-premium",
@@ -138,18 +131,11 @@
       "net": "multi",
       "unl": true,
       "price": 44,
-      "promo": {
-        "price": 25,
-        "months": 6,
-        "text": "$25/mo for 6 months with eligible number transfer and AutoPay; then $44/mo. Confirm at checkout",
-        "req": "port",
-        "autopayRequired": true
-      },
       "tax": true,
       "pri": true,
       "hot": "Dark Star: 100GB full-speed hotspot, then 100GB at up to 8Mbps; other networks differ",
       "video": "SD video by default on published broadband label; streaming upgrades depend on eligible network",
-      "extra": "First 6 months at $25/mo for eligible port-ins, then $44/mo. Premium hotspot/high-speed allowances vary across Dark Star, Warp and Light Speed; confirm which network you activate. The current plans page shows this selected offer; separate official US Mobile October articles advertise alternate codes/prices. An eligible number transfer and AutoPay enrollment are both required; carrier limits this promotion to five per household. Do not assume campaigns stack, that every additional line qualifies, or that checkout guarantees the discount.",
+      "extra": "Regular $44/mo with taxes and fees included. The earlier $25-for-6-months port-in offer has ended; US Mobile currently advertises an 18-month prepaid port-in option ($299), which is not counted here. Hotspot and high-speed limits vary by network.",
       "url": "https://www.usmobile.com/plans",
       "family": {
         "2": 44,
@@ -157,7 +143,7 @@
         "4": 44,
         "5": 44
       },
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "visible",
@@ -178,7 +164,13 @@
         "5": 25
       },
       "extra": "Standard $25/mo includes taxes/fees. Optional promotions may differ; this catalog uses the regular broadband-label rate.",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30",
+      "promo": {
+        "price": 19,
+        "months": 12,
+        "req": "new",
+        "text": "$19/mo for 1 year for new members on a monthly plan with code HOLIDAYHACK; then $25/mo. Confirm at checkout"
+      }
     },
     {
       "id": "visible-plus",
@@ -199,7 +191,13 @@
         "4": 35,
         "5": 35
       },
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30",
+      "promo": {
+        "price": 29,
+        "months": 36,
+        "req": "new",
+        "text": "$29/mo for 3 years for new members on a monthly plan with code HOLIDAYHACK; then $35/mo. Confirm at checkout"
+      }
     },
     {
       "id": "visible-pro",
@@ -210,7 +208,7 @@
       "price": 45,
       "tax": true,
       "pri": true,
-      "hot": "Unlimited hotspot, up to 15 Mbps",
+      "hot": "Hotspot up to 15 Mbps",
       "video": "Up to 4K on 5G Ultra Wideband; up to 1080p on 5G/LTE",
       "extra": "Standard $45/mo including taxes. Carrier promotions can lower price; not assumed in the catalog baseline.",
       "url": "https://www.visible.com/plans",
@@ -220,7 +218,13 @@
         "4": 45,
         "5": 45
       },
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30",
+      "promo": {
+        "price": 39,
+        "months": 60,
+        "req": "new",
+        "text": "$39/mo for 5 years for new members on a monthly plan with code HOLIDAYHACK; then $45/mo. Confirm at checkout"
+      }
     },
     {
       "id": "total-max",
@@ -229,7 +233,7 @@
       "net": "vzw",
       "unl": true,
       "price": 25,
-      "priceNote": "$30 first and non-discounted monthly rate; $25 with qualifying AutoPay in the national plan grid",
+      "priceNote": "$30 first month and without AutoPay; $25 with AutoPay in the plan grid. Total also advertises $20/mo with AutoPay for new bring-your-phone customers",
       "tax": true,
       "pri": true,
       "hot": "Hotspot at 5 Mbps",
@@ -238,7 +242,7 @@
       "url": "https://www.totalwireless.com/m/plans/smartphone",
       "maxLines": 1,
       "firstMonthPrice": 30,
-      "priceSourceDate": "2026-11-23",
+      "priceSourceDate": "2026-12-30",
       "undiscountedPrice": 30,
       "discountCondition": "autopay"
     },
@@ -259,7 +263,7 @@
       "undiscountedPrice": 65,
       "discountCondition": "autopay",
       "maxLines": 1,
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "mint",
@@ -277,7 +281,7 @@
       "billingMonths": 12,
       "billingUpfront": 360,
       "extra": "Official Mint Unlimited 12-month renewal lists $360 upfront ($30/mo equivalent); an eligible new-customer promotion can lower initial annual prepay to $180 ($15/mo equivalent) for the first term. This catalog models the conservative regular $360 prepay, not automatic promo eligibility. Taxes/fees extra; 50GB high-speed usage threshold, 20GB hotspot.",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "metro",
@@ -295,9 +299,15 @@
       "url": "https://www.metrobyt-mobile.com/phone-plans",
       "firstMonthPrice": 30,
       "maxLines": 1,
-      "priceSourceDate": "2026-11-02",
+      "priceSourceDate": "2026-12-30",
       "undiscountedPrice": 30,
-      "discountCondition": "autopay"
+      "discountCondition": "autopay",
+      "promo": {
+        "price": 15,
+        "months": 3,
+        "req": "new",
+        "text": "$15/mo for the first 3 months for new customers bringing a phone, then $25/mo with AutoPay. Confirm at checkout"
+      }
     },
     {
       "id": "metro-premium",
@@ -305,18 +315,18 @@
       "plan": "Unlimited Premium 5G Data",
       "net": "tmo",
       "unl": true,
-      "price": 60,
+      "price": 55,
       "tax": true,
       "pri": null,
       "hot": "25GB hotspot per line",
       "video": null,
-      "extra": "Premium 5G single-line rate. Carrier advertises 25GB hotspot and taxes/fees included. Family offers vary; confirm separate multi-line checkout totals. With AutoPay unconfirmed, Five Bars defaults to the documented $65 recurring service rate; the lower rate appears only after the shopper confirms qualifying AutoPay enrollment.",
+      "extra": "Premium 5G single-line rate. Carrier advertises 25GB hotspot and taxes/fees included. Family offers vary; confirm separate multi-line checkout totals. With AutoPay unconfirmed, Five Bars uses the $60 rate; the $55 rate appears after you confirm AutoPay.",
       "url": "https://www.metrobyt-mobile.com/phone-plans",
-      "firstMonthPrice": 65,
+      "firstMonthPrice": 60,
       "maxLines": 1,
-      "priceNote": "$65 first month; then $60/month with eligible AutoPay",
-      "priceSourceDate": "2026-11-02",
-      "undiscountedPrice": 65,
+      "priceNote": "$60 first month; then $55/month with eligible AutoPay",
+      "priceSourceDate": "2026-12-30",
+      "undiscountedPrice": 60,
       "discountCondition": "autopay"
     },
     {
@@ -333,7 +343,7 @@
       "extra": "Boost publishes $30/mo without AutoPay, or $25 with qualifying AutoPay. The prior $10 for six months offer is no longer on the selected plans page. An eligible new-customer BYOD sale is tracked separately. Taxes and applicable fees are extra; confirm your actual network and plan.",
       "url": "https://www.boostmobile.com/plans",
       "priceNote": "$30/month without AutoPay; $25/month with qualifying AutoPay",
-      "priceSourceDate": "2026-11-23",
+      "priceSourceDate": "2026-12-30",
       "undiscountedPrice": 30,
       "discountCondition": "autopay",
       "maxLines": 1
@@ -345,14 +355,14 @@
       "net": "vzw",
       "unl": true,
       "price": 25,
-      "priceNote": "$25 base on an eligible new BYOP line; separate $20 offer requires qualifying enrollment",
+      "priceNote": "$25/mo base; Straight Talk advertises $20/mo with Auto Pay for eligible new BYOP lines through Apr 4, 2027",
       "tax": false,
       "pri": false,
       "hot": null,
       "video": null,
       "extra": "Published $25 StraightSAVINGS applies to an eligible new BYOP line and a compatible device not active on Straight Talk in the prior 12 months. A separate channel advertises $20 starting month one when first-month Auto Pay enrollment requirements are met and maintained. Do not assume this conditional rate or subtract device rewards. Physical SIM costs $4.88 if required; taxes/fees extra.",
       "url": "https://www.straighttalk.com/whyst/bring-your-own-phone",
-      "priceSourceDate": "2026-11-23"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "cricket-25",
@@ -370,7 +380,7 @@
       "billingMonths": 12,
       "billingUpfront": 300,
       "maxLines": 1,
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "cricket-supreme",
@@ -385,7 +395,7 @@
       "video": null,
       "extra": "Standard Supreme Unlimited is $60/mo before AutoPay. Eligible AutoPay may reduce recurring price by $5 from month 2. Taxes included; $25 activation/upgrade fee applies in Cricket stores. Family rate tables may reflect AutoPay starting in month 2; initial due can be higher. Multi-line AutoPay table rates are excluded from the calculator until actual first-month eligibility and payment amounts are reviewed.",
       "url": "https://www.cricketwireless.com/plans/phone",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "tracfone",
@@ -401,7 +411,7 @@
       "extra": "Tracfone Freedom is $50 for the first 30 days. Once qualifying Auto-Refill enrollment takes effect, recurring service is advertised at $45, otherwise $50. Hotspot 15GB; separate eligible military discounts and taxes/fees not included. Do not rely on the October 26 expired anniversary rate.",
       "url": "https://www.tracfone.com/plans/tracfone-freedom-30-days",
       "priceNote": "$50 first month; $45 after Auto-Refill starts, otherwise $50; taxes and fees extra",
-      "priceSourceDate": "2026-11-02",
+      "priceSourceDate": "2026-12-30",
       "undiscountedPrice": 50,
       "discountCondition": "auto_refill",
       "firstMonthPrice": 50,
@@ -421,7 +431,7 @@
       "extra": "Official one-month Unlimited selection is $49 plus taxes/fees. A separate 3-month selection is $44/mo equivalent, 6-month $39/mo equivalent, and 12-month $34/mo regular equivalent (temporary half-price offers may appear). Those multi-month selections require full prepayment and are NOT included in monthly cost estimates. Up to 10GB hotspot; international calling features vary.",
       "url": "https://www.ultramobile.com/product/unlimited-prepaid-plan/",
       "priceNote": "1-month plan: $49/month; multi-month prices require advance payment",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "fi",
@@ -433,7 +443,7 @@
       "priceNote": "Single-line $35 regular rate before taxes; no automatic Pixel BYOD promotion",
       "tax": false,
       "pri": false,
-      "hot": null,
+      "hot": "No hotspot (tethering not supported on Unlimited Essentials)",
       "video": null,
       "extra": "Fi Unlimited Essentials includes 30GB high-speed per line, then speeds up to 256kbps. This entry is NOT Fi Unlimited Premium's international-travel service; current Pixel BYOD 50% promotions are conditional and not included. Taxes and government fees extra.",
       "url": "https://fi.google.com/about/plans",
@@ -443,7 +453,7 @@
         "4": 22.5,
         "5": 22.6
       },
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "usm-light",
@@ -458,7 +468,7 @@
       "hot": null,
       "video": null,
       "url": "https://www.usmobile.com/plans",
-      "priceSourceDate": "2026-11-02",
+      "priceSourceDate": "2026-12-30",
       "extra": "US Mobile's published Light 2GB monthly broadband label lists $10/mo with taxes and fees included; discounted annual purchase is a separate option."
     },
     {
@@ -476,7 +486,7 @@
       "url": "https://www.ultramobile.com/product/4gb-prepaid-plan/",
       "priceNote": "1-month plan: $19/month; multi-month discounts require advance payment",
       "extra": "One month of 4GB service costs $19 plus taxes/fees. A separately selected 3-month plan is $16/mo equivalent, 6-month is $15/mo, 12-month is $13/mo regular equivalent; limited 12-month promotional reductions may appear. Upfront multi-month commitments are NOT modeled as month-to-month discounts.",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "tello",
@@ -497,7 +507,7 @@
         "4": 15,
         "5": 15
       },
-      "priceSourceDate": "2026-11-02",
+      "priceSourceDate": "2026-12-30",
       "extra": "Tello's October 22, 2026 published offer ($10/month for the first 3 months on a newly activated Everyday 10GB line) ended November 9, 2026 at 11:59 p.m. EST and is no longer applied; the regular $15/month rate is shown. The official broadband disclosure lists provider monthly fees as included, one-time purchase fees as none, cost recovery up to $0.30, and government taxes that vary by location. No individual checkout total, additional location-specific taxes or customer eligibility has been independently verified."
     },
     {
@@ -515,7 +525,7 @@
       "extra": "Official 1GB selected single-line plan: $20 with qualifying AutoPay AND eBilling, $25 otherwise. Published carrier monthly fees currently total $5.00 ($3.99 operational compliance, $1.00 federal universal service fund and $0.01 FCC regulatory), plus location-dependent government taxes. A $10 activation fee per line is added to the modeled initial bill. These are dated published charges, NOT guaranteed checkout totals.",
       "url": "https://www.consumercellular.com/shopping/choose/plan",
       "priceNote": "$20 with AutoPay + eBilling, otherwise $25; plus $5 published monthly provider fees and potential taxes",
-      "priceSourceDate": "2026-11-02",
+      "priceSourceDate": "2026-12-30",
       "undiscountedPrice": 25,
       "discountCondition": "autopay_ebilling",
       "knownMonthlyFee": 5,
@@ -536,7 +546,7 @@
       "video": null,
       "extra": "2GB high-speed plus unlimited talk/text for $10/mo; taxes and cost recovery may apply. Hotspot shares available plan data.",
       "url": "https://tello.com/buy/custom_plans",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "tello-power",
@@ -552,7 +562,7 @@
       "video": null,
       "extra": "20GB high-speed and unlimited talk/text for $20/mo; hotspot shares plan data, taxes/cost recovery may apply.",
       "url": "https://tello.com/buy/custom_plans",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "tello-max",
@@ -567,7 +577,7 @@
       "video": null,
       "extra": "Standard $25/mo Unlimited plan, 50GB high-speed then throttled, 10GB hotspot. Current temporary promotional prices may differ; taxes/cost recovery may apply.",
       "url": "https://tello.com/buy/custom_plans",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "h2o-10gb",
@@ -583,7 +593,7 @@
       "video": null,
       "extra": "$18/month with eligible AutoPay. Speeds slow after 10GB; international talk and roaming credits advertised. Cost model uses $20 standard rate.",
       "url": "https://www.h2owireless.com/plan/monthly",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "h2o-unlimited",
@@ -598,7 +608,7 @@
       "video": null,
       "extra": "Speeds reduce after 30GB. $27/month with eligible AutoPay; cost model uses $30 standard rate. Confirm coverage and terms.",
       "url": "https://www.h2owireless.com/plan/monthly",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "helium-air",
@@ -614,7 +624,7 @@
       "video": null,
       "extra": "Uses carrier-partner cellular and Helium coverage where available. After 10GB, data boosts cost $5/GB. Taxes and fees extra.",
       "url": "https://support.hellohelium.com/en/articles/17734883-plans-pricing",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "helium-infinity",
@@ -629,7 +639,7 @@
       "video": null,
       "extra": "Speeds may reduce after 36GB in a cycle. Additional data boosts available. Taxes and fees extra.",
       "url": "https://support.hellohelium.com/en/articles/17734883-plans-pricing",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "mobilex-unlimited10",
@@ -641,10 +651,10 @@
       "tax": false,
       "pri": null,
       "hot": "Hotspot available",
-      "video": "480p video",
+      "video": null,
       "extra": "MobileX official Basic Unlimited published rate $14.88 for 10GB high-speed monthly, then up to 512kbps (3G) speeds; unlimited US talk and text, Wi-Fi calling and hotspot. Taxes/fees are additional and actual checkout and compatible phone must be confirmed.",
       "url": "https://mymobilex.com/all-faqs/",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "mobilex-unlimited30",
@@ -656,10 +666,10 @@
       "tax": false,
       "pri": null,
       "hot": "Hotspot available",
-      "video": "480p video",
+      "video": null,
       "extra": "MobileX official Basic Unlimited published rate $24.88 for 30GB high-speed monthly, then up to 512kbps (3G) speeds; unlimited US talk and text, Wi-Fi calling and hotspot. Taxes/fees are additional and actual checkout and compatible phone must be confirmed.",
       "url": "https://mymobilex.com/all-faqs/",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "redpocket-essentials",
@@ -675,7 +685,7 @@
       "video": null,
       "extra": "Unlimited talk/text. Network choice/availability depends on activation. Taxes and regulatory fees may apply.",
       "url": "https://my.redpocket.com/plans",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "redpocket-plus",
@@ -691,8 +701,14 @@
       "video": null,
       "extra": "The regular published reference is $20/month for this plan. The older generic new-line discount is excluded. Current carrier offers may require qualifying GSMA port-in, device and number eligibility, and enrollment in the specific published channel.",
       "url": "https://my.redpocket.com/plans",
-      "priceSourceDate": "2026-11-23",
-      "priceNote": "$20/month published regular rate; port-in offers are separate"
+      "priceSourceDate": "2026-12-30",
+      "priceNote": "$20/month published regular rate; port-in offers are separate",
+      "promo": {
+        "price": 10,
+        "months": 1,
+        "req": "new",
+        "text": "New Year sale: $10 for the first month on a new line; then regular price. Confirm at checkout"
+      }
     },
     {
       "id": "redpocket-premium",
@@ -707,8 +723,14 @@
       "video": null,
       "extra": "The regular published reference is $30/month for this plan. The older generic new-line discount is excluded. Current carrier offers may require qualifying GSMA port-in, device and number eligibility, and enrollment in the specific published channel.",
       "url": "https://my.redpocket.com/plans",
-      "priceSourceDate": "2026-11-23",
-      "priceNote": "$30/month published regular rate; port-in offers are separate"
+      "priceSourceDate": "2026-12-30",
+      "priceNote": "$30/month published regular rate; port-in offers are separate",
+      "promo": {
+        "price": 10,
+        "months": 1,
+        "req": "new",
+        "text": "New Year sale: $10 for the first month on a new line; then regular price. Confirm at checkout"
+      }
     },
     {
       "id": "good2go-annual1",
@@ -728,7 +750,7 @@
       "priceNote": "$5/mo equivalent · $60 annual payment",
       "extra": "$60 paid upfront for 12 months, not $5 billed monthly. Network selection, taxes, renewal pricing and compatibility require confirmation.",
       "url": "https://www.good2gomobile.com/shop/plans/new",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "good2go-annual3",
@@ -748,7 +770,7 @@
       "priceNote": "$10/mo equivalent · $120 annual payment",
       "extra": "$120 due before 12 months of service; the $10 figure is not monthly billing. Network and taxes vary.",
       "url": "https://www.good2gomobile.com/shop/plans/new",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "good2go-annual5",
@@ -768,7 +790,7 @@
       "priceNote": "$20/mo equivalent · $240 annual payment",
       "extra": "$240 due before 12 months of service; the $20 figure is not monthly billing. Network, fees and renewal terms vary.",
       "url": "https://www.good2gomobile.com/shop/plans/new",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "h2o-annual10",
@@ -788,7 +810,7 @@
       "priceNote": "$16/mo equivalent · $192 yearly upfront",
       "extra": "Annual prepaid plan with 12-month advance payment. High-speed data slows after 10GB. Fees/taxes extra.",
       "url": "https://www.h2owireless.com/plan/monthly",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "h2o-annual30",
@@ -807,7 +829,7 @@
       "priceNote": "$24/mo equivalent · $288 yearly upfront",
       "extra": "Annual prepaid plan with 12-month advance payment. Speeds slow after 30GB; taxes/fees extra.",
       "url": "https://www.h2owireless.com/plan/monthly",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     }
   ],
   "phones": [
@@ -818,13 +840,15 @@
       "os": "android",
       "net": "tmo",
       "price": 0,
-      "planPrice": 40,
+      "planPrice": 55,
       "port": true,
       "lock": 12,
       "url": "https://www.metrobyt-mobile.com/cell-phone/motorola-moto-g-2026",
-      "note": "Selected $0 device price uses Metro’s $40 Period plan with an eligible number transfer. First service charge is $40 plus applicable device sales tax. A distinct new-number option uses a $60 first service bill and $55 recurring with AutoPay and is not counted here. Metro marks the offer extended, with no new end date published. Up to two lines while supplies last; $40 Period is unavailable to customers with Metro or T-Mobile in the past 180 days. A $25 in-store activation fee may apply. Checkout and stock are unverified.",
-      "guideTerms": "Up to two lines while supplies last; no Metro or T-Mobile in the last 180 days. Device tax and possible $25 in-store activation extra.",
-      "firstMonthPlanPrice": 40
+      "note": "Free with an eligible number transfer on Metro’s $55/mo AutoPay unlimited plan ($60 first month and without AutoPay). Device sales tax and a possible $25 in-store activation fee are extra. Stock varies.",
+      "guideTerms": "Needs a number transfer and the $55/mo AutoPay plan ($60 first month). Device tax and possible $25 in-store activation extra.",
+      "firstMonthPlanPrice": 60,
+      "undiscountedPlanPrice": 60,
+      "planDiscountCondition": "autopay"
     },
     {
       "id": "metro-a17",
@@ -839,7 +863,7 @@
       "url": "https://www.metrobyt-mobile.com/cell-phone/samsung-galaxy-a17-5g",
       "note": "Selected $40 Period offer requires an eligible number transfer; other new-number promotions have different plan requirements. Confirm recent-carrier exclusions, identity checks and channel-specific activation charges.",
       "firstMonthPlanPrice": 40,
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "metro-a37",
@@ -854,7 +878,8 @@
       "url": "https://www.metrobyt-mobile.com/cell-phone/samsung-galaxy-a37-5g",
       "note": "Selected $40 Period offer requires an eligible number transfer; other new-number promotions have different plan requirements. Confirm recent-carrier exclusions, identity checks and channel-specific activation charges.",
       "firstMonthPlanPrice": 40,
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30",
+      "ends": "2026-12-30"
     },
     {
       "id": "metro-16e",
@@ -889,7 +914,7 @@
       "availability": "out_of_stock",
       "availabilityObservedOn": "2026-11-02",
       "warn": "Official product page presented a back-in-stock signup on November 2, 2026. Checkout estimates are held until selected inventory is reconfirmed.",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "cricket-motog",
@@ -905,7 +930,7 @@
       "availability": "out_of_stock",
       "availabilityObservedOn": "2026-11-02",
       "warn": "Official product page presented a back-in-stock signup on November 2, 2026. Checkout estimates are held until selected inventory is reconfirmed.",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "cricket-a17",
@@ -915,10 +940,10 @@
       "net": "att",
       "price": 0,
       "planPrice": 60,
-      "port": true,
+      "port": false,
       "lock": 12,
       "url": "https://www.cricketwireless.com/shop/smartphones/samsung-galaxy-a17-5g-black",
-      "note": "Selected $0 online number-transfer offer needs a new line on Supreme Unlimited ($60/mo); first month and taxes due at purchase. Confirm exact eligibility.",
+      "note": "Selected $0 online offer needs a new line on Supreme Unlimited ($60/mo); first month and taxes due at purchase. Confirm exact eligibility.",
       "warn": "Cricket devices purchased July 1, 2026 or later generally require 365 days of paid service on that device before unlock eligibility, plus other conditions."
     },
     {
@@ -948,22 +973,6 @@
       "lock": 12,
       "url": "https://www.cricketwireless.com/shop/smartphones/apple-iphone-16e-128gb-black",
       "warn": "Cricket devices purchased July 1, 2026 or later generally require 365 days of paid service on that device before unlock eligibility, plus other conditions."
-    },
-    {
-      "id": "cricket-s25fe",
-      "carrier": "Cricket",
-      "phone": "Samsung Galaxy S25 FE",
-      "os": "android",
-      "net": "att",
-      "price": 29.99,
-      "planPrice": 60,
-      "prepay": 3,
-      "port": true,
-      "lock": 12,
-      "url": "https://www.cricketwireless.com/shop/smartphones/samsung-galaxy-s25-fe-jetblack",
-      "availability": "out_of_stock",
-      "availabilityObservedOn": "2026-11-02",
-      "warn": "Official device page showed out of stock on November 2, 2026. Do not treat the published device headline as a purchasable checkout offer. Inventory may change; recheck with the carrier."
     },
     {
       "id": "cricket-razr",
@@ -1009,7 +1018,7 @@
       "url": "https://www.att.com/buy/prepaid-phones/motorola-moto-g-2026-prepaid.html",
       "note": "AT&T advertises the selected Moto G 2026 handset at $9.99 with a new eligible line on a $45/month or higher prepaid plan. First service payment and applicable sales tax due at sale. Availability, exact plan and checkout total remain unverified.",
       "newLineRequired": true,
-      "priceSourceDate": "2026-11-23"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "boost-16e",
@@ -1026,7 +1035,7 @@
       "warn": "Leave within 3 months and Boost can charge full retail. No cheaper plan for 12 months.",
       "undiscountedPlanPrice": 65,
       "planDiscountCondition": "autopay",
-      "priceSourceDate": "2026-11-02",
+      "priceSourceDate": "2026-12-30",
       "note": "Advertised $60/mo service requires AutoPay; otherwise $65/mo. Calculators exclude this discount until eligibility is confirmed."
     },
     {
@@ -1035,17 +1044,17 @@
       "phone": "Google Pixel 10a",
       "os": "android",
       "net": "att",
-      "price": 49.99,
+      "price": 0,
       "planPrice": 60,
-      "stay": 3,
       "port": true,
       "lock": 12,
       "url": "https://www.boostmobile.com/shop/pixel-10a-002729.html",
-      "warn": "Leave within 3 months and Boost can charge full retail. No cheaper plan for 12 months. In-store Pixel 10a promotion lists two prepaid months; do not assume in-store and online checkout terms are identical.",
+      "warn": "Online offer. Two months of service are paid upfront. Confirm stock and terms at checkout.",
       "undiscountedPlanPrice": 65,
       "planDiscountCondition": "autopay",
-      "priceSourceDate": "2026-11-02",
-      "note": "Advertised $60/mo service requires AutoPay; otherwise $65/mo. Calculators exclude this discount until eligibility is confirmed."
+      "priceSourceDate": "2026-12-30",
+      "note": "Free online with an eligible number transfer and 2 months of the $60/mo Unlimited Premium plan (AutoPay; $65 without).",
+      "prepay": 2
     },
     {
       "id": "boost-razr",
@@ -1064,7 +1073,7 @@
       "warn": "Leave within 3 months and Boost can charge full retail.",
       "undiscountedPlanPrice": 65,
       "planDiscountCondition": "autopay",
-      "priceSourceDate": "2026-11-02",
+      "priceSourceDate": "2026-12-30",
       "note": "Advertised $60/mo service requires AutoPay; otherwise $65/mo. Calculators exclude this discount until eligibility is confirmed."
     },
     {
@@ -1083,7 +1092,7 @@
       "warn": "Leave within 3 months and Boost can charge full retail. No cheaper plan for 12 months.",
       "undiscountedPlanPrice": 65,
       "planDiscountCondition": "autopay",
-      "priceSourceDate": "2026-11-02",
+      "priceSourceDate": "2026-12-30",
       "note": "Advertised $60/mo service requires AutoPay; otherwise $65/mo. Calculators exclude this discount until eligibility is confirmed."
     },
     {
@@ -1102,7 +1111,7 @@
       "warn": "Leave within 3 months and Boost can charge full retail.",
       "undiscountedPlanPrice": 55,
       "planDiscountCondition": "autopay",
-      "priceSourceDate": "2026-11-02",
+      "priceSourceDate": "2026-12-30",
       "note": "Advertised $50/mo service requires AutoPay; otherwise $55/mo. Calculators exclude this discount until eligibility is confirmed."
     },
     {
@@ -1121,7 +1130,7 @@
       "warn": "Leave within 3 months and Boost can charge full retail.",
       "undiscountedPlanPrice": 55,
       "planDiscountCondition": "autopay",
-      "priceSourceDate": "2026-11-02",
+      "priceSourceDate": "2026-12-30",
       "note": "Advertised $50/mo service requires AutoPay; otherwise $55/mo. Calculators exclude this discount until eligibility is confirmed."
     },
     {
@@ -1138,7 +1147,7 @@
       "lock": 12,
       "url": "https://www.boostmobile.com/shop/moto-g-stylus-2025.html",
       "warn": "Leave within 3 months and Boost can charge full retail.",
-      "priceSourceDate": "2026-11-02",
+      "priceSourceDate": "2026-12-30",
       "undiscountedPlanPrice": 55,
       "planDiscountCondition": "autopay",
       "note": "Advertised $50/mo service requires AutoPay; otherwise $55/mo. Calculators exclude this discount until eligibility is confirmed."
@@ -1171,8 +1180,9 @@
       "port": true,
       "lock": 12,
       "url": "https://www.totalwireless.com/buy/phones/moto-g-stylus-5g-2025-prepaid",
-      "note": "Selected cash-price promotion requires switching and 1 month(s) of Total MAX 5G service. Estimates use the regular service rate without optional AutoPay discounts. Confirm the selected plan block and final charges.",
-      "priceSourceDate": "2026-11-02"
+      "note": "Free with activation of 3 months of the Total MAX 5G plan ($55/mo). Confirm stock and whether a number transfer is required at checkout.",
+      "priceSourceDate": "2026-12-30",
+      "prepay": 3
     },
     {
       "id": "total-a27",
@@ -1188,7 +1198,7 @@
       "lock": 12,
       "url": "https://www.totalwireless.com/buy/phones/samsung-galaxy-a27-prepaid",
       "note": "Total advertises the selected handset at $39.99 with activation of two service months on Total MAX 5G or higher. The calculator estimates service at the $55 standard monthly rate, before optional qualifying AutoPay. Confirm the exact prepaid block and number-transfer requirements.",
-      "priceSourceDate": "2026-11-23"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "total-a36",
@@ -1204,7 +1214,7 @@
       "lock": 12,
       "url": "https://www.totalwireless.com/buy/phones/samsung-galaxy-a36-5g-prepaid",
       "note": "Total advertises the selected handset at $0.00 with activation of two service months on Total MAX 5G or higher. The calculator estimates service at the $55 standard monthly rate, before optional qualifying AutoPay. Confirm the exact prepaid block and number-transfer requirements.",
-      "priceSourceDate": "2026-11-23"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "total-16e",
@@ -1220,7 +1230,7 @@
       "lock": 12,
       "url": "https://www.totalwireless.com/buy/phones/apple-iphone-16e-prepaid",
       "note": "Selected cash-price promotion requires switching and 3 month(s) of Total ALL ACCESS service. Estimates use the regular service rate without optional AutoPay discounts. Confirm the selected plan block and final charges.",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "vzpre-a17",
@@ -1238,7 +1248,7 @@
       "planDiscountCondition": "autopay",
       "firstMonthPlanPrice": 60,
       "newLineRequired": true,
-      "priceSourceDate": "2026-11-02",
+      "priceSourceDate": "2026-12-30",
       "note": "Official Verizon Prepaid promotion: Galaxy A17 5G or moto g play 2026 at $0 handset price with a newly activated line on an eligible Unlimited plan, while supplies last or through January 31, 2027. Standard single-line Unlimited service is $60 for the first month and $60/month without discounts; $50/month after month one requires qualifying Auto Pay. Device/service taxes, potential fees, stock and checkout eligibility are not verified."
     },
     {
@@ -1261,7 +1271,7 @@
       "planDiscountCondition": "autopay",
       "firstMonthPlanPrice": 60,
       "newLineRequired": true,
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "wm-vzpre-a17",
@@ -1311,8 +1321,8 @@
       "lock": 12,
       "url": "https://www.straighttalk.com/all-phones/samsung-galaxy-a17-5g-prepaid",
       "note": "Published free handset requires activation on Silver Unlimited or higher. Service baseline is $45 per 30 days before any optional discount; taxes and fees are additional. Selected checkout eligibility and stock remain unconfirmed. Public terms list January 10, 2027 as the online offer deadline, while supplies last.",
-      "priceSourceDate": "2026-11-02",
-      "ends": "2027-01-10"
+      "priceSourceDate": "2026-12-30",
+      "ends": "2027-01-14"
     },
     {
       "id": "st-stylus",
@@ -1327,7 +1337,7 @@
       "lock": 12,
       "url": "https://www.straighttalk.com/all-phones/moto-g-stylus-5g-2025-prepaid",
       "note": "Published free handset requires activation on Silver Unlimited or higher. Service baseline is $45 per 30 days before any optional discount; taxes and fees are additional. Selected checkout eligibility and stock remain unconfirmed. Public terms list January 10, 2027 as the online offer deadline, while supplies last.",
-      "priceSourceDate": "2026-11-02",
+      "priceSourceDate": "2026-12-30",
       "ends": "2027-01-10"
     },
     {
@@ -1345,23 +1355,8 @@
       "url": "https://www.tracfone.com/phone/samsung-galaxy-a17-5g-prepaid",
       "note": "Free handset headline requires a 3-month Tracfone Freedom ($50 tier) plan. The separately published 90-day Freedom block costs $135 upfront; confirm that block with this device at checkout. After the initial block, estimates assume $50 per service month without Auto-Refill, not a guaranteed $45 monthly renewal.",
       "prepaidServiceTotal": 135,
-      "priceSourceDate": "2026-11-02"
-    },
-    {
-      "id": "simple-a16",
-      "carrier": "Simple Mobile",
-      "phone": "Samsung Galaxy A16",
-      "os": "android",
-      "net": "vzw",
-      "price": 0,
-      "was": 79.99,
-      "planPrice": 50,
-      "port": false,
-      "lock": 12,
-      "url": "https://shop.simplemobile.com/shop/en/simplemobile/phones/sm-samsung-galaxy-a16-5g",
-      "listingHold": "Simple Mobile's dynamic handset store has not yielded an attributable carrier-published $0 Galaxy A16 plus $50 plan offer for this specific selected purchase path. Do not treat third-party comparison snippets as an official checkout, customer eligibility or current stock confirmation.",
-      "note": "Galaxy A16's previously listed $0 device price with a $50 plan has not been corroborated on an accessible official carrier product offer page. The store displays dynamic content and cannot establish this selected promotion or required service. Price and savings estimates are withheld pending carrier confirmation.",
-      "priceSourceDate": "2026-11-02"
+      "priceSourceDate": "2026-12-30",
+      "ends": "2027-01-05"
     },
     {
       "id": "mint-p11",
@@ -1377,27 +1372,7 @@
       "note": "Mint's published Google Pixel 11 new-customer bundle is $399 phone + $180 for 12 prepaid Unlimited months = $579 upfront before taxes and fees (an effective $15/month service rate, already INCLUDED in the bundle, not charged twice). Selected promotional checkout/eligibility and inventory are not certified; device page lists an eSIM-only, carrier-locked phone.",
       "planPrice": 15,
       "newLineRequired": true,
-      "priceSourceDate": "2026-11-02",
-      "bundleRenewalUnverified": true
-    },
-    {
-      "id": "mint-s26fe",
-      "carrier": "Mint Mobile",
-      "phone": "Samsung Galaxy S26 FE + 12 months unlimited",
-      "os": "android",
-      "net": "tmo",
-      "price": 480,
-      "bundle": 12,
-      "port": false,
-      "lock": 2,
-      "url": "https://www.mintmobile.com/deals/",
-      "note": "Mint's advertised new-customer Galaxy S26 FE bundle is $300 phone + $180 for 12 prepaid Unlimited months = $480 before taxes and fees. The effective $15/month service rate is ALREADY included in the total, not paid again. The selected device page says OUT OF STOCK as of November 2, 2026; cost and purchasing recommendations remain blocked until inventory is checked.",
-      "availability": "out_of_stock",
-      "availabilityObservedOn": "2026-11-02",
-      "warn": "Official device page showed out of stock on November 2, 2026. Do not treat the published device headline as a purchasable checkout offer. Inventory may change; recheck with the carrier.",
-      "planPrice": 15,
-      "newLineRequired": true,
-      "priceSourceDate": "2026-11-02",
+      "priceSourceDate": "2026-12-30",
       "bundleRenewalUnverified": true
     },
     {
@@ -1406,14 +1381,14 @@
       "phone": "Google Pixel 11",
       "os": "android",
       "net": "multi",
-      "price": 539,
+      "price": 399,
       "was": 899,
       "planPrice": null,
       "prepay": 12,
       "port": false,
       "lock": 0,
       "url": "https://app.usmobile.com/shop/product/google-pixel-11",
-      "note": "Official product selection advertises $539 for the Pixel 11 with a new annual plan or $624 device-only. The selected product is sold as locked; exact unlock timing, plan price and checkout totals are not established here. This is not the separate Pixel 11 Pro sale.",
+      "note": "US Mobile sells the Pixel 11 for $399 with a 12- or 18-month plan ($499 without a plan). Plan cost is separate and not included.",
       "newLineRequired": true,
       "lockUnknown": true
     },
@@ -1443,7 +1418,7 @@
       "port": false,
       "lock": 0,
       "url": "https://www.t-mobile.com/offers/apple-iphone-deals",
-      "note": "T-Mobile’s selected Experience Beyond trade-in offer R863 advertises up to $1,200 in 36 monthly bill credits subject to an eligible trade-in and qualifying service. The iPhone 18 Pro 256 GB gross retail price is $1,199.99. A separate switching or T-Mix offer has different terms. Full-price tax, new-line/upgrade eligibility, connection charge and agreement can change cash due. Unlock eligibility is conditional on payment and qualifying active service, not a fixed 36-month lock.",
+      "note": "T-Mobile advertises the iPhone 18 Pro “On Us”: up to $1,200 in bill credits over 36 months on a qualifying plan from $95/mo with AutoPay. Without a trade-in it needs a new line and number transfer; with a trade-in it can be an upgrade.",
       "warn": "Financed device: up to $1,200 conditional credits over 36 months. Actual service, financing, taxes and checkout cash are unverified and not ranked.",
       "grossRetailPrice": 1199.99,
       "financingMonths": 36,
@@ -1488,7 +1463,8 @@
       "grossRetailPrice": 1199.99,
       "financingMonths": 36,
       "maxBillCredits": 1200,
-      "lockUnknown": true
+      "lockUnknown": true,
+      "ends": "2027-01-07"
     }
   ]
 }

@@ -27,19 +27,6 @@
         "Obtain the actual counter quote for handset, required Silver Unlimited or higher service, taxes and mandatory activation charges.",
         "Verify customer eligibility, renewal, device unlocking and cancellation conditions; do not substitute the standalone $99.88 online item price for the in-store offer."
       ]
-    },
-    "simple-a16": {
-      "observedOn": "2026-11-02",
-      "sourceType": "carrier_dynamic_page_inconclusive",
-      "url": "https://shop.simplemobile.com/shop/en/simplemobile/phones/sm-samsung-galaxy-a16-5g",
-      "observedOnlineDevicePrice": null,
-      "selectedPromotionVerified": false,
-      "summary": "The selected Simple Mobile dynamic product page did not yield a reliably attributable published $0 Galaxy A16 handset with a $50 plan; no online price observation is certified.",
-      "unresolved": [
-        "Obtain accessible first-party offer price and required service plan for the exact Galaxy A16 model.",
-        "Observe checkout taxes, activation charges, selected eligibility and current stock.",
-        "Confirm the current offer URL, device lock policy, renewal and early-cancellation rules."
-      ]
     }
   }
 }

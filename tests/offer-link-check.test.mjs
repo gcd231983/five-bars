@@ -43,9 +43,10 @@ test('guided finder must show source and manual-review warnings outside collapse
  const phone=ui.slice(ui.indexOf('if(showPhones) {'),ui.indexOf('function fieldValue',ui.indexOf('if(showPhones) {')));
  assert.match(ui,/let scanStatus = null/);
  assert.match(ui,/scanStatus=status\?\.schema===1/);
- assert.match(ui,/offerLinkCheck\(offer\.id,scanStatus\)/);
- assert.match(ui,/linkCheck\.state!=='reachable'/);
- assert.match(ui,/This does not prove the deal has ended or that its price changed/);
+ // Automated link checks often get blocked by carrier sites; that is shown on the
+ // sources page, not as a warning on every card.
+ assert.doesNotMatch(ui,/linkCheck\.state!=='reachable'/);
+ assert.match(ui,/Checked on carrier site/);
  assert.match(plan,/card\.append\(price\);\s*\/\/[^\n]*\n\s*card\.append\(statusNode\(p\)\);/);
  assert.doesNotMatch(plan,/info\.append\(statusNode\(p\)\)/,
   'full-review badge should not be hidden behind a details disclosure');

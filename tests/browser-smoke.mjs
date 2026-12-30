@@ -5,6 +5,7 @@
 import {strict as assert} from 'node:assert';
 import {createServer} from 'node:http';
 import {readFile,mkdir} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
 import {extname,resolve,dirname,join,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
@@ -280,10 +281,11 @@ try {
     }));
     assert.ok(freshness.text.includes('Carrier checkout')||freshness.hidden,
       'Stale-data warning must explain that checkout prices are not verified');
-    const checkedAge=Math.floor((Date.now()-Date.parse('2026-10-29T12:00:00Z'))/86400000);
+    const catalogChecked=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8')).checked;
+    const checkedAge=Math.floor((Date.now()-Date.parse(catalogChecked+'T12:00:00Z'))/86400000);
     if(checkedAge>7){
       assert.equal(freshness.hidden,false,'Catalog older than seven days must show a visible warning');
-      assert.match(freshness.text,/Full catalog review: 2026-10-29/);
+      assert.ok(freshness.text.includes('Full catalog review: '+catalogChecked));
       assert.equal(await page.locator('#fb-catalog-freshness a').getAttribute('href'),'source-research.html');
       if(auditSummary.latestPublishedPriceRechecks>0)
         assert.match(freshness.text,new RegExp('Published prices rechecked for '+auditSummary.latestPublishedPriceRechecks+' of '+auditSummary.offers+' offers'));
@@ -303,7 +305,7 @@ try {
     const evidenceSnapshot=await page.locator('#fb-evidence-summary-copy').innerText();
     assert.match(evidenceSnapshot,new RegExp(auditSummary.researched+' of '+auditSummary.offers+' offers have dated public-source research'));
     assert.ok(evidenceSnapshot.includes(auditSummary.manuallyFullyReviewed+' independently documented full-checkout reviews'));
-    assert.match(evidenceSnapshot,/3 retailer checkout offers on hold/);
+    assert.ok(evidenceSnapshot.includes(auditSummary.listingHolds+' retailer checkout offers on hold'));
     await page.locator('.fb-mobile-evidence summary').click();
     assert.equal(await page.locator('a.fb-skip-link[href="#main-content"]').count(),1);
     assert.equal(await page.locator('main#main-content').count(),1);
@@ -469,14 +471,13 @@ try {
     assert.equal(await visibleProof.count(),1,
       'Manual-review and automated-link warnings must be outside collapsed details');
     assert.equal(await visibleProof.isVisible(),true);
-    assert.match(await visibleProof.innerText(),/Offer not independently verified/i);
-    assert.match(await visibleProof.innerText(),/Offer link not checked automatically/i);
-    assert.match(await visibleProof.locator('[title*="could not read"]').getAttribute('title'),
-      /does not prove the deal has ended/i);
+    assert.match(await visibleProof.innerText(),/Checked on carrier site|Last checked/i);
+    assert.doesNotMatch(await visibleProof.innerText(),/Offer link not checked automatically/i,
+      'blocked automated link checks are not shown on cards');
     const caveats=page.locator('#fb-finder-results .fb-finder-caveats');
     assert.equal(await caveats.isVisible(),true,'Eligibility details remain accessible');
     await caveats.locator('summary').click();
-    assert.match(await caveats.innerText(),/Port-in introductory discounts are excluded/i);
+    assert.match(await caveats.innerText(),/Port-in-only phone promotions are excluded/i);
     const allResultCards=await page.locator('#fb-finder-results .fb-result').count();
     const visibleResultCards=await page.locator('#fb-finder-results .fb-result:visible').count();
     assert.ok(visibleResultCards<=allResultCards,'Results must not duplicate offers');
@@ -510,8 +511,8 @@ try {
       'Port eligibility alone must not unlock an AutoPay-required offer');
     await page.locator('#fb-discount-qualified').check();
     await page.locator('#fb-finder-form button[type="submit"]').click();
-    assert.match(await page.locator('#fb-finder-results').innerText(),/\$240\.00 estimated first year/,
-      'Both number transfer and AutoPay confirmation are required');
+    assert.match(await page.locator('#fb-finder-results').innerText(),/\$300\.00 estimated first year/,
+      'US Mobile\'s port-in intro ended Nov 30, 2026, so confirmations do not lower the price');
     await page.locator('#fb-port-status').selectOption('no');
     await page.locator('#fb-finder-form button[type="submit"]').click();
     assert.match(await page.locator('#fb-finder-results').innerText(),/\$300\.00 estimated first year/);
@@ -670,16 +671,16 @@ try {
     assert.equal(await disputed.locator('button[data-compare-type]').count(),0,'disputed plan cannot be compared at stale price');
     assert.match(await disputed.locator('[data-verification]').innerText(),/Official plan rate differs/);
     const h2oEvidence=page.locator('#r-h2o-unlimited [data-verification]');
-    assert.match(await h2oEvidence.innerText(),/Official plan rate matches/);
+    assert.doesNotMatch(await h2oEvidence.innerText(),/Official plan rate matches/,'routine matches are not shown as a badge');
     // Actual release evidence can already be aged, or can cross its boundary
     // while this test runs. The focused midnight replay below checks both labels.
     const h2oSource=h2oEvidence.getByRole('link');
     const h2oArtifact=researchAudit.offers.find(x=>x.id==='h2o-unlimited');
     assert.ok(['published_match','aged'].includes(h2oArtifact?.researchState),'release must contain dated H2O source evidence');
-    if(h2oArtifact.researchState==='aged')assert.equal((await h2oSource.innerText()).trim(),'Carrier source outdated');
+    if(h2oArtifact.researchState==='aged')assert.match((await h2oSource.innerText()).trim(),/^Last checked /);
+    else assert.match((await h2oSource.innerText()).trim(),/^Checked on carrier site /);
     assert.equal(await h2oSource.getAttribute('href'),'source-research.html#research-h2o-unlimited');
-    assert.match(await h2oSource.getAttribute('title'),/NOT independent checkout validation/);
-    assert.match(await h2oEvidence.innerText(),/Offer not independently verified/);
+    assert.match(await h2oSource.getAttribute('title'),/confirm the final price at checkout/i);
     // Earlier in this test we deliberately cleared all catalog filters.
     // Reapply Unlimited-only before checking that its toggle reveals capped plans.
     await page.locator('#fb-plans-show-unlimited').click();
@@ -688,7 +689,7 @@ try {
     await page.getByRole('button',{name:'Unlimited data',exact:true}).click();
     await page.locator('#carrier').selectOption('Consumer Cellular');
     assert.match(await page.locator('#r-cc .price .now').innerText(),/\$25/);
-    assert.match(await page.locator('#r-cc').innerText(),/Known carrier fees \$5\/mo included/);
+    assert.match(await page.locator('#r-cc').innerText(),/Includes \$5\/mo carrier fees/);
     await page.getByRole('button',{name:'I meet AutoPay / eBilling / Auto-Refill conditions'}).click();
     assert.match(await page.locator('#r-cc .price .now').innerText(),/\$20/);
     await page.getByRole('button',{name:'I meet AutoPay / eBilling / Auto-Refill conditions'}).click();
@@ -710,8 +711,8 @@ try {
     assert.match(await page.locator('#r-usm-starter .price .now').innerText(),/\$25/,
       'Confirming port alone must leave US Mobile at the regular rate');
     await page.getByRole('button',{name:'I meet AutoPay / eBilling / Auto-Refill conditions'}).click();
-    assert.match(await page.locator('#r-usm-starter .price .now').innerText(),/\$15/,
-      'Only confirmed port and AutoPay together unlock the introductory rate');
+    assert.match(await page.locator('#r-usm-starter .price .now').innerText(),/\$25/,
+      'US Mobile\'s port-in intro ended Nov 30, 2026; no confirmation brings it back');
     await page.getByRole('button',{name:'Can’t move my number'}).click();
     assert.match(await page.locator('#r-usm-starter .price .now').innerText(),/\$25/);
     await page.getByRole('button',{name:'Can’t move my number'}).click();
@@ -738,38 +739,38 @@ try {
     assert.ok(await page.locator('#phones-list .row').count()>0);
     const boostPhone=page.locator('#r-boost-motog');
     assert.match(await boostPhone.innerText(),/Needs a \$65\/mo plan/);
-    assert.match(await boostPhone.innerText(),/AutoPay discount NOT assumed/);
+    assert.match(await boostPhone.innerText(),/Plan price shown without AutoPay/);
     await page.getByRole('button',{name:'I meet AutoPay / eBilling / Auto-Refill conditions'}).click();
     assert.match(await boostPhone.innerText(),/Needs a \$60\/mo plan/);
-    assert.doesNotMatch(await boostPhone.innerText(),/AutoPay discount NOT assumed/);
+    assert.doesNotMatch(await boostPhone.innerText(),/Plan price shown without AutoPay/);
     await page.getByRole('button',{name:'I meet AutoPay / eBilling / Auto-Refill conditions'}).click();
     assert.match(await boostPhone.innerText(),/Needs a \$65\/mo plan/);
     assert.match(await page.locator('#r-total-a36').innerText(),/Must move your number/);
-    assert.match(await page.locator('#r-tracfone-a17').innerText(),/\$135 fixed service prepayment included upfront/);
+    assert.match(await page.locator('#r-tracfone-a17').innerText(),/Includes \$135 of service paid upfront/);
     const vzFree=page.locator('#r-vzpre-a17');
-    assert.match(await vzFree.innerText(),/New-line activation not confirmed/);
+    assert.match(await vzFree.innerText(),/Confirm a new line to see costs/);
     await page.getByRole('button',{name:'I confirm qualifying new-line activation'}).click();
     assert.match(await vzFree.innerText(),/Due today \(est\.\): \$60/);
     await page.getByRole('button',{name:'I confirm qualifying new-line activation'}).click();
-    assert.match(await vzFree.innerText(),/New-line activation not confirmed/);
+    assert.match(await vzFree.innerText(),/Confirm a new line to see costs/);
     for(const id of ['cricket-power','cricket-motog']){
       const held=page.locator('#r-'+id);
-      assert.match(await held.innerText(),/OUT OF STOCK/);
+      assert.match(await held.innerText(),/Out of stock/);
       assert.equal(await held.locator('button[data-compare-type]').count(),0);
     }
-    assert.match(await page.locator('#r-boost-motog [data-verification]').innerText(),
-      /Official headline matches/i);
+    assert.doesNotMatch(await page.locator('#r-boost-motog [data-verification]').innerText(),
+      /Official headline (matches|differs)/i,'a routine match shows only the checked date');
     assert.match(await page.locator('#r-boost-a17 [data-verification]').innerText(),
       /Official headline differs/i);
     assert.match(await page.locator('#r-boost-a17 .price .now').innerText(),
       /Price under review/,'conflicting official price must never display as Free');
     assert.match(await page.locator('#r-boost-a17').innerText(),
-      /stale totals suppressed/i);
+      /we're rechecking it/i);
     const financed=page.locator('#r-vz-18pro');
-    for(const id of ['wm-vzpre-a17','wm-st-a17','simple-a16']){
+    for(const id of ['wm-vzpre-a17','wm-st-a17']){
       const held=page.locator('#r-'+id);
       assert.match(await held.locator('.price .now').innerText(),/Price under review/);
-      assert.match(await held.innerText(),/Retail promotion under review/i);
+      assert.match(await held.innerText(),/Store price under review/i);
       assert.doesNotMatch(await held.locator('.price').innerText(),/was\s+\$99\.88|Free/i,
         'held retailer headlines must not expose bogus strike-through savings or a free device');
       assert.equal(await held.locator('button[data-compare-type]').count(),0,
@@ -777,7 +778,7 @@ try {
       assert.doesNotMatch(await held.locator('.foot').innerText(),/Due today \(est\.\)|First year \(est\.\)/i);
     }
     assert.match(await financed.innerText(),/Financing.*quote required/i);
-    assert.match(await financed.innerText(),/first-year estimates withheld/i);
+    assert.match(await financed.innerText(),/check the carrier for your monthly cost/i);
     assert.doesNotMatch(await financed.innerText(),/Due today \(est\.\)|First year \(est\.\)/i);
     assert.equal(await page.locator('#r-boost-a17').locator('button[data-compare-type]').count(),0,
       'disputed offer cannot be compared at stale catalog price');
@@ -818,7 +819,7 @@ try {
     await page.screenshot({path:join(output,view+'-price-watch.png'),fullPage:true});
     await page.locator('#t-phones').click();
     assert.match(await page.locator('#phones-list').innerText(),/Due today \(est\.\)/);
-    for(const id of ['mint-s26fe','cricket-s25fe','cricket-razr','cricket-a37']){
+    for(const id of ['cricket-razr','cricket-a37','cricket-power','cricket-motog']){
       const card=page.locator('#r-'+id);
       assert.match(await card.innerText(),/Out of stock/i);
       assert.doesNotMatch(await card.innerText(),/First year \(est\.\)/);
@@ -1036,13 +1037,12 @@ try {
     assert.equal(await research.locator('.research-article').count(),auditSummary.researched);
     assert.ok((await research.locator('main').innerText()).includes(auditSummary.manuallyFullyReviewed+' of '+auditSummary.offers+' listings have valid, documented human checkout-scenario reviews'));
     assert.match(await research.locator('main').innerText(),/2.*without documented official-source research/s);
-    assert.match(await research.locator('main').innerText(),/Stock and checkout holds \(6\)/);
-    assert.match(await research.locator('main').innerText(),/Retail-specific price holds \(3\)/);
+    assert.match(await research.locator('main').innerText(),/Stock and checkout holds \(4\)/);
+    assert.match(await research.locator('main').innerText(),/Retail-specific price holds \(2\)/);
     const retailSection=research.locator('main').getByText('Separate dated page observation',{exact:false});
-    assert.equal(await retailSection.count(),3);
+    assert.equal(await retailSection.count(),2);
     assert.match(await research.locator('main').innerText(),/Observed retailer ONLINE device price: \$99\.88/);
     assert.match(await research.locator('main').innerText(),/NOT a verified activation offer/);
-    assert.match(await research.locator('main').innerText(),/Online device price not independently established/);
     assert.match(await research.locator('[data-offer-id="tmo-18pro"]').innerText(),/SERVICE PRICE UNKNOWN/);
     const mint=research.locator('[data-offer-id="mint"]');
     assert.match(await mint.innerText(),/\$360\.00 due upfront for 12 months/);
@@ -1075,7 +1075,7 @@ try {
     assert.match(await research.locator('[data-offer-id="straighttalk"]').innerText(),/requires first-month Auto Pay/i);
     const metroCard=research.locator('[data-offer-id="metro-motog"]');
     if(researchAudit.offers.some(offer=>offer.id==='metro-motog')){
-      assert.match(await metroCard.innerText(),/\$40\.00 first service bill/);
+      assert.match(await metroCard.innerText(),/\$60\.00 first service bill/);
     }else{
       assert.equal(await metroCard.count(),0,'retired Metro offer must not appear as active evidence');
     }
@@ -1156,7 +1156,7 @@ try {
     assert.match(await page.locator('#fb-switch-results').innerText(),/\$720\.00/);
     await page.locator('#t-plans').click();
     await page.locator('#carrier').selectOption('Total Wireless');
-    assert.match(await page.locator('#r-total-max').innerText(),/Estimated first payment \$30(?:\.00)?/i);
+    assert.match(await page.locator('#r-total-max').innerText(),/First payment \$30(?:\.00)?/i);
     assert.match(await page.locator('#r-total-max').innerText(),/12 months \(est\.\): \$360/);
     await page.getByRole('button',{name:'I meet AutoPay / eBilling / Auto-Refill conditions'}).click();
     assert.match(await page.locator('#r-total-max').innerText(),/12 months \(est\.\): \$305/);
@@ -1285,15 +1285,13 @@ try {
       await aged.goto(new URL('#plans',base).href,{waitUntil:'domcontentloaded'});
       const evidence=aged.locator('#r-h2o-unlimited [data-verification]');
       const source=evidence.getByRole('link');
-      await source.filter({hasText:'Dated carrier source · partial'}).waitFor();
-      assert.match(await evidence.innerText(),/Offer not independently verified/);
+      await source.filter({hasText:'Checked on carrier site Nov 2, 2026'}).waitFor();
       assert.equal(await source.getAttribute('href'),'source-research.html#research-h2o-unlimited');
       const originalFetches=auditFetches;
       await aged.clock.setFixedTime(new Date('2026-11-24T05:02:00Z'));
       await aged.evaluate(()=>window.dispatchEvent(new Event('focus')));
-      await source.filter({hasText:'Carrier source outdated'}).waitFor();
-      assert.doesNotMatch(await evidence.innerText(),/Dated carrier source/);
-      assert.match(await evidence.innerText(),/Offer not independently verified/);
+      await source.filter({hasText:'Last checked Nov 2, 2026'}).waitFor();
+      assert.doesNotMatch(await evidence.innerText(),/Checked on carrier site/);
       assert.equal(auditFetches,originalFetches,'cutoff must use the already-open research evidence without a refetch');
     } finally {
       await evidenceContext.close();

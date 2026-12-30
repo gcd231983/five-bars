@@ -345,8 +345,11 @@ test('verification records are human-maintained and never populated by the sourc
 test('US Mobile port-in promos require separately confirmed AutoPay, preserving the regular price otherwise',()=>{
  const catalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
  for(const [id,promoPrice,regular] of [['usm-starter',15,25],['usm-premium',25,44]]){
-  const offer=catalog.plans.find(p=>p.id===id);
-  assert.ok(offer,id+' must exist');
+  const real=catalog.plans.find(p=>p.id===id);
+  assert.ok(real,id+' must exist');
+  // Fixture: the real port-in intro ended Nov 30, 2026; keep the AutoPay+port rule covered.
+  const offer={...real,promo:{price:promoPrice,months:6,req:'port',autopayRequired:true,
+   text:'Fixture port-in promotion with AutoPay. Confirm at checkout'}};
   assert.equal(offer.promo.autopayRequired,true);
   assert.equal(offer.promo.req,'port');
   assert.equal(planCost(offer,1,{today:'2026-11-06',canPort:true}).nowPerLine,regular);

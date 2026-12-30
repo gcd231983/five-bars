@@ -109,60 +109,53 @@ function officialHeadlineUnderReview(offer) {
   return ['headline_mismatch','ambiguous','unresolved_mismatch'].includes(state)||
     ['conflict','invalid'].includes(published);
 }
+// One calm line per card: when the price was last checked on the carrier's own
+// site, plus a warning only when something actually needs the visitor's
+// attention (a changed price, a store hold, no stock). Bot link-check
+// noise and the always-true "not independently verified" note live in the
+// page-level pricing note and on the sources page, not on every card.
+function shortDay(day){
+  const ms=Date.parse(String(day||'')+'T12:00:00Z');
+  return Number.isFinite(ms)?new Date(ms).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):null;
+}
 function statusNode(offer) {
   const s=verificationState(offer,reviews[offer.id]);
   const wrapper=element('span',null,'fb-badges');
-  const manual=element('span',s.label,'fb-status fb-'+s.status);
-  manual.title=s.status==='verified'?
-    'An attributed human checked one specific carrier checkout scenario, NOT a guaranteed price or eligibility for other visitors. Confirm your own checkout.':
-    'The catalog price and all promotion terms have not been fully verified';
-  wrapper.append(manual);
-  const linkCheck=offerLinkCheck(offer.id,scanStatus);
-  // A 403, timeout, invalid response, or stale scan is NOT proof the carrier
-  // withdrew an offer; nor is HTTP 200 proof that advertised terms still apply.
-  if(linkCheck.state!=='reachable'){
-    const badge=element('span',linkCheck.label,'fb-status fb-evidence-neutral');
-    badge.title=linkCheck.state==='unavailable'?
-      'Latest automated request could not read this offer link. This does not prove the deal has ended or that its price changed. Confirm current terms directly with the carrier.':
-      'No recent, valid automated link check is available. Confirm price, eligibility, taxes and all terms with the carrier.';
+  const warn=(text,title)=>{
+    const badge=element('span',text,'fb-status fb-evidence-warning');
+    if(title)badge.title=title;
     wrapper.append(badge);
+  };
+  if(s.status==='verified'){
+    const manual=element('span',s.label,'fb-status fb-verified');
+    manual.title='A person checked one specific checkout for this offer. Your own price can still differ.';
+    wrapper.append(manual);
   }
-  if(offer.listingHold){
-    const held=element('span','Retail price under review','fb-status fb-evidence-warning');
-    held.title='Selected retailer channel and qualifying plan are not independently supported; no purchasable cash quote.';
-    wrapper.append(held);
-  }
-  if(offer.availability==='out_of_stock'){
-    const missing=element('span','Out of stock on '+(offer.availabilityObservedOn||'recorded date'),'fb-status fb-evidence-warning');
-    missing.title='Carrier stock was unavailable on this observed date. Prices remain historic advertised headlines, NOT purchasable checkout quotes.';
-    wrapper.append(missing);
-  }
+  if(s.status==='changed'||s.status==='stale')warn(s.label,'The offer changed after a person last reviewed it.');
+  if(offer.listingHold)warn('Store price under review','We could not confirm the store price or the plan it needs.');
+  if(offer.availability==='out_of_stock')warn('Out of stock as of '+(shortDay(offer.availabilityObservedOn)||'last check'),
+    'The carrier showed this phone as out of stock when we last checked.');
   const proof=priceProofFor(offer);
-  if(proof){
-    const labels={
-      headline_matched:[proof.isPlan?'Official plan rate matches · partial':'Official headline matches · partial','fb-evidence-match'],
-      headline_mismatch:[proof.isPlan?'Official plan rate differs':'Official headline differs','fb-evidence-warning'],
-      not_found:[proof.isPlan?'Official plan price not found':'Official headline not found','fb-evidence-warning'],
-      ambiguous:['Conflicting official prices','fb-evidence-warning'],
-      unresolved_mismatch:['Previous price conflict unresolved','fb-evidence-warning'],
-      source_unavailable:['Official price source unavailable','fb-evidence-neutral'],
-      outdated:['Price evidence scan is outdated','fb-evidence-neutral']
-    };
-    const [label,cls]=labels[proof.state]||['Official evidence requires review','fb-evidence-neutral'];
-    const badge=element('span',label,'fb-status '+cls);
-    badge.title=proof.note || 'Only selected public rate and billing headline fields were checked; full offer terms are not independently verified';
-    wrapper.append(badge);
-  }
+  const proofWarnings={
+    headline_mismatch:proof?.isPlan?'Official plan rate differs':'Official headline differs',
+    not_found:'Price not found on carrier site',
+    ambiguous:'Carrier shows more than one price',
+    unresolved_mismatch:'Price change still being checked'
+  };
+  if(proof&&proofWarnings[proof.state])warn(proofWarnings[proof.state],proof.note||'The carrier\'s page no longer matches this listing.');
   const record=researchAudit?.offers?.find(x=>x.id===offer.id);
   if(record && record.researchState!=='not_researched'){
     const days=Math.round((Date.parse(localDay()+'T12:00:00Z')-Date.parse(record.researchedOn+'T12:00:00Z'))/86400000);
     const status=record.researchState==='published_match'&&days>21?'aged':record.researchState;
-    const checked=status==='published_match';
-    const label=checked?'Dated carrier source · partial':status==='published_partial'?'Carrier facts · service price unknown':status==='aged'?'Carrier source outdated':
-      status==='conflict'||status==='invalid'?'Official source conflict':'Research needs review';
-    const link=element('a',label,'fb-status '+(checked?'fb-evidence-match':status==='published_partial'?'fb-evidence-neutral':'fb-evidence-warning'));
+    const day=shortDay(record.researchedOn);
+    const label=status==='conflict'||status==='invalid'?'Carrier price changed':
+      status==='aged'?'Last checked '+(day||'a while ago'):
+      status==='published_partial'?'Plan price not published':
+      'Checked on carrier site '+(day||'');
+    const cls=status==='conflict'||status==='invalid'?'fb-evidence-warning':status==='published_match'?'fb-evidence-match':'fb-evidence-neutral';
+    const link=element('a',label,'fb-status fb-source-line '+cls);
     link.href='source-research.html#research-'+encodeURIComponent(offer.id);
-    link.title='Dated official published-price evidence; NOT independent checkout validation. Open the carrier-source audit.';
+    link.title='See the carrier page this price came from. Always confirm the final price at checkout.';
     wrapper.append(link);
   }
   return wrapper;

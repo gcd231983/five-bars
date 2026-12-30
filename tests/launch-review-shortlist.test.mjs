@@ -44,7 +44,7 @@ test('ten real-world risk categories are represented by actual selected-offer at
  }
  assert.ok(plans.get('cc').knownMonthlyFee>0);
  assert.ok(plans.get('cc').knownActivationFee>0);
- assert.ok(phones.get('boost-p10a').stay>0,'future service obligation must be covered');
+ assert.ok(phones.get('boost-p10a').prepay>1,'future service obligation must be covered');
  assert.equal(phones.get('boost-p10a').planDiscountCondition,'autopay');
  assert.ok(phones.get('cricket-16e').prepay>1);
  assert.equal(phones.get('cricket-16e').price,0);

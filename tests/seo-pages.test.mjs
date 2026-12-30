@@ -12,7 +12,7 @@ const data={
  mvnoEvidence:JSON.parse(read('site/data/mvno-evidence.json')),
  research:JSON.parse(read('site/data/research-evidence.json'))
 };
-const fixed={today:'2026-11-02'};
+const fixed={today:'2026-12-30'};
 const guide=slug=>SEO_GUIDES.find(g=>g.slug===slug);
 const rowOrder=html=>[...html.matchAll(/<tr[^>]*><td>(\d+)<\/td><th scope="row">(.*?)<\/th>/g)].map(m=>m[2]);
 
@@ -45,9 +45,9 @@ test('committed SEO pages exist for every catalog carrier and guide',()=>{
 
 test('guides rank by regular 12-month cost and show intro deals separately',()=>{
  const html=renderSeoGuide(guide('cheap-unlimited-plans'),data,fixed);
- const usm=planFacts(data.catalog.plans.find(p=>p.id==='usm-starter'),data,fixed.today);
- assert.equal(usm.year,300,'US Mobile Starter baseline uses the $25 regular price');
- assert.ok(usm.deal&&usm.deal.year<300,'intro deal is reported separately');
+ const vis=planFacts(data.catalog.plans.find(p=>p.id==='visible'),data,fixed.today);
+ assert.equal(vis.year,300,'Visible baseline uses the $25 regular price');
+ assert.ok(vis.deal&&vis.deal.year<300,'intro deal is reported separately');
  assert.match(html,/Quick answer/);
  assert.match(html,/How we rank/);
  const annual=planFacts(data.catalog.plans.find(p=>p.id==='h2o-annual30'),data,fixed.today);
