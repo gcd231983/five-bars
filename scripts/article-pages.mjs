@@ -39,14 +39,24 @@ export function renderArticleIndex(articles){
 <meta name="description" content="Read The Switch Receipt and other bylined Five Bars articles on phone upgrades, carrier plans, and what they really cost.">
 <title>Articles and The Switch Receipt | Five Bars</title>
 <link rel="canonical" href="${base+ARTICLE_INDEX}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Articles and The Switch Receipt | Five Bars">
+<meta property="og:description" content="Bylined Five Bars articles on phone upgrades, carrier plans, and what they really cost.">
+<meta property="og:url" content="${base+ARTICLE_INDEX}">
+<meta property="og:site_name" content="Five Bars">
+<meta property="og:image" content="${base}og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="five-bars-mark.svg">
 <link rel="stylesheet" href="articles/receipt.css">
+<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'CollectionPage',url:base+ARTICLE_INDEX,
+ name:'Articles and The Switch Receipt',inLanguage:'en-US',isPartOf:{'@id':base+'#website'},
+ mainEntity:{'@type':'ItemList',itemListElement:parseArticleIndex(articles).map((row,i)=>({'@type':'ListItem',position:i+1,url:base+articlePath(row.slug),name:row.title}))}}).replace(/</g,'\\u003c')}</script>
 </head>
 <body>
 <a class="skip" href="#articles">Skip to articles</a>
 <header class="mast"><div class="frame mast-inner"><a class="brand" href="./"><img src="five-bars-mark.svg" width="34" height="30" alt="">Five Bars</a><nav aria-label="Site navigation"><a class="preview" href="./#switch">Switch &amp; Save</a></nav></div></header>
 <main class="frame archive" id="articles">
- <p class="eyebrow">FIVE BARS EDITORIAL</p>
+ <p class="eyebrow">Five Bars editorial</p>
  <h1>Articles</h1>
  <p class="standfirst">In The Switch Receipt, Gian De Cecco works through a phone or plan decision, shows the math, and explains what would change his answer.</p>
  ${entries?'<ul class="archive-list">\n'+entries+'\n </ul>':'<p>No articles published yet.</p>'}
