@@ -1291,24 +1291,6 @@
       "priceSourceDate": "2026-11-02"
     },
     {
-      "id": "wm-st-a17",
-      "carrier": "Straight Talk at Walmart",
-      "phone": "Samsung Galaxy A17 5G",
-      "os": "android",
-      "net": "vzw",
-      "price": 0,
-      "was": 99.88,
-      "planPrice": 45,
-      "port": false,
-      "lock": 12,
-      "store": true,
-      "url": "https://www.walmart.com/ip/ST-SAMSUNG-S176V-A17-5G-PIB-HANDSET-WALMART-POSA/17591873202",
-      "note": "Straight Talk's official Galaxy A17 terms publish a $0 phone with in-store activation of Silver Unlimited ($45/30 days) or a higher plan at participating Walmart stores through January 10, 2027, while supplies last. Walmart's separate online device listing shows $99.88 without selected in-store activation. Local stock, customer eligibility, taxes and total due at the counter are NOT independently verified.",
-      "listingHold": "The carrier's published Walmart in-store $0 Galaxy A17 promotion requires activation of Silver Unlimited or higher, but the selected retailer page shows a $99.88 standalone online device price. Store participation, inventory, full checkout cost, taxes and fees remain unverified. This is an advertised promotional headline, NOT an itemized in-store quote; withhold cash and savings estimates.",
-      "priceSourceDate": "2026-11-02",
-      "ends": "2027-01-10"
-    },
-    {
       "id": "st-a17",
       "carrier": "Straight Talk",
       "phone": "Samsung Galaxy A17 5G",
@@ -1399,12 +1381,17 @@
       "os": "iphone",
       "net": "vzw",
       "price": 1199,
-      "planPrice": null,
+      "planPrice": 45,
       "port": false,
       "lock": 12,
       "url": "https://www.visible.com/buy/smartphones/iphone-18-pro",
-      "note": "Visible publishes the iPhone 18 Pro product. The older $480 service-credit offer for this specific handset is not corroborated by the current official deals and product pages. The historical credit is not included in public estimates.",
-      "warn": "Current service eligibility and checkout cost are not established. Do not assume earlier iPhone-specific service credits still apply."
+      "note": "Visible lists the iPhone 18 Pro at $1,199 (256 GB) and advertises $480 back as 24 monthly $20 service credits when you pay full price and activate Visible+ Pro ($45/mo). Financing is not eligible for the credits. On December 30, 2026 the 256 GB, 512 GB and 1 TB models showed out of stock online; only 2 TB ($2,399) was available.",
+      "credit": 20,
+      "creditMonths": 24,
+      "fullRetailRequired": true,
+      "availability": "out_of_stock",
+      "availabilityObservedOn": "2026-12-30",
+      "priceSourceDate": "2026-12-30"
     },
     {
       "id": "tmo-18pro",

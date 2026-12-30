@@ -1,6 +1,13 @@
 {
   "date": "2026-12-30",
   "added": [],
-  "removed": [],
-  "changed": []
+  "removed": [
+    "wm-st-a17"
+  ],
+  "changed": [
+    {
+      "id": "visible-18pro",
+      "change": "Visible lists the $480 Visible+ Pro credit again; 256 GB out of stock"
+    }
+  ]
 }

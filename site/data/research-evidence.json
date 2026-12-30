@@ -805,35 +805,27 @@
       "term": "conditional_public_device_headline_not_checkout",
       "sources": [
         {
-          "url": "https://www.visible.com/buy/phones/iphone-18-pro",
-          "supports": "Official iPhone 18 Pro handset price $1199, retail pay-today or optional financing options shown separately"
+          "url": "https://www.visible.com/buy/smartphones/iphone-18-pro",
+          "supports": "Official iPhone 18 Pro page on 2026-12-30: $1199 base price, banner \"Pay full price today, Save $480 on Visible+ Pro\", 256 GB, 512 GB and 1 TB out of stock, 2 TB $2399 in stock"
         },
         {
           "url": "https://www.visible.com/m/deals",
-          "supports": "Official separate iPhone 18 Pro offer: $480 in 24 conditional monthly service credits on Visible+ Pro with FULL RETAIL purchase; financing disqualified"
-        },
-        {
-          "url": "https://www.visible.com/buy/smartphones/iphone-18-pro",
-          "supports": "Selected iPhone 18 Pro official product page; current public terms do not corroborate the older iPhone-specific service credit."
+          "supports": "Official deals page: up to $480 back when you buy a select iPhone at full retail with Visible+ Pro, as 24 monthly $20 credits; Visible+ Pro is $45/mo"
         }
       ],
       "supportedFacts": [
         "Apple iPhone 18 Pro base handset is listed for full retail price $1,199, plus applicable taxes",
-        "The specified promotion requires buying the phone at full retail, not on device financing, and activating on the $45/mo Visible+ Pro monthly plan",
-        "$20 in conditional service credits for 24 consecutive eligible months is a future benefit, not $480 cash or an upfront price reduction",
-        "Leaving an eligible plan or canceling service can stop remaining noncash bill credits"
+        "The promotion requires paying full price for the phone, not device financing, and activating on the $45/mo Visible+ Pro plan",
+        "$20 in conditional service credits for 24 months is a future benefit, not $480 cash or an upfront price reduction",
+        "On 2026-12-30 the 256 GB, 512 GB and 1 TB models showed out of stock online"
       ],
       "unresolved": [
         "Confirm selected storage, full-retail price, eligible device SKU and exact purchase channel",
         "Check Visible+ Pro eligibility, credit posting, promotional exclusivity, activation timing and whether offer remains available",
         "Confirm sales taxes, carrier checkout total, unlocking terms and any separate financing selection"
       ],
-      "observedOn": "2026-11-02",
-      "currentPriceHold": {
-        "observedOn": "2026-11-23",
-        "sourceUrl": "https://www.visible.com/buy/smartphones/iphone-18-pro",
-        "reason": "Visible’s live iPhone 18 Pro product and deals pages no longer corroborate the historical $480 iPhone-specific service credit. Hold shopping estimates and confirm the exact current offer."
-      }
+      "observedOn": "2026-12-30",
+      "publishedAvailability": "out_of_stock"
     },
     "helium-air": {
       "carrier": "Helium Mobile",
@@ -2478,7 +2470,7 @@
         "Obtain an itemized in-store quote for the phone, required first service payment and all mandatory taxes and activation fees before calculating checkout totals.",
         "Confirm the particular customer's eligibility, plan renewal amount, unlocking terms and any cancellation consequences."
       ],
-      "publishedEndDate": "2027-01-10"
+      "publishedEndDate": "2026-12-29"
     }
   }
 }
