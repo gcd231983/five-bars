@@ -765,7 +765,7 @@ button[data-compare-type][aria-pressed="true"]{border-color:var(--accent)!import
       <a class="fb-help-link" href="contact.html">Help &amp; contact</a>
     </div>
   </nav>
-  <p class="fb-seasonal-link"><a href="black-friday-2026.html">Black Friday 2026: compare phone and plan deals</a></p>
+  <p class="fb-seasonal-link" data-season-ends="2026-12-08"><a href="black-friday-2026.html">Black Friday 2026: compare phone and plan deals</a></p>
 </div>
 <header class="hero wrap">
   <h1 class="fb-visually-hidden">Five Bars — Compare phone plans, phone deals and true first-year costs</h1>
@@ -914,7 +914,7 @@ button[data-compare-type][aria-pressed="true"]{border-color:var(--accent)!import
   </section>
 
   <section id="p-phones" role="tabpanel" aria-labelledby="t-phones" hidden>
-    <p class="note"><a href="black-friday-2026.html">See Black Friday offers and how each $0 phone deal works</a>.</p>
+    <p class="note" data-season-ends="2026-12-08"><a href="black-friday-2026.html">See Black Friday offers and how each $0 phone deal works</a>.</p>
     <div class="fb-phone-platform" role="group" aria-label="Filter phone deals by operating system">
       <span class="fb-platform-label">Phone type</span>
       <div class="fb-platform-options">
@@ -1333,16 +1333,16 @@ function renderPlans(){
       priceDisputed ? (c.annualPrepaid?"Annual prepayment amount under review":"Plan rate under review") :
         (c.annualPrepaid ? "Pay "+money(c.upfrontDue)+" upfront for 12 months" :
           (c.firstMonthAdjusted||c.knownMonthlyFee||c.knownActivationFee?
-           "Estimated first payment "+money(c.upfrontDue)+"; recurring base "+money(c.now)+"/mo plus known fees":
+           "First payment "+money(c.upfrontDue)+", then "+money(c.now)+"/mo":
            "Pay monthly")),
       p.pri===true ? "Priority data" : (p.pri===false && p.unl ? "Deprioritized when busy" : null),
       L>1 ? (c.flat ? "Same price for every line" : (c.famKnown ? money(c.reg) + "/line at " + L + " lines" : "Multi-line price not listed")) : null,
       p.hot || (p.unl ? "No hotspot listed" : null),
       p.video,
-      c.conditionalDiscountUnconfirmed?"Conditional payment-method discount NOT assumed; standard rate shown":null,
-      c.knownMonthlyFee?"Known carrier fees "+money(c.knownMonthlyFee)+"/mo included":null,
-      c.knownActivationFee?"Known activation fee "+money(c.knownActivationFee)+" due initially":null,
-      p.tax ? "Taxes included" : "Plus taxes and any unrecorded fees"
+      c.conditionalDiscountUnconfirmed?"Price shown without the AutoPay discount":null,
+      c.knownMonthlyFee?"Includes "+money(c.knownMonthlyFee)+"/mo carrier fees":null,
+      c.knownActivationFee?money(c.knownActivationFee)+" activation fee":null,
+      p.tax ? "Taxes included" : "Plus taxes and fees"
     ].filter(Boolean);
     let deal = null;
     if(p.promo){
@@ -1364,15 +1364,13 @@ function renderPlans(){
         !priceDisputed ? (L>1 ? el("div",{class:"then"}, "per line") : (c.annualPrepaid ? el("div",{class:"then"},"Billed annually: "+money(c.upfrontDue)+" upfront") : null)) : null),
       el("ul",{class:"facts"}, NEWIDS.has(p.id) ? el("li",{class:"new"},"New") : null,
         facts.map(f=>el("li",null,f)),
-        scan?.state==="source_unavailable" ? el("li",{class:"warn"},"Plan source could not be checked") : null,
-        priceDisputed ? el("li",{class:"warn"},"Official plan-rate evidence conflicts; estimated costs are suppressed") : null,
-        c.promoFamilyUnconfirmed ? el("li",{class:"warn"},"Multi-line intro discount not verified") : null),
-      priceDisputed ? el("div",{class:"deal off"},"Advertised rate is under review. Check the provider before purchasing.") : deal,
+        priceDisputed ? el("li",{class:"warn"},"The carrier's price changed; we're rechecking it") : null,
+        c.promoFamilyUnconfirmed ? el("li",{class:"warn"},"Intro price may not apply to extra lines") : null),
+      priceDisputed ? el("div",{class:"deal off"},"We're rechecking this price. Check the carrier's site before you buy.") : deal,
       !priceDisputed && p.extra ? el("details",{class:"fb-offer-details"},el("summary",null,"Offer details and conditions"),el("div",{class:"extra"},p.extra)) : null,
-      p.priceSourceDate ? el("div",{class:"fb-plan-source"},"Published rate source noted on "+p.priceSourceDate+"; no complete independent offer verification.") : null,
-      el("div",{class:"fb-review", "data-verification":""}, "Price and terms have not been independently verified"),
+      el("div",{class:"fb-review", "data-verification":""}, "Confirm the final price at checkout"),
       el("div",{class:"foot"},
-        priceDisputed ? el("span",{class:"yr fb-watch-warning"},"First-year totals suppressed until the official rate conflict is resolved.") :
+        priceDisputed ? el("span",{class:"yr fb-watch-warning"},"Yearly total hidden until we recheck the price.") :
           el("span",{class:"yr"}, "12 months (est.): ", el("b",null, whole(c.year)), L>1 ? " for " + L + " lines" : "", c.annualPrepaid ? "; paid upfront" : ""),
         el("a",{href:p.url, target:"_blank", rel:"noopener noreferrer"}, "See it at " + p.carrier),
         el("a",{href:"report.html?offer="+encodeURIComponent(p.id),class:"fb-report-link"}, "Report an issue"),
@@ -1438,17 +1436,17 @@ function renderPhones(){
     const priceDisputed=underReview(d);
     const facts = [
       d.bundle ? "Includes " + d.bundle + " months of service" : (c.planPrice!=null ? "Needs a " + money(c.planPrice) + "/mo plan" : "Needs a premium unlimited plan"),
-      c.conditionalDiscountUnconfirmed ? "AutoPay discount NOT assumed; advertised " + money(d.planPrice) + "/mo requires eligibility confirmation" : null,
+      c.conditionalDiscountUnconfirmed ? "Plan price shown without AutoPay (" + money(d.planPrice) + "/mo with it)" : null,
       d.prepay>1 && !d.bundle && d.id!=="usm-p11" ? "Prepay " + d.prepay + " months" : null,
-      Number.isFinite(d.prepaidServiceTotal) ? money(d.prepaidServiceTotal) + " fixed service prepayment included upfront" : null,
-      Number.isFinite(d.firstMonthPlanPrice) && d.firstMonthPlanPrice!==d.planPrice ? "First service bill " + money(d.firstMonthPlanPrice) + "; then " + money(d.planPrice) + "/mo subject to eligibility" : null,
+      Number.isFinite(d.prepaidServiceTotal) ? "Includes " + money(d.prepaidServiceTotal) + " of service paid upfront" : null,
+      Number.isFinite(d.firstMonthPlanPrice) && d.firstMonthPlanPrice!==d.planPrice ? "First bill " + money(d.firstMonthPlanPrice) + ", then " + money(d.planPrice) + "/mo" : null,
       d.port ? "Must move your number" : "No number move required",
-      d.newLineRequired ? "Eligible NEW LINE activation required; existing-line upgrades do not automatically qualify" : null,
-      d.bundleRenewalUnverified ? "Service rate AFTER bundled 12 months UNKNOWN; extended savings withheld" : null,
+      d.newLineRequired ? "New line required (upgrades don't qualify)" : null,
+      d.bundleRenewalUnverified ? "Price after the first 12 months isn't published" : null,
       d.store ? "In store only" : null,
-      d.postpaid ? "Postpaid financing; gross retail and required payments need a signed quote" : "Prepaid", 
-      d.listingHold ? "Retail promotion under review — qualifying price not documented" : null,
-      d.availability==="out_of_stock" ? "Observed OUT OF STOCK on "+(d.availabilityObservedOn||"an undated source") : null,
+      d.postpaid ? "Postpaid, paid off over time" : "Prepaid", 
+      d.listingHold ? "Store price under review" : null,
+      d.availability==="out_of_stock" ? "Out of stock as of "+(d.availabilityObservedOn||"last check") : null,
       d.fullRetailRequired ? "Full retail purchase required; financing excluded" : null,
       d.lockUnknown===true ? "Unlock timing: check carrier" : d.lock ? (d.lock>=12 ? "Locked " + d.lock + " months" : "Unlocks after " + (d.lock*30) + " days") : "Sold unlocked"
     ].filter(Boolean);
@@ -1467,22 +1465,21 @@ function renderPhones(){
           d.price===0 ? "Advertised $0 device" : money(d.price)),
         !priceDisputed && !d.listingHold && d.was ? el("div",{class:"was"}, "was ", el("s",null, money(d.was))) : null,
         !priceDisputed && !d.listingHold && d.rebate ? el("div",{class:"was"}, money(d.rebate) + " conditional later reward; NOT deducted") : null),
-      el("ul",{class:"facts"}, NEWIDS.has(d.id) ? el("li",{class:"new"},"New") : null, facts.map(f=>el("li",null,f)), d.warn ? el("li",{class:"warn"}, d.warn) : null, scan?.state==="source_unavailable" ? el("li",{class:"warn"}, "Offer link could not be checked") : null, scan?.reviewRequired ? el("li",{class:"warn"}, "Price candidate needs manual review; listed terms are unverified") : null,
-      priceDisputed ? el("li",{class:"warn"},"Official price evidence conflicts with this listing; stale totals suppressed") : null,
+      el("ul",{class:"facts"}, NEWIDS.has(d.id) ? el("li",{class:"new"},"New") : null, facts.map(f=>el("li",null,f)), d.warn ? el("li",{class:"warn"}, d.warn) : null, scan?.reviewRequired ? el("li",{class:"warn"}, "Possible price change spotted; we're checking it") : null,
+      priceDisputed ? el("li",{class:"warn"},"The carrier's price changed; we're rechecking it") : null,
       d.listingHold ? el("li",{class:"warn"},d.listingHold) : null,
-      d.availability==="out_of_stock" ? el("li",{class:"warn"},"This phone was out of stock on the observation date. No current checkout or savings quote is available.") : null,
-      c.requiresNewLine ? el("li",{class:"warn"},"New-line eligibility is unconfirmed: estimated cash totals are withheld until you affirm qualification.") : null,
-      d.postpaid ? el("li",{class:"warn"},"A financed promotional phone is NOT guaranteed free at checkout. Retail balance, installments, credits and payoff need verification.") : null,
-      d.postpaid&&Number.isFinite(d.grossRetailPrice) ? el("li",{class:"warn"},"Published GROSS retail "+money(d.grossRetailPrice)+" before CONDITIONAL credits; cash total withheld") : null),
+      c.requiresNewLine ? el("li",{class:"warn"},"Confirm you're adding a new line to see costs.") : null,
+      d.postpaid ? el("li",{class:"warn"},"\"Free\" means monthly bill credits over the loan. Leave early and you owe the rest of the phone.") : null,
+      d.postpaid&&Number.isFinite(d.grossRetailPrice) ? el("li",{class:"warn"},"Full price "+money(d.grossRetailPrice)+" before bill credits") : null),
       ends ? el("div",{class: ends.expired ? "deal off" : "deal"}, ends.expired ? ends.text + ". Recheck before you go." : ends.text + ".") : null,
       d.note ? el("details",{class:"fb-offer-details"},el("summary",null,"Offer details and conditions"),el("div",{class:"extra"},d.note)) : null,
-      el("div",{class:"fb-review", "data-verification":""}, "Price and terms have not been independently verified"),
+      el("div",{class:"fb-review", "data-verification":""}, "Confirm the final price at checkout"),
       el("div",{class:"foot"},
-        priceDisputed ? el("span",{class:"yr fb-watch-warning"},"Device cost and first-year totals are suppressed pending review of the official headline.") :
-          c.listingHold ? el("span",{class:"yr fb-watch-warning"},"Retail promotion under review — no cost or savings estimate available.") :
-          c.unavailable ? el("span",{class:"yr fb-watch-warning"},"Out of stock — upfront, commitment and first-year totals withheld until inventory is independently rechecked.") :
-          c.financingUncertain ? el("span",{class:"yr fb-watch-warning"},"Financed offer: upfront, commitment and first-year estimates withheld pending full carrier terms.") :
-          c.requiresNewLine ? el("span",{class:"yr fb-watch-warning"},"New-line activation not confirmed — checkout estimates withheld.") :
+        priceDisputed ? el("span",{class:"yr fb-watch-warning"},"Costs hidden until we recheck the price.") :
+          c.listingHold ? el("span",{class:"yr fb-watch-warning"},"Costs hidden until we confirm the store price.") :
+          c.unavailable ? el("span",{class:"yr fb-watch-warning"},"Out of stock, so no cost estimate.") :
+          c.financingUncertain ? el("span",{class:"yr fb-watch-warning"},"Financed phone: check the carrier for your monthly cost.") :
+          c.requiresNewLine ? el("span",{class:"yr fb-watch-warning"},"Confirm a new line to see costs.") :
           el("span",{class:"yr"},
             c.due!=null ? el("span",{style:"margin-right:14px;display:inline-block"}, "Due today (est.): ", el("b",null, money(c.due))) : "Upfront total: ask carrier. ",
             c.commitment!=null ? el("span",{style:"margin-right:14px;display:inline-block"}, "Min. commitment: ", el("b",null, money(c.commitment))) : null,
@@ -1727,7 +1724,11 @@ function catalogAgeDays(day){
   if(typeof day!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(day))return null;
   const ms=Date.parse(day+"T12:00:00Z");
   if(!Number.isFinite(ms)||new Date(ms).toISOString().slice(0,10)!==day)return null;
-  return Math.floor((Date.now()-ms)/86400000);
+  // Dates are calendar days; allow up to a day of clock/time-zone skew so a
+  // same-day review before noon UTC is not reported as a future date.
+  const diff=(Date.now()-ms)/86400000;
+  if(diff<-1)return -1;
+  return Math.max(0,Math.floor(diff));
 }
 function renderCatalogFreshness(){
   const node=$("#fb-catalog-freshness");
@@ -1875,6 +1876,15 @@ boot();
 if(window.matchMedia('(max-width:620px)').matches){
   document.querySelector('.fb-mobile-evidence')?.removeAttribute('open');
 }
+</script>
+<script>
+/* Seasonal links hide themselves once their sale period is over. */
+(function(){
+  var today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(new Date());
+  document.querySelectorAll("[data-season-ends]").forEach(function(node){
+    if(today>node.getAttribute("data-season-ends"))node.hidden=true;
+  });
+})();
 </script>
 </body>
 </html>

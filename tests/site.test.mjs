@@ -123,7 +123,7 @@ test('source status describes candidates as needing review rather than verified 
   assert.doesNotMatch(nodes['#scan-status'].textContent, /prices.*matched|prices.*verified/);
 });
 
-test('phone row keeps link failure and manual-review warnings together', { skip }, () => {
+test('phone row shows a price-check warning but not bot link-check noise', { skip }, () => {
   const html = readFileSync(sitePath, 'utf8');
   const source = html.match(/^function renderPhones\(\)\{[\s\S]*?^\}/m)?.[0];
   assert.ok(source, 'renderPhones found');
@@ -141,8 +141,8 @@ test('phone row keeps link failure and manual-review warnings together', { skip 
     el: (tag, props, ...children) => ({ tag, props, children }),
   });
   const rendered = JSON.stringify(rows);
-  assert.match(rendered, /Offer link could not be checked/);
-  assert.match(rendered, /Price candidate needs manual review; listed terms are unverified/);
+  assert.doesNotMatch(rendered, /Offer link could not be checked/,'a blocked automated request says nothing about the deal');
+  assert.match(rendered, /Possible price change spotted/);
   assert.doesNotMatch(rendered, /matched carrier listing/);
 });
 

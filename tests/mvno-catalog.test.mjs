@@ -72,7 +72,6 @@ test('legacy HTML and pure planCost agree on prepaid annual math',()=>{
   assert.match(html,/Billed annually/);
   assert.match(html,/\/mo eq\./);
   assert.match(html,/Filter wireless provider/);
-  assert.match(html,/priceSourceDate/);
   new Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
 });
 test('provider filter only lists that carrier and network requirements still apply',()=>{
