@@ -2,13 +2,19 @@
   "date": "2026-12-30",
   "added": [],
   "removed": [
-    "usm-starter",
-    "usm-premium",
     "mint-s26fe",
     "simple-a16",
     "cricket-s25fe"
   ],
   "changed": [
+    {
+      "id": "usm-starter",
+      "change": "Ended port-in intro promotion removed"
+    },
+    {
+      "id": "usm-premium",
+      "change": "Ended port-in intro promotion removed"
+    },
     {
       "id": "visible",
       "change": "Added new-member HOLIDAYHACK promotion $19/mo for 12 months"
