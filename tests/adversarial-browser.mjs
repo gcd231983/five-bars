@@ -6,6 +6,7 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {extname,resolve,dirname,join,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
+import {fixtureResponse,fixtureBrowser} from './helpers/fixture-site.mjs';
 
 const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const site=process.env.FIVE_BARS_SITE_DIR?resolve(process.env.FIVE_BARS_SITE_DIR):join(repo,'site');
@@ -18,6 +19,12 @@ const server=createServer(async(req,res)=>{
     const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const file=resolve(site,'.'+pathname+(pathname==='/'?'index.html':''));
     if(file!==site&&!file.startsWith(site+sep))throw Error('Unsafe path');
+    // Frozen catalog data, so later price changes never break these journeys.
+    const fixture=await fixtureResponse(pathname,site);
+    if(fixture){
+      res.writeHead(200,{'content-type':fixture.type,'cache-control':'no-store'});
+      return res.end(fixture.body);
+    }
     const content=await readFile(file);
     res.writeHead(200,{'content-type':mime[extname(file)]||'application/octet-stream','cache-control':'no-store'});
     res.end(content);
@@ -28,7 +35,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
 const base='http://127.0.0.1:'+server.address().port+'/';
 await mkdir(artifact,{recursive:true});
-const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+const browser=fixtureBrowser(await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']}));
 const findings=[];
 async function ready(page,url=base){
   await page.goto(url,{waitUntil:'domcontentloaded'});

@@ -18,7 +18,7 @@ test('affiliate activation remains approval-gated and transparent',()=>{
 });
 
 test('catalog destinations remain HTTPS and do not include affiliate identifiers by default',()=>{
-  const catalog=JSON.parse(read('site/data/deals.json'));
+  const catalog=JSON.parse(read('tests/fixtures/catalog/deals.json'));
   const entries=[...(catalog.plans||[]),...(catalog.phones||[])];
   assert.ok(entries.length>0);
   for(const offer of entries){

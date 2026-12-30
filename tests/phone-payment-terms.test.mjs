@@ -9,8 +9,8 @@ import {simulateSwitch} from '../site/switch-core.mjs';
 import {checkoutFixture} from './helpers/checkout-fixtures.mjs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
-const catalog=JSON.parse(read('site/data/deals.json'));
-const research=JSON.parse(read('site/data/research-evidence.json'));
+const catalog=JSON.parse(read('tests/fixtures/catalog/deals.json'));
+const research=JSON.parse(read('tests/fixtures/catalog/research-evidence.json'));
 const get=id=>catalog.phones.find(p=>p.id===id);
 const today='2026-12-30';
 const scenario={lines:1,currentMonthly:100,canPort:true,today,horizon:12};

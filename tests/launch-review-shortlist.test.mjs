@@ -5,7 +5,7 @@ import {
  LAUNCH_REVIEW_SCENARIOS,LAUNCH_REVIEW_IDS,LAUNCH_REVIEW_BY_ID
 } from '../site/launch-review-shortlist.mjs';
 
-const catalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
+const catalog=JSON.parse(readFileSync(new URL('./fixtures/catalog/deals.json',import.meta.url),'utf8'));
 const plans=new Map(catalog.plans.map(p=>[p.id,p]));
 const phones=new Map(catalog.phones.map(p=>[p.id,p]));
 

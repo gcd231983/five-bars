@@ -5,15 +5,16 @@
 import {strict as assert} from 'node:assert';
 import {createServer} from 'node:http';
 import {readFile,mkdir} from 'node:fs/promises';
-import {readFileSync} from 'node:fs';
 import {extname,resolve,dirname,join,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import {TELLO_NOV9_PROMO} from './helpers/tello-promo-fixture.mjs';
+import {fixtureResponse,fixtureBrowser,fixtureData,FIXTURE_NOW} from './helpers/fixture-site.mjs';
 
 const site=process.env.FIVE_BARS_SITE_DIR?resolve(process.env.FIVE_BARS_SITE_DIR):
   resolve(dirname(fileURLToPath(import.meta.url)),'../site');
-const researchAudit=JSON.parse(await readFile(join(site,'data/research-audit.json'),'utf8'));
+// Data comes from the frozen catalog fixture (see tests/helpers/fixture-site.mjs).
+const researchAudit=fixtureData('research-audit.json');
 const auditSummary=researchAudit.summary;
 const mime={'.html':'text/html; charset=utf-8','.json':'application/json; charset=utf-8','.mjs':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8'};
@@ -22,6 +23,11 @@ const server=createServer(async (req,res)=>{
     const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const absolute=resolve(site,'.'+pathname+(pathname==='/'?'index.html':''));
     if(absolute!==site && !absolute.startsWith(site+sep))throw Error('Invalid path');
+    const fixture=await fixtureResponse(pathname,site);
+    if(fixture){
+      res.writeHead(200,{'content-type':fixture.type,'cache-control':'no-store'});
+      return res.end(fixture.body);
+    }
     const data=await readFile(absolute);
     res.writeHead(200,{'content-type':mime[extname(absolute)]||'application/octet-stream','cache-control':'no-store'});
     res.end(data);
@@ -32,7 +38,7 @@ const server=createServer(async (req,res)=>{
 });
 await new Promise(done=>server.listen(0,'127.0.0.1',done));
 const base='http://127.0.0.1:'+server.address().port+'/';
-const browser=await chromium.launch({headless:true,channel:'chrome',args:['--no-sandbox']});
+const browser=fixtureBrowser(await chromium.launch({headless:true,channel:'chrome',args:['--no-sandbox']}));
 const output=resolve(dirname(fileURLToPath(import.meta.url)),'../browser-artifacts');
 await mkdir(output,{recursive:true});
 let errors=[];
@@ -121,7 +127,7 @@ try {
     await journeyContext.close();
     // Playwright clock is shared by every page in a context. Keep the seasonal
     // rollover test isolated from live-date scan freshness fixtures below.
-    const holidayContext=await browser.newContext({viewport,locale:'en-US'});
+    const holidayContext=await browser.newContext({viewport,locale:'en-US',fixtureClock:false});
     holidayContext.on('response',observeResponse);
     const holiday=await holidayContext.newPage();
     holiday.on('pageerror',e=>errors.push(view+': '+e.message));
@@ -150,7 +156,7 @@ try {
     page.on('pageerror',e=>errors.push(view+': '+e.message));
     // Deterministic browser fixtures: demonstrate partial proof without implying
     // that any live offer has independently verified checkout terms.
-    const checkedAt=new Date().toISOString();
+    const checkedAt=new Date(FIXTURE_NOW).toISOString();
     await page.route('**/data/verifications.json',route=>route.fulfill({
       status:200,contentType:'application/json',body:JSON.stringify({schema:1,offers:{}})}));
     const evidence={
@@ -281,8 +287,8 @@ try {
     }));
     assert.ok(freshness.text.includes('Carrier checkout')||freshness.hidden,
       'Stale-data warning must explain that checkout prices are not verified');
-    const catalogChecked=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8')).checked;
-    const checkedAge=Math.floor((Date.now()-Date.parse(catalogChecked+'T12:00:00Z'))/86400000);
+    const catalogChecked=fixtureData('deals.json').checked;
+    const checkedAge=Math.floor((Date.parse(FIXTURE_NOW)-Date.parse(catalogChecked+'T12:00:00Z'))/86400000);
     if(checkedAge>7){
       assert.equal(freshness.hidden,false,'Catalog older than seven days must show a visible warning');
       assert.ok(freshness.text.includes('Full catalog review: '+catalogChecked));
@@ -1206,7 +1212,7 @@ try {
     await blackoutPage.route('**/data/status.json',async route=>{
       const response=await route.fetch();
       const snapshot=await response.json();
-      snapshot.generatedAt=new Date().toISOString();
+      snapshot.generatedAt=new Date(FIXTURE_NOW).toISOString();
       snapshot.summary={...snapshot.summary,
         sourcesChecked:18,sourcesReachable:0,sourceBlackout:true};
       await route.fulfill({status:200,contentType:'application/json',
@@ -1300,7 +1306,7 @@ try {
     // Simulate a tab left open across the published Eastern midnight.
     // The catalog still contains the expired intro until the next scan;
     // local date logic must stop advertising it immediately.
-    const rolloverContext=await browser.newContext({viewport,locale:'en-US'});
+    const rolloverContext=await browser.newContext({viewport,locale:'en-US',fixtureClock:false});
     rolloverContext.on('response',observeResponse);
     const rollover=await rolloverContext.newPage();
     rollover.on('pageerror',e=>errors.push(view+' calendar rollover: '+e.message));

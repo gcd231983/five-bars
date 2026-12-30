@@ -5,7 +5,7 @@ import {validateReviewRequest,VERIFY_ATTESTATION,INVALIDATE_ATTESTATION}
   from '../scripts/review-gate.mjs';
 import {checkoutFixture} from './helpers/checkout-fixtures.mjs';
 
-const catalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
+const catalog=JSON.parse(readFileSync(new URL('./fixtures/catalog/deals.json',import.meta.url),'utf8'));
 const offer=catalog.plans.find(x=>x.id==='usm-starter');
 // Synthetic port-in promotion so the gate's number-transfer scenario stays covered
 // after the real US Mobile port-in offer ended. Never written back to the catalog.

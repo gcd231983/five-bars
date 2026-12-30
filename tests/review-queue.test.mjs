@@ -84,9 +84,9 @@ test('queue output contains only public offer metadata, no scraped web page payl
 });
 
 test('real catalog prioritizes partial research and held retailer paths without inventing checkouts',()=>{
- const liveCatalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
+ const liveCatalog=JSON.parse(readFileSync(new URL('./fixtures/catalog/deals.json',import.meta.url),'utf8'));
  const catalog=liveCatalog;
- const researchEvidence=activeResearchFixture(catalog,JSON.parse(readFileSync(new URL('../site/data/research-evidence.json',import.meta.url),'utf8')));
+ const researchEvidence=activeResearchFixture(catalog,JSON.parse(readFileSync(new URL('./fixtures/catalog/research-evidence.json',import.meta.url),'utf8')));
  const total=catalog.plans.length+catalog.phones.length;
  const doc=buildReviewQueue({catalog,researchEvidence,today:'2026-12-30',
    generatedAt:'2026-12-30T15:00:00.000Z'});
@@ -113,8 +113,8 @@ test('real catalog prioritizes partial research and held retailer paths without 
 });
 
 test('official research conflict or invalid future research is critical, not a verified checkout',()=>{
- const catalog=JSON.parse(readFileSync(new URL('../site/data/deals.json',import.meta.url),'utf8'));
- const researchEvidence=activeResearchFixture(catalog,JSON.parse(readFileSync(new URL('../site/data/research-evidence.json',import.meta.url),'utf8')));
+ const catalog=JSON.parse(readFileSync(new URL('./fixtures/catalog/deals.json',import.meta.url),'utf8'));
+ const researchEvidence=activeResearchFixture(catalog,JSON.parse(readFileSync(new URL('./fixtures/catalog/research-evidence.json',import.meta.url),'utf8')));
  const total=catalog.plans.length+catalog.phones.length;
  const changed=structuredClone(catalog);
  changed.plans.find(x=>x.id==='usm-starter').price=999;

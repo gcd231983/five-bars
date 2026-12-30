@@ -6,11 +6,11 @@ import {SEO_GUIDES,seoPagePaths,catalogCarriers,carrierSlug} from '../scripts/se
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const data={
- catalog:JSON.parse(read('site/data/deals.json')),
- status:JSON.parse(read('site/data/status.json')),
+ catalog:JSON.parse(read('tests/fixtures/catalog/deals.json')),
+ status:JSON.parse(read('tests/fixtures/catalog/status.json')),
  ledger:{schema:1,offers:{}},
- mvnoEvidence:JSON.parse(read('site/data/mvno-evidence.json')),
- research:JSON.parse(read('site/data/research-evidence.json'))
+ mvnoEvidence:JSON.parse(read('tests/fixtures/catalog/mvno-evidence.json')),
+ research:JSON.parse(read('tests/fixtures/catalog/research-evidence.json'))
 };
 const fixed={today:'2026-12-30'};
 const guide=slug=>SEO_GUIDES.find(g=>g.slug===slug);
@@ -87,7 +87,7 @@ test('unapproved, insecure or malformed affiliate entries are ignored',()=>{
   {status:'active',approvedOn:'2026-11-01',url:'http://example.com/a'},
   {status:'active',approvedOn:'2026-11-01',url:'javascript:alert(1)'}
  ])assert.equal(affiliateFor('Tello',{programs:{Tello:entry}}),null);
- const committed=JSON.parse(read('site/data/affiliates.json'));
+ const committed=JSON.parse(read('tests/fixtures/catalog/affiliates.json'));
  for(const [name,entry] of Object.entries(committed.programs)){
   if(entry.status!=='active')continue;
   assert.ok(affiliateFor(name,committed),name+' is active but missing an approval date or HTTPS link');

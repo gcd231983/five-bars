@@ -7,10 +7,10 @@ import {withTelloPromo} from './helpers/tello-promo-fixture.mjs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const data={
- catalog:JSON.parse(read('site/data/deals.json')),
- status:JSON.parse(read('site/data/status.json')),
+ catalog:JSON.parse(read('tests/fixtures/catalog/deals.json')),
+ status:JSON.parse(read('tests/fixtures/catalog/status.json')),
  ledger:{schema:1,offers:{}},
- mvnoEvidence:JSON.parse(read('site/data/mvno-evidence.json'))
+ mvnoEvidence:JSON.parse(read('tests/fixtures/catalog/mvno-evidence.json'))
 };
 const fixed={today:'2026-11-02'};
 
