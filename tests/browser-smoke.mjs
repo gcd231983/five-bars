@@ -1201,6 +1201,8 @@ try {
     assert.ok(await satellite.getByLabel('iPhone 14 or newer').isChecked());
     assert.ok(await satellite.getByLabel('AT&T', {exact:true}).isChecked());
     assert.match(await satellite.locator('#result').innerText(),/Apple|iMessage/);
+    await satellite.locator('label[for="carrier-tmoMix"]').click();
+    assert.match(await satellite.locator('#result').innerText(),/one of your Picks/);
     assert.ok(await satellite.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'satellite page fits viewport');
     await satellite.getByRole('link',{name:'Switch & Save',exact:true}).click();
     await satellite.locator('#p-switch').waitFor({state:'visible'});
