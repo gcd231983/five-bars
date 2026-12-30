@@ -5,18 +5,18 @@
   "technicalStage": "public_beta_engineering",
   "commercialStage": "blocked_pending_external_evidence",
   "source": {
-    "total": 75,
-    "researched": 74,
-    "matched": 68,
+    "total": 74,
+    "researched": 73,
+    "matched": 69,
     "partial": 4,
     "unresearched": 1,
-    "conflicts": 1,
-    "retailerHolds": 2,
-    "stockHolds": 4
+    "conflicts": 0,
+    "retailerHolds": 1,
+    "stockHolds": 5
   },
   "checkout": {
     "reviewed": 0,
-    "unverified": 75,
+    "unverified": 74,
     "coveragePercent": 0,
     "note": "Human checkout evidence is valid only for a documented customer scenario and expires or invalidates after material changes."
   },
@@ -37,7 +37,7 @@
       "id": "retailer_holds",
       "label": "Retailer activation promotions",
       "state": "pending",
-      "note": "2 retailer-specific price holds remain; never infer a free device from a product page."
+      "note": "1 retailer-specific price holds remain; never infer a free device from a product page."
     },
     {
       "id": "private_support",
