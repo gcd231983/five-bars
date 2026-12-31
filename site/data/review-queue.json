@@ -1,28 +1,28 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T10:23:51.344Z",
+  "generatedAt": "2026-12-31T10:34:19.881Z",
   "today": "2026-12-31",
   "scope": "Review priorities only. Source reachability and partial price evidence do not verify all carrier terms.",
   "method": "Deterministic dated rules; no AI, no hidden prices, no user tracking, no automated manual verification.",
   "summary": {
-    "offers": 86,
-    "needAttention": 86,
+    "offers": 95,
+    "needAttention": 95,
     "critical": 0,
     "high": 8,
-    "medium": 30,
-    "routine": 48,
-    "withoutCurrentManualReview": 86,
+    "medium": 31,
+    "routine": 56,
+    "withoutCurrentManualReview": 95,
     "prolongedConditionalPromos": 2,
     "retailerHolds": 1,
     "stockHolds": 5,
     "publicationEvidence": {
-      "publishedMatches": 81,
+      "publishedMatches": 90,
       "partial": 4,
       "unresearched": 1,
       "aged": 0,
       "conflictsOrInvalid": 0
     },
-    "blockedProviders": 7
+    "blockedProviders": 8
   },
   "blockedProviders": [
     {
@@ -81,6 +81,13 @@
       "offerIds": [
         "ultra",
         "ultra-4"
+      ]
+    },
+    {
+      "carrier": "AT&T Prepaid",
+      "affected": 1,
+      "offerIds": [
+        "att-pre-motog"
       ]
     },
     {
@@ -287,6 +294,29 @@
       "linkUnavailableSince": null,
       "lastCatalogReference": "2026-11-02",
       "link": "https://www.walmart.com/ip/Verizon-Prepaid-Galaxy-A17-5G-128GB-Prepaid-Smartphone-Black/17874774562"
+    },
+    {
+      "id": "att-pre-motog",
+      "carrier": "AT&T Prepaid",
+      "offer": "Motorola moto g 2026",
+      "kind": "phone",
+      "priority": "medium",
+      "score": 60,
+      "reasonCodes": [
+        "offer_page_unavailable",
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_unavailable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": "2026-12-31T10:34:19.881Z",
+      "lastCatalogReference": "2026-12-30",
+      "link": "https://www.att.com/buy/prepaid-phones/motorola-moto-g-2026-prepaid.html"
     },
     {
       "id": "cc",
@@ -1025,27 +1055,6 @@
       "link": "https://www.att.com/prepaid/plans/"
     },
     {
-      "id": "att-pre-motog",
-      "carrier": "AT&T Prepaid",
-      "offer": "Motorola moto g 2026",
-      "kind": "phone",
-      "priority": "routine",
-      "score": 20,
-      "reasonCodes": [
-        "full_terms_not_verified"
-      ],
-      "reasons": [
-        "Full offer terms do not have a current independent manual review."
-      ],
-      "officialEvidenceState": null,
-      "sourceStatus": "source_reachable",
-      "officialResearchState": "published_match",
-      "manualReviewStatus": "unverified",
-      "linkUnavailableSince": null,
-      "lastCatalogReference": "2026-12-30",
-      "link": "https://www.att.com/buy/prepaid-phones/motorola-moto-g-2026-prepaid.html"
-    },
-    {
       "id": "att-pre-ultra",
       "carrier": "AT&T Prepaid",
       "offer": "Unlimited Ultra",
@@ -1151,6 +1160,48 @@
       "link": "https://www.boostmobile.com/shop/pixel-10a-002729.html"
     },
     {
+      "id": "boost-plus",
+      "carrier": "Boost Mobile",
+      "offer": "Unlimited+",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-31",
+      "link": "https://www.boostmobile.com/plans"
+    },
+    {
+      "id": "boost-premium",
+      "carrier": "Boost Mobile",
+      "offer": "Unlimited Premium",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-31",
+      "link": "https://www.boostmobile.com/plans"
+    },
+    {
       "id": "boost-razr",
       "carrier": "Boost Mobile",
       "offer": "Motorola razr 2025",
@@ -1254,6 +1305,69 @@
       "linkUnavailableSince": null,
       "lastCatalogReference": null,
       "link": "https://www.cricketwireless.com/shop/smartphones/samsung-galaxy-a17-5g-black"
+    },
+    {
+      "id": "cricket-select",
+      "carrier": "Cricket",
+      "offer": "Select Unlimited",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-31",
+      "link": "https://www.cricketwireless.com/plans/phone"
+    },
+    {
+      "id": "cricket-sensible",
+      "carrier": "Cricket",
+      "offer": "Sensible 10GB",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-31",
+      "link": "https://www.cricketwireless.com/plans/phone"
+    },
+    {
+      "id": "cricket-smart",
+      "carrier": "Cricket",
+      "offer": "Smart Unlimited",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-31",
+      "link": "https://www.cricketwireless.com/plans/phone"
     },
     {
       "id": "cricket-stylus",
@@ -1527,6 +1641,90 @@
       "linkUnavailableSince": null,
       "lastCatalogReference": "2026-12-30",
       "link": "https://www.straighttalk.com/all-phones/samsung-galaxy-a17-5g-prepaid"
+    },
+    {
+      "id": "st-bronze",
+      "carrier": "Straight Talk",
+      "offer": "Bronze 10GB",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-31",
+      "link": "https://www.straighttalk.com/all-plans"
+    },
+    {
+      "id": "st-gold",
+      "carrier": "Straight Talk",
+      "offer": "Gold Unlimited",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-31",
+      "link": "https://www.straighttalk.com/all-plans"
+    },
+    {
+      "id": "st-platinum",
+      "carrier": "Straight Talk",
+      "offer": "Platinum Unlimited",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-31",
+      "link": "https://www.straighttalk.com/all-plans"
+    },
+    {
+      "id": "st-silver",
+      "carrier": "Straight Talk",
+      "offer": "Silver Unlimited",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-31",
+      "link": "https://www.straighttalk.com/all-plans"
     },
     {
       "id": "st-stylus",
