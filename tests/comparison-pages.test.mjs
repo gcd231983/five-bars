@@ -14,19 +14,25 @@ const data={
 };
 const fixed={today:'2026-11-02'};
 
-test('all four comparison topics map to distinct real carriers and official source references',()=>{
- assert.equal(GUIDES.length,4);
- assert.equal(new Set(GUIDES.map(x=>x.slug)).size,4);
+test('every comparison topic maps to distinct real carriers and official source references',()=>{
+ // Guides are published from the live catalog, so check carriers there.
+ const live=JSON.parse(read('site/data/deals.json'));
+ assert.equal(GUIDES.length,7);
+ assert.equal(new Set(GUIDES.map(x=>x.slug)).size,GUIDES.length);
  for(const guide of GUIDES){
-  assert.ok(data.catalog.plans.some(x=>x.carrier===guide.left));
-  assert.ok(data.catalog.plans.some(x=>x.carrier===guide.right));
+  assert.ok(live.plans.some(x=>x.carrier===guide.left),guide.left);
+  assert.ok(live.plans.some(x=>x.carrier===guide.right),guide.right);
   assert.ok(guide.shopperNotes.length>=3);
   for(const source of guide.refs)assert.ok(safeHttps(source.url));
  }
 });
 test('generated pages have descriptive static SEO copy, canonical URL, disclosure and billing notes',()=>{
+ // Carriers added after the fixture snapshot borrow their plans from the live catalog.
+ const live=JSON.parse(read('site/data/deals.json'));
+ const known=new Set(data.catalog.plans.map(x=>x.carrier));
+ const withNew={...data,catalog:{...data.catalog,plans:[...data.catalog.plans,...live.plans.filter(x=>!known.has(x.carrier))]}};
  for(const guide of GUIDES){
-  const html=renderGuide(guide,data,fixed);
+  const html=renderGuide(guide,withNew,fixed);
   assert.match(html,/<title>/);
   assert.match(html,/<meta name="description"/);
   assert.match(html,/property="og:title"/);

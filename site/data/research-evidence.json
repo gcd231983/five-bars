@@ -2726,6 +2726,84 @@
       "publishedFirstMonthPrice": 40,
       "publishedUndiscountedPrice": 40,
       "publishedDiscountCondition": "autopay"
+    },
+    "tmopre-starter": {
+      "kind": "plan",
+      "carrier": "T-Mobile Prepaid",
+      "publishedMonthly": 40,
+      "term": "single_line_autopay",
+      "sources": [
+        {
+          "url": "https://prepaid.t-mobile.com/prepaid-plans",
+          "supports": "Official T-Mobile Prepaid plans page on 2026-12-31: Starter Monthly $40/mo for 1 line with AutoPay, $45 for the first month plus taxes and fees"
+        }
+      ],
+      "supportedFacts": [
+        "Starter Monthly is $40/mo for one line with AutoPay",
+        "The first month is $45 plus taxes and fees",
+        "Taxes and fees are extra; video streams in SD"
+      ],
+      "unresolved": [
+        "Confirm the price without AutoPay after the first month",
+        "Confirm taxes and fees at checkout for your address",
+        "Confirm multi-line pricing before using it"
+      ],
+      "observedOn": "2026-12-31",
+      "publishedFirstMonthPrice": 45,
+      "publishedUndiscountedPrice": 45,
+      "publishedDiscountCondition": "autopay"
+    },
+    "tmopre-unlimited": {
+      "kind": "plan",
+      "carrier": "T-Mobile Prepaid",
+      "publishedMonthly": 45,
+      "term": "single_line_autopay",
+      "sources": [
+        {
+          "url": "https://prepaid.t-mobile.com/prepaid-plans",
+          "supports": "Official T-Mobile Prepaid plans page on 2026-12-31: Unlimited Monthly $45/mo for 1 line with AutoPay, $50 for the first month plus taxes and fees"
+        }
+      ],
+      "supportedFacts": [
+        "Unlimited Monthly is $45/mo for one line with AutoPay",
+        "The first month is $50 plus taxes and fees",
+        "Taxes and fees are extra; video streams in SD"
+      ],
+      "unresolved": [
+        "Confirm the price without AutoPay after the first month",
+        "Confirm taxes and fees at checkout for your address",
+        "Confirm multi-line pricing before using it"
+      ],
+      "observedOn": "2026-12-31",
+      "publishedFirstMonthPrice": 50,
+      "publishedUndiscountedPrice": 50,
+      "publishedDiscountCondition": "autopay"
+    },
+    "tmopre-plus": {
+      "kind": "plan",
+      "carrier": "T-Mobile Prepaid",
+      "publishedMonthly": 60,
+      "term": "single_line_autopay",
+      "sources": [
+        {
+          "url": "https://prepaid.t-mobile.com/prepaid-plans",
+          "supports": "Official T-Mobile Prepaid plans page on 2026-12-31: Unlimited Plus Monthly $60/mo for 1 line with AutoPay, $65 for the first month plus taxes and fees"
+        }
+      ],
+      "supportedFacts": [
+        "Unlimited Plus Monthly is $60/mo for one line with AutoPay",
+        "The first month is $65 plus taxes and fees",
+        "Taxes and fees are extra; video streams in SD"
+      ],
+      "unresolved": [
+        "Confirm the price without AutoPay after the first month",
+        "Confirm taxes and fees at checkout for your address",
+        "Confirm multi-line pricing before using it"
+      ],
+      "observedOn": "2026-12-31",
+      "publishedFirstMonthPrice": 65,
+      "publishedUndiscountedPrice": 65,
+      "publishedDiscountCondition": "autopay"
     }
   }
 }

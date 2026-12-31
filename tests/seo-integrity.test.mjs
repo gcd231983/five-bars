@@ -13,6 +13,9 @@ const data={
   mvnoEvidence:JSON.parse(read('tests/fixtures/catalog/mvno-evidence.json'))
 };
 const fixed={today:'2026-11-02'};
+// The published pages are built from the live catalog; tests about them use it.
+const live={...data,catalog:JSON.parse(read('site/data/deals.json')),status:JSON.parse(read('site/data/status.json')),
+  mvnoEvidence:JSON.parse(read('site/data/mvno-evidence.json'))};
 const expected=['','about.html','contact.html','editorial.html','privacy.html','disclosures.html',
   'switching-guide.html','carrier-comparisons.html','phone-deals.html','black-friday-2026.html','satellite.html',
   'report.html','articles.html',...readArticleIndex().map(row=>articlePath(row.slug)),...GUIDES.map(g=>'compare/'+g.slug+'.html'),...seoPagePaths(data.catalog)];
@@ -28,8 +31,8 @@ test('sitemap contains every required public guide and article exactly once with
 });
 
 test('generated comparison canonicals agree with sitemap and use unique titles',()=>{
-  const sitemap=renderSitemap(data);
-  const pages=[renderHub(data),...GUIDES.map(g=>renderGuide(g,data,fixed))];
+  const sitemap=renderSitemap(live);
+  const pages=[renderHub(live),...GUIDES.map(g=>renderGuide(g,live,fixed))];
   const titles=new Set();
   for(const html of pages){
     const canonical=html.match(/<link rel="canonical" href="([^"]+)"/);
@@ -45,9 +48,6 @@ test('generated comparison canonicals agree with sitemap and use unique titles',
 });
 
 test('published sitemap is reproducible from catalog without falsely advancing human review date',()=>{
-  // The published sitemap is built from the live catalog, so compare it with that, not the fixtures.
-  const live={...data,catalog:JSON.parse(read('site/data/deals.json')),status:JSON.parse(read('site/data/status.json')),
-    mvnoEvidence:JSON.parse(read('site/data/mvno-evidence.json'))};
   assert.equal(read('site/sitemap.xml'),renderSitemap(live));
   assert.ok(renderSitemap(live).includes('<lastmod>'+live.catalog.checked+'</lastmod>'));
   assert.ok(renderSitemap(data).includes('<lastmod>'+data.catalog.checked+'</lastmod>'));
