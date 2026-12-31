@@ -76,6 +76,57 @@ export const GUIDES=[
       {label:'Total Wireless official plans',url:'https://www.totalwireless.com/plans'},
       {label:'FCC national coverage map',url:'https://broadbandmap.fcc.gov/'}
     ]
+  },
+  {
+    slug:'visible-vs-verizon-prepaid',left:'Visible',right:'Verizon Prepaid',
+    title:'Visible vs Verizon Prepaid: two ways onto Verizon’s network',
+    description:'Compare Visible and Verizon Prepaid regular prices, AutoPay rules, premium data and estimated 12-month costs on the same Verizon network.',
+    focus:'Verizon’s app-based brand versus its own prepaid service',
+    summary:'Both run on Verizon’s network. Visible is app-based and its listed prices include taxes and fees, while Verizon Prepaid prices assume AutoPay after the first month and Verizon’s pages don’t say whether taxes are included. Compare the regular price you’ll pay each month, not a first-term promotion.',
+    shopperNotes:[
+      'Verizon Prepaid’s $5 AutoPay discount starts after the first month, so the first bill is higher. Visible has no AutoPay discount on its listed plans.',
+      'Check how much premium data each plan includes before you count on fast speeds when a tower is busy.',
+      'Visible sells service in its app and online only. Verizon Prepaid is also sold in stores and through retailers, where some prices differ.'
+    ],
+    refs:[
+      {label:'Visible official plan details',url:'https://www.visible.com/buy/plans'},
+      {label:'Verizon Prepaid plans',url:'https://www.verizon.com/prepaid/plans/'},
+      {label:'FCC national coverage map',url:'https://broadbandmap.fcc.gov/'}
+    ]
+  },
+  {
+    slug:'metro-vs-t-mobile-prepaid',left:'Metro by T-Mobile',right:'T-Mobile Prepaid',
+    title:'Metro vs T-Mobile Prepaid: T-Mobile’s two prepaid brands',
+    description:'Compare Metro by T-Mobile and T-Mobile Prepaid prices, AutoPay, taxes, hotspot and premium data, with estimated 12-month costs.',
+    focus:'Two T-Mobile-owned prepaid brands with different pricing rules',
+    summary:'Metro by T-Mobile and T-Mobile Prepaid both run on T-Mobile’s network. Metro lists prices with taxes and fees included, while T-Mobile Prepaid adds taxes and fees at checkout. Both charge more in the first month before AutoPay savings start.',
+    shopperNotes:[
+      'Compare the price after the first month with AutoPay, then add taxes and fees where the carrier doesn’t include them.',
+      'Premium data amounts and hotspot speeds differ between the two brands even on the same network. Read each plan’s details.',
+      'New-customer promotions can require bringing your number or a new line. Check eligibility before you count on them.'
+    ],
+    refs:[
+      {label:'Metro by T-Mobile plans',url:'https://www.metrobyt-mobile.com/phone-plans'},
+      {label:'T-Mobile Prepaid plans',url:'https://prepaid.t-mobile.com/prepaid-plans'},
+      {label:'FCC national coverage map',url:'https://broadbandmap.fcc.gov/'}
+    ]
+  },
+  {
+    slug:'cricket-vs-att-prepaid',left:'Cricket',right:'AT&T Prepaid',
+    title:'Cricket vs AT&T Prepaid: AT&T’s two prepaid options',
+    description:'Compare Cricket and AT&T Prepaid regular and yearly prices, taxes, hotspot and speed limits, with estimated 12-month costs.',
+    focus:'AT&T’s own prepaid brand versus Cricket Wireless',
+    summary:'Cricket and AT&T Prepaid both run on AT&T’s network and both sell a 12-month plan paid upfront. Cricket lists prices with taxes included, while AT&T Prepaid adds taxes and fees. Speed limits after a data threshold differ, so compare the plan details as well as the price.',
+    shopperNotes:[
+      'A 12-month plan costs less per month but is paid upfront and is usually non-refundable. Make sure the network works where you live first.',
+      'AT&T Prepaid’s lower-cost unlimited plans slow down after a monthly data amount. Check the threshold and the slowed speed.',
+      'Cricket stores can charge an activation fee. Ask about it before you activate in a store.'
+    ],
+    refs:[
+      {label:'Cricket plans',url:'https://www.cricketwireless.com/plans/phone'},
+      {label:'AT&T Prepaid plans',url:'https://www.att.com/prepaid/plans/'},
+      {label:'FCC national coverage map',url:'https://broadbandmap.fcc.gov/'}
+    ]
   }
 ];
 
