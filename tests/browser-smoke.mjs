@@ -952,7 +952,7 @@ try {
     assert.equal(hubBrand.body,'rgb(9, 20, 29)',
       'Curated guides must use the same dark background as the homepage');
     assert.match(await articles.locator('h1').innerText(),/Compare wireless carriers/);
-    assert.equal(await articles.locator('.guide').count(),4,'Four curated carrier comparisons should exist');
+    assert.equal(await articles.locator('.guide').count(),7,'Seven curated carrier comparisons should exist');
     assert.match(await articles.locator('main').innerText(),/unverified starting point/i);
     await articles.locator('a[href="compare/us-mobile-vs-visible.html"]').click();
     assert.match(await articles.locator('h1').innerText(),/US Mobile vs Visible/);
