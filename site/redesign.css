@@ -8,6 +8,8 @@
   --accent:#52d9c8;--accent-ink:#072a2a;
   --hi:#f2c666;--hi-soft:#322b1c;--hi-ink:#f7ddab;
   --bad:#ff8d82;
+  /* Network colors tuned for the dark surfaces (4.5:1 or better on cards) */
+  --vzw:#ff6476;--att:#56b6ec;--tmo:#ff5db1;--multi:#a595f5;
 }
 html{scroll-behavior:smooth}
 body{background:var(--paper)!important;line-height:1.55}
@@ -90,7 +92,8 @@ body:not([data-active-tab="finder"]) .fb-home-shortcuts,
 body:not([data-active-tab="finder"]) .fb-home-trust{display:none}
 body[data-active-tab="finder"] .fb-advanced-filters{display:none}
 body:not([data-active-tab="finder"]) .fb-mobile-evidence{display:none}
-body:is([data-active-tab="compare"],[data-active-tab="switch"],[data-active-tab="watchlist"],[data-active-tab="pricewatch"],[data-active-tab="sources"]) header.hero{display:none}
+body:is([data-active-tab="compare"],[data-active-tab="switch"],[data-active-tab="watchlist"],[data-active-tab="pricewatch"],[data-active-tab="sources"]) header.hero>:not(h1){display:none}
+body:is([data-active-tab="compare"],[data-active-tab="switch"],[data-active-tab="watchlist"],[data-active-tab="pricewatch"],[data-active-tab="sources"]) header.hero{padding:0;margin:0;min-height:0;border:0}
 body:is([data-active-tab="plans"],[data-active-tab="phones"]) header.hero{padding:7px 18px 0}
 body:is([data-active-tab="plans"],[data-active-tab="phones"]) .fb-advanced-filters{margin:8px 0 6px}
 .fb-advanced-filters,.fb-mobile-evidence{background:var(--surface);border:1px solid var(--line);border-radius:12px}
