@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-30T22:40:25.770Z",
-  "today": "2026-12-30",
+  "generatedAt": "2026-12-31T09:27:13.469Z",
+  "today": "2026-12-31",
   "scope": "Review priorities only. Source reachability and partial price evidence do not verify all carrier terms.",
   "method": "Deterministic dated rules; no AI, no hidden prices, no user tracking, no automated manual verification.",
   "summary": {
-    "offers": 74,
-    "needAttention": 74,
+    "offers": 79,
+    "needAttention": 79,
     "critical": 0,
-    "high": 9,
-    "medium": 27,
-    "routine": 38,
-    "withoutCurrentManualReview": 74,
+    "high": 8,
+    "medium": 30,
+    "routine": 41,
+    "withoutCurrentManualReview": 79,
     "prolongedConditionalPromos": 2,
     "retailerHolds": 1,
     "stockHolds": 5,
     "publicationEvidence": {
-      "publishedMatches": 69,
+      "publishedMatches": 74,
       "partial": 4,
       "unresearched": 1,
       "aged": 0,
@@ -25,6 +25,17 @@
     "blockedProviders": 7
   },
   "blockedProviders": [
+    {
+      "carrier": "Mint Mobile",
+      "affected": 5,
+      "offerIds": [
+        "mint",
+        "mint-17gb",
+        "mint-23gb",
+        "mint-6gb",
+        "mint-p11"
+      ]
+    },
     {
       "carrier": "H2O Wireless",
       "affected": 4,
@@ -62,14 +73,6 @@
         "redpocket-plus",
         "redpocket-premium",
         "redpocket-essentials"
-      ]
-    },
-    {
-      "carrier": "Mint Mobile",
-      "affected": 2,
-      "offerIds": [
-        "mint",
-        "mint-p11"
       ]
     },
     {
@@ -140,27 +143,29 @@
       "link": "https://my.redpocket.com/plans"
     },
     {
-      "id": "metro-a37",
-      "carrier": "Metro by T-Mobile",
-      "offer": "Samsung Galaxy A37 5G",
+      "id": "att-18pro",
+      "carrier": "AT&T",
+      "offer": "iPhone 18 Pro",
       "kind": "phone",
       "priority": "high",
       "score": 80,
       "reasonCodes": [
         "promotion_expiring",
+        "published_research_partial",
         "full_terms_not_verified"
       ],
       "reasons": [
-        "Promotion ends in 0 day(s); confirm that the carrier has not changed or withdrawn it.",
+        "Promotion ends in 7 day(s); confirm that the carrier has not changed or withdrawn it.",
+        "Only partial official published terms are recorded. Required service, financing or checkout conditions remain unpriced.",
         "Full offer terms do not have a current independent manual review."
       ],
       "officialEvidenceState": null,
       "sourceStatus": "source_reachable",
-      "officialResearchState": "published_match",
+      "officialResearchState": "published_partial",
       "manualReviewStatus": "unverified",
       "linkUnavailableSince": null,
-      "lastCatalogReference": "2026-12-30",
-      "link": "https://www.metrobyt-mobile.com/cell-phone/samsung-galaxy-a37-5g"
+      "lastCatalogReference": null,
+      "link": "https://www.att.com/buy/phones/apple-iphone-18-pro.html"
     },
     {
       "id": "tracfone-a17",
@@ -174,7 +179,7 @@
         "full_terms_not_verified"
       ],
       "reasons": [
-        "Promotion ends in 6 day(s); confirm that the carrier has not changed or withdrawn it.",
+        "Promotion ends in 5 day(s); confirm that the carrier has not changed or withdrawn it.",
         "Full offer terms do not have a current independent manual review."
       ],
       "officialEvidenceState": null,
@@ -184,29 +189,6 @@
       "linkUnavailableSince": null,
       "lastCatalogReference": "2026-12-30",
       "link": "https://www.tracfone.com/phone/samsung-galaxy-a17-5g-prepaid"
-    },
-    {
-      "id": "att-18pro",
-      "carrier": "AT&T",
-      "offer": "iPhone 18 Pro",
-      "kind": "phone",
-      "priority": "high",
-      "score": 76,
-      "reasonCodes": [
-        "published_research_partial",
-        "full_terms_not_verified"
-      ],
-      "reasons": [
-        "Only partial official published terms are recorded. Required service, financing or checkout conditions remain unpriced.",
-        "Full offer terms do not have a current independent manual review."
-      ],
-      "officialEvidenceState": null,
-      "sourceStatus": "source_reachable",
-      "officialResearchState": "published_partial",
-      "manualReviewStatus": "unverified",
-      "linkUnavailableSince": null,
-      "lastCatalogReference": null,
-      "link": "https://www.att.com/buy/phones/apple-iphone-18-pro.html"
     },
     {
       "id": "tmo-18pro",
@@ -446,6 +428,75 @@
       "manualReviewStatus": "unverified",
       "linkUnavailableSince": "2026-11-06T15:38:55.100Z",
       "lastCatalogReference": "2026-12-30",
+      "link": "https://www.mintmobile.com/plans/"
+    },
+    {
+      "id": "mint-17gb",
+      "carrier": "Mint Mobile",
+      "offer": "17GB",
+      "kind": "plan",
+      "priority": "medium",
+      "score": 60,
+      "reasonCodes": [
+        "offer_page_unavailable",
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_unavailable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": "2026-12-31T09:27:13.469Z",
+      "lastCatalogReference": "2026-12-31",
+      "link": "https://www.mintmobile.com/plans/"
+    },
+    {
+      "id": "mint-23gb",
+      "carrier": "Mint Mobile",
+      "offer": "23GB",
+      "kind": "plan",
+      "priority": "medium",
+      "score": 60,
+      "reasonCodes": [
+        "offer_page_unavailable",
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_unavailable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": "2026-12-31T09:27:13.469Z",
+      "lastCatalogReference": "2026-12-31",
+      "link": "https://www.mintmobile.com/plans/"
+    },
+    {
+      "id": "mint-6gb",
+      "carrier": "Mint Mobile",
+      "offer": "6GB",
+      "kind": "plan",
+      "priority": "medium",
+      "score": 60,
+      "reasonCodes": [
+        "offer_page_unavailable",
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_unavailable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": "2026-12-31T09:27:13.469Z",
+      "lastCatalogReference": "2026-12-31",
       "link": "https://www.mintmobile.com/plans/"
     },
     {
@@ -932,6 +983,48 @@
       "link": "https://www.visible.com/buy/smartphones/iphone-18-pro"
     },
     {
+      "id": "att-pre-12mo",
+      "carrier": "AT&T Prepaid",
+      "offer": "12-Month Unlimited ($240 prepaid)",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-31",
+      "link": "https://www.att.com/prepaid/plans/"
+    },
+    {
+      "id": "att-pre-enhanced",
+      "carrier": "AT&T Prepaid",
+      "offer": "Unlimited Enhanced Plus",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-31",
+      "link": "https://www.att.com/prepaid/plans/"
+    },
+    {
       "id": "att-pre-motog",
       "carrier": "AT&T Prepaid",
       "offer": "Motorola moto g 2026",
@@ -951,6 +1044,27 @@
       "linkUnavailableSince": null,
       "lastCatalogReference": "2026-12-30",
       "link": "https://www.att.com/buy/prepaid-phones/motorola-moto-g-2026-prepaid.html"
+    },
+    {
+      "id": "att-pre-ultra",
+      "carrier": "AT&T Prepaid",
+      "offer": "Unlimited Ultra",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-31",
+      "link": "https://www.att.com/prepaid/plans/"
     },
     {
       "id": "boost",

@@ -5,10 +5,10 @@
   "latestPriceRecheckOn": "2026-12-30",
   "scope": "Public official pages and consumer labels only; NOT checkout validation, actual product eligibility, complete terms or guaranteed pricing.",
   "summary": {
-    "latestPublishedPriceRechecks": 51,
-    "offers": 80,
-    "researched": 79,
-    "publishedPriceMatches": 75,
+    "latestPublishedPriceRechecks": 50,
+    "offers": 79,
+    "researched": 78,
+    "publishedPriceMatches": 74,
     "publishedPartial": 4,
     "listingHolds": 1,
     "retailerObservations": 1,
@@ -16,7 +16,7 @@
     "aged": 0,
     "notResearched": 1,
     "manuallyFullyReviewed": 0,
-    "needingFullTerms": 80,
+    "needingFullTerms": 79,
     "availabilityHolds": 5
   },
   "offers": [
@@ -1215,35 +1215,6 @@
       "sourceUrls": [
         "https://www.metrobyt-mobile.com/cell-phone/samsung-galaxy-a17-5g",
         "https://www.metrobyt-mobile.com/deals/40period",
-        "https://www.metrobyt-mobile.com/deals/free-phones"
-      ]
-    },
-    {
-      "id": "metro-a37",
-      "carrier": "Metro by T-Mobile",
-      "offer": "Samsung Galaxy A37 5G",
-      "kind": "phone",
-      "availability": null,
-      "availabilityObservedOn": null,
-      "listingHold": null,
-      "listedUrl": "https://www.metrobyt-mobile.com/cell-phone/samsung-galaxy-a37-5g",
-      "retailerObservation": null,
-      "catalogPrice": 0,
-      "billingMonths": 1,
-      "billingUpfront": null,
-      "researchState": "published_match",
-      "researchLabel": "Official conditional device headline matched on 2026-12-30",
-      "issues": [],
-      "manualReview": "unverified",
-      "researchedOn": "2026-12-30",
-      "publishedPriceRecheck": {
-        "observedOn": "2026-12-30",
-        "sourceUrl": "https://www.metrobyt-mobile.com/deals"
-      },
-      "sourceUrls": [
-        "https://www.metrobyt-mobile.com/cell-phone/samsung-galaxy-a37-5g",
-        "https://www.metrobyt-mobile.com/deals/40period",
-        "https://www.metrobyt-mobile.com/deals",
         "https://www.metrobyt-mobile.com/deals/free-phones"
       ]
     },

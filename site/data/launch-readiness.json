@@ -5,9 +5,9 @@
   "technicalStage": "public_beta_engineering",
   "commercialStage": "blocked_pending_external_evidence",
   "source": {
-    "total": 80,
-    "researched": 79,
-    "matched": 75,
+    "total": 79,
+    "researched": 78,
+    "matched": 74,
     "partial": 4,
     "unresearched": 1,
     "conflicts": 0,
@@ -16,13 +16,13 @@
   },
   "checkout": {
     "reviewed": 0,
-    "unverified": 80,
+    "unverified": 79,
     "coveragePercent": 0,
     "note": "Human checkout evidence is valid only for a documented customer scenario and expires or invalidates after material changes."
   },
   "automation": {
-    "lastScan": "2026-12-30T22:40:25.770Z",
-    "scanAgeDays": 1,
+    "lastScan": "2026-12-31T09:27:13.469Z",
+    "scanAgeDays": 0,
     "scanStatus": "recent",
     "note": "Automated source reachability and partial headline matching never establish full checkout terms."
   },

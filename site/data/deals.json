@@ -971,22 +971,6 @@
       "priceSourceDate": "2026-12-30"
     },
     {
-      "id": "metro-a37",
-      "carrier": "Metro by T-Mobile",
-      "phone": "Samsung Galaxy A37 5G",
-      "os": "android",
-      "net": "tmo",
-      "price": 0,
-      "planPrice": 40,
-      "port": true,
-      "lock": 12,
-      "url": "https://www.metrobyt-mobile.com/cell-phone/samsung-galaxy-a37-5g",
-      "note": "Selected $40 Period offer requires an eligible number transfer; other new-number promotions have different plan requirements. Confirm recent-carrier exclusions, identity checks and channel-specific activation charges.",
-      "firstMonthPlanPrice": 40,
-      "priceSourceDate": "2026-12-30",
-      "ends": "2026-12-30"
-    },
-    {
       "id": "metro-16e",
       "carrier": "Metro by T-Mobile",
       "phone": "iPhone 16e",
