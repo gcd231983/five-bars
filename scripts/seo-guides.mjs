@@ -35,6 +35,7 @@ export const CARRIER_NOTES={
  'Straight Talk':'Straight Talk is a prepaid brand owned by Verizon and sold widely at Walmart.',
  'Tracfone':'Tracfone is a prepaid brand owned by Verizon.',
  'Cricket':'Cricket Wireless is AT&T’s own prepaid brand.',
+ 'Verizon Prepaid':'Verizon Prepaid is Verizon’s own prepaid service, sold under the Verizon name.',
  'AT&T Prepaid':'AT&T Prepaid is AT&T’s own prepaid service, sold under the AT&T name.',
  'Metro by T-Mobile':'Metro by T-Mobile is T-Mobile’s own prepaid brand.',
  'Mint Mobile':'Mint Mobile is a prepaid carrier owned by T-Mobile, best known for selling service in multi-month packages.',
