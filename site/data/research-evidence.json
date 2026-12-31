@@ -2804,6 +2804,208 @@
       "publishedFirstMonthPrice": 65,
       "publishedUndiscountedPrice": 65,
       "publishedDiscountCondition": "autopay"
+    },
+    "st-bronze": {
+      "kind": "plan",
+      "carrier": "Straight Talk",
+      "publishedMonthly": 35,
+      "term": "monthly_standard",
+      "observedOn": "2026-12-31",
+      "sources": [
+        {
+          "url": "https://www.straighttalk.com/all-plans",
+          "supports": "Official Straight Talk plans page and broadband label on 2026-12-31: Bronze 10GB $35/mo, not an introductory rate"
+        }
+      ],
+      "supportedFacts": [
+        "Bronze 10GB is $35 for 30 days of service",
+        "$34/mo for the first 3 months with Auto Pay is a separate offer",
+        "Government taxes vary by location"
+      ],
+      "unresolved": [
+        "Confirm taxes and fees at checkout for your address",
+        "Confirm eligibility and the activation channel"
+      ]
+    },
+    "st-silver": {
+      "kind": "plan",
+      "carrier": "Straight Talk",
+      "publishedMonthly": 45,
+      "term": "monthly_standard",
+      "observedOn": "2026-12-31",
+      "sources": [
+        {
+          "url": "https://www.straighttalk.com/all-plans",
+          "supports": "Official Straight Talk plans page and broadband label on 2026-12-31: Silver Unlimited $45/mo, not an introductory rate"
+        }
+      ],
+      "supportedFacts": [
+        "Silver Unlimited is $45 for 30 days of service",
+        "$42.5/mo for the first 3 months with Auto Pay is a separate offer",
+        "Government taxes vary by location"
+      ],
+      "unresolved": [
+        "Confirm taxes and fees at checkout for your address",
+        "Confirm eligibility and the activation channel"
+      ]
+    },
+    "st-gold": {
+      "kind": "plan",
+      "carrier": "Straight Talk",
+      "publishedMonthly": 55,
+      "term": "monthly_standard",
+      "observedOn": "2026-12-31",
+      "sources": [
+        {
+          "url": "https://www.straighttalk.com/all-plans",
+          "supports": "Official Straight Talk plans page and broadband label on 2026-12-31: Gold Unlimited $55/mo, not an introductory rate"
+        }
+      ],
+      "supportedFacts": [
+        "Gold Unlimited is $55 for 30 days of service",
+        "$50/mo for the first 3 months with Auto Pay is a separate offer",
+        "Government taxes vary by location"
+      ],
+      "unresolved": [
+        "Confirm taxes and fees at checkout for your address",
+        "Confirm eligibility and the activation channel"
+      ]
+    },
+    "st-platinum": {
+      "kind": "plan",
+      "carrier": "Straight Talk",
+      "publishedMonthly": 65,
+      "term": "monthly_standard",
+      "observedOn": "2026-12-31",
+      "sources": [
+        {
+          "url": "https://www.straighttalk.com/all-plans",
+          "supports": "Official Straight Talk plans page and broadband label on 2026-12-31: Platinum Unlimited $65/mo, not an introductory rate"
+        }
+      ],
+      "supportedFacts": [
+        "Platinum Unlimited is $65 for 30 days of service",
+        "$60/mo for the first 3 months with Auto Pay is a separate offer",
+        "Government taxes vary by location"
+      ],
+      "unresolved": [
+        "Confirm taxes and fees at checkout for your address",
+        "Confirm eligibility and the activation channel"
+      ]
+    },
+    "cricket-sensible": {
+      "kind": "plan",
+      "carrier": "Cricket",
+      "publishedMonthly": 35,
+      "term": "monthly_standard",
+      "observedOn": "2026-12-31",
+      "sources": [
+        {
+          "url": "https://www.cricketwireless.com/plans/phone",
+          "supports": "Official Cricket plans page on 2026-12-31: Sensible 10GB $35/mo for 1 line, $30 with AutoPay, taxes included"
+        }
+      ],
+      "supportedFacts": [
+        "Sensible 10GB is $35/mo for one line",
+        "AutoPay lowers it to $30/mo",
+        "Government taxes are included; a $25 activation fee applies in Cricket stores"
+      ],
+      "unresolved": [
+        "Confirm taxes and fees at checkout for your address",
+        "Confirm eligibility and the activation channel"
+      ]
+    },
+    "cricket-select": {
+      "kind": "plan",
+      "carrier": "Cricket",
+      "publishedMonthly": 40,
+      "term": "monthly_standard",
+      "observedOn": "2026-12-31",
+      "sources": [
+        {
+          "url": "https://www.cricketwireless.com/plans/phone",
+          "supports": "Official Cricket plans page on 2026-12-31: Select Unlimited $40/mo for 1 line, $35 with AutoPay, taxes included"
+        }
+      ],
+      "supportedFacts": [
+        "Select Unlimited is $40/mo for one line",
+        "AutoPay lowers it to $35/mo",
+        "Government taxes are included; a $25 activation fee applies in Cricket stores"
+      ],
+      "unresolved": [
+        "Confirm taxes and fees at checkout for your address",
+        "Confirm eligibility and the activation channel"
+      ]
+    },
+    "cricket-smart": {
+      "kind": "plan",
+      "carrier": "Cricket",
+      "publishedMonthly": 50,
+      "term": "monthly_standard",
+      "observedOn": "2026-12-31",
+      "sources": [
+        {
+          "url": "https://www.cricketwireless.com/plans/phone",
+          "supports": "Official Cricket plans page on 2026-12-31: Smart Unlimited $50/mo for 1 line, $45 with AutoPay, taxes included"
+        }
+      ],
+      "supportedFacts": [
+        "Smart Unlimited is $50/mo for one line",
+        "AutoPay lowers it to $45/mo",
+        "Government taxes are included; a $25 activation fee applies in Cricket stores"
+      ],
+      "unresolved": [
+        "Confirm taxes and fees at checkout for your address",
+        "Confirm eligibility and the activation channel"
+      ]
+    },
+    "boost-plus": {
+      "kind": "plan",
+      "carrier": "Boost Mobile",
+      "publishedMonthly": 50,
+      "term": "monthly_standard_with_autopay",
+      "observedOn": "2026-12-31",
+      "sources": [
+        {
+          "url": "https://www.boostmobile.com/plans",
+          "supports": "Official Boost Mobile plans page: Unlimited+ $50/mo with AutoPay, $55 without, 40GB premium data"
+        }
+      ],
+      "supportedFacts": [
+        "Unlimited+ is $50/mo with AutoPay and $55 without",
+        "40GB of premium data, then 512 Kbps",
+        "Taxes and fees are extra"
+      ],
+      "unresolved": [
+        "Confirm taxes and fees at checkout for your address",
+        "Confirm eligibility and the activation channel"
+      ],
+      "publishedUndiscountedPrice": 55,
+      "publishedDiscountCondition": "autopay"
+    },
+    "boost-premium": {
+      "kind": "plan",
+      "carrier": "Boost Mobile",
+      "publishedMonthly": 60,
+      "term": "monthly_standard_with_autopay",
+      "observedOn": "2026-12-31",
+      "sources": [
+        {
+          "url": "https://www.boostmobile.com/plans",
+          "supports": "Official Boost Mobile plans page: Unlimited Premium $60/mo with AutoPay, $65 without, 50GB premium data"
+        }
+      ],
+      "supportedFacts": [
+        "Unlimited Premium is $60/mo with AutoPay and $65 without",
+        "50GB of premium data, then 512 Kbps",
+        "Taxes and fees are extra"
+      ],
+      "unresolved": [
+        "Confirm taxes and fees at checkout for your address",
+        "Confirm eligibility and the activation channel"
+      ],
+      "publishedUndiscountedPrice": 65,
+      "publishedDiscountCondition": "autopay"
     }
   }
 }
