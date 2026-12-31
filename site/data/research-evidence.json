@@ -2471,6 +2471,141 @@
         "Confirm the particular customer's eligibility, plan renewal amount, unlocking terms and any cancellation consequences."
       ],
       "publishedEndDate": "2026-12-29"
+    },
+    "mint-6gb": {
+      "kind": "plan",
+      "carrier": "Mint Mobile",
+      "observedOn": "2026-12-31",
+      "publishedMonthly": 15,
+      "billingMonths": 12,
+      "billingUpfront": 180,
+      "sources": [
+        {
+          "url": "https://www.mintmobile.com/plans/",
+          "supports": "Official Mint plans page on 2026-12-31: 6GB 12-month term $15/mo equivalent"
+        }
+      ],
+      "supportedFacts": [
+        "Mint 6GB is $180 for a 12-month term ($15/mo equivalent)",
+        "Video streams in SD",
+        "Taxes and fees are extra"
+      ],
+      "unresolved": [
+        "Confirm taxes, fees and the checkout total for your address",
+        "Confirm eligibility and renewal price at checkout"
+      ]
+    },
+    "mint-17gb": {
+      "kind": "plan",
+      "carrier": "Mint Mobile",
+      "observedOn": "2026-12-31",
+      "publishedMonthly": 20,
+      "billingMonths": 12,
+      "billingUpfront": 240,
+      "sources": [
+        {
+          "url": "https://www.mintmobile.com/plans/",
+          "supports": "Official Mint plans page on 2026-12-31: 17GB 12-month term $20/mo equivalent"
+        }
+      ],
+      "supportedFacts": [
+        "Mint 17GB is $240 for a 12-month term ($20/mo equivalent)",
+        "Video streams in SD",
+        "Taxes and fees are extra"
+      ],
+      "unresolved": [
+        "Confirm taxes, fees and the checkout total for your address",
+        "Confirm eligibility and renewal price at checkout"
+      ]
+    },
+    "mint-23gb": {
+      "kind": "plan",
+      "carrier": "Mint Mobile",
+      "observedOn": "2026-12-31",
+      "publishedMonthly": 25,
+      "billingMonths": 12,
+      "billingUpfront": 300,
+      "sources": [
+        {
+          "url": "https://www.mintmobile.com/plans/",
+          "supports": "Official Mint plans page on 2026-12-31: 23GB 12-month term $25/mo equivalent"
+        }
+      ],
+      "supportedFacts": [
+        "Mint 23GB is $300 for a 12-month term ($25/mo equivalent)",
+        "Video streams in SD",
+        "Taxes and fees are extra"
+      ],
+      "unresolved": [
+        "Confirm taxes, fees and the checkout total for your address",
+        "Confirm eligibility and renewal price at checkout"
+      ]
+    },
+    "att-pre-12mo": {
+      "kind": "plan",
+      "carrier": "AT&T Prepaid",
+      "observedOn": "2026-12-31",
+      "publishedMonthly": 20,
+      "billingMonths": 12,
+      "billingUpfront": 240,
+      "sources": [
+        {
+          "url": "https://www.att.com/prepaid/plans/",
+          "supports": "Official AT&T Prepaid plans page on 2026-12-31: 12-month Unlimited $240 prepaid"
+        }
+      ],
+      "supportedFacts": [
+        "12-month Unlimited is $240 paid upfront ($20/mo equivalent)",
+        "Full speed up to 16GB, then a maximum of 1.5 Mbps",
+        "10GB hotspot; taxes and fees extra"
+      ],
+      "unresolved": [
+        "Confirm taxes, fees and the checkout total for your address",
+        "Confirm eligibility and renewal price at checkout"
+      ]
+    },
+    "att-pre-enhanced": {
+      "kind": "plan",
+      "carrier": "AT&T Prepaid",
+      "observedOn": "2026-12-31",
+      "publishedMonthly": 45,
+      "sources": [
+        {
+          "url": "https://www.att.com/prepaid/plans/",
+          "supports": "Official AT&T Prepaid plans page on 2026-12-31: Unlimited Enhanced Plus $45/mo"
+        }
+      ],
+      "supportedFacts": [
+        "Unlimited Enhanced Plus is $45/mo",
+        "Speeds may be temporarily slowed when the network is busy",
+        "10GB hotspot; taxes and fees extra"
+      ],
+      "unresolved": [
+        "Confirm taxes, fees and the checkout total for your address",
+        "Confirm eligibility and renewal price at checkout"
+      ]
+    },
+    "att-pre-ultra": {
+      "kind": "plan",
+      "carrier": "AT&T Prepaid",
+      "observedOn": "2026-12-31",
+      "publishedMonthly": 60,
+      "sources": [
+        {
+          "url": "https://www.att.com/prepaid/plans/",
+          "supports": "Official AT&T Prepaid plans page on 2026-12-31: Unlimited Ultra $60/mo, $45/mo for 6 months as a promotion"
+        }
+      ],
+      "supportedFacts": [
+        "Unlimited Ultra is $60/mo at the regular price",
+        "A $45/mo price is advertised for the first 6 months",
+        "30GB hotspot; taxes and fees extra"
+      ],
+      "unresolved": [
+        "Confirm taxes, fees and the checkout total for your address",
+        "Confirm eligibility and renewal price at checkout",
+        "Confirm who qualifies for the $45 first-6-months price"
+      ]
     }
   }
 }
