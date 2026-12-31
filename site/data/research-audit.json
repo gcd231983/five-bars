@@ -6,9 +6,9 @@
   "scope": "Public official pages and consumer labels only; NOT checkout validation, actual product eligibility, complete terms or guaranteed pricing.",
   "summary": {
     "latestPublishedPriceRechecks": 50,
-    "offers": 86,
-    "researched": 85,
-    "publishedPriceMatches": 81,
+    "offers": 95,
+    "researched": 94,
+    "publishedPriceMatches": 90,
     "publishedPartial": 4,
     "listingHolds": 1,
     "retailerObservations": 1,
@@ -16,7 +16,7 @@
     "aged": 0,
     "notResearched": 1,
     "manuallyFullyReviewed": 0,
-    "needingFullTerms": 86,
+    "needingFullTerms": 95,
     "availabilityHolds": 5
   },
   "offers": [
@@ -1320,6 +1320,204 @@
       "researchedOn": "2026-12-31",
       "sourceUrls": [
         "https://prepaid.t-mobile.com/prepaid-plans"
+      ]
+    },
+    {
+      "id": "st-bronze",
+      "carrier": "Straight Talk",
+      "offer": "Bronze 10GB",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.straighttalk.com/all-plans",
+      "retailerObservation": null,
+      "catalogPrice": 35,
+      "billingMonths": 1,
+      "billingUpfront": null,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.straighttalk.com/all-plans"
+      ]
+    },
+    {
+      "id": "st-silver",
+      "carrier": "Straight Talk",
+      "offer": "Silver Unlimited",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.straighttalk.com/all-plans",
+      "retailerObservation": null,
+      "catalogPrice": 45,
+      "billingMonths": 1,
+      "billingUpfront": null,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.straighttalk.com/all-plans"
+      ]
+    },
+    {
+      "id": "st-gold",
+      "carrier": "Straight Talk",
+      "offer": "Gold Unlimited",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.straighttalk.com/all-plans",
+      "retailerObservation": null,
+      "catalogPrice": 55,
+      "billingMonths": 1,
+      "billingUpfront": null,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.straighttalk.com/all-plans"
+      ]
+    },
+    {
+      "id": "st-platinum",
+      "carrier": "Straight Talk",
+      "offer": "Platinum Unlimited",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.straighttalk.com/all-plans",
+      "retailerObservation": null,
+      "catalogPrice": 65,
+      "billingMonths": 1,
+      "billingUpfront": null,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.straighttalk.com/all-plans"
+      ]
+    },
+    {
+      "id": "cricket-sensible",
+      "carrier": "Cricket",
+      "offer": "Sensible 10GB",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.cricketwireless.com/plans/phone",
+      "retailerObservation": null,
+      "catalogPrice": 35,
+      "billingMonths": 1,
+      "billingUpfront": null,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.cricketwireless.com/plans/phone"
+      ]
+    },
+    {
+      "id": "cricket-select",
+      "carrier": "Cricket",
+      "offer": "Select Unlimited",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.cricketwireless.com/plans/phone",
+      "retailerObservation": null,
+      "catalogPrice": 40,
+      "billingMonths": 1,
+      "billingUpfront": null,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.cricketwireless.com/plans/phone"
+      ]
+    },
+    {
+      "id": "cricket-smart",
+      "carrier": "Cricket",
+      "offer": "Smart Unlimited",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.cricketwireless.com/plans/phone",
+      "retailerObservation": null,
+      "catalogPrice": 50,
+      "billingMonths": 1,
+      "billingUpfront": null,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.cricketwireless.com/plans/phone"
+      ]
+    },
+    {
+      "id": "boost-plus",
+      "carrier": "Boost Mobile",
+      "offer": "Unlimited+",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.boostmobile.com/plans",
+      "retailerObservation": null,
+      "catalogPrice": 50,
+      "billingMonths": 1,
+      "billingUpfront": null,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.boostmobile.com/plans"
+      ]
+    },
+    {
+      "id": "boost-premium",
+      "carrier": "Boost Mobile",
+      "offer": "Unlimited Premium",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.boostmobile.com/plans",
+      "retailerObservation": null,
+      "catalogPrice": 60,
+      "billingMonths": 1,
+      "billingUpfront": null,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.boostmobile.com/plans"
       ]
     },
     {
