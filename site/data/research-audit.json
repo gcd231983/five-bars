@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "researchObservedOn": "2026-11-02",
   "latestPriceRecheckOn": "2026-12-30",
   "scope": "Public official pages and consumer labels only; NOT checkout validation, actual product eligibility, complete terms or guaranteed pricing.",
   "summary": {
     "latestPublishedPriceRechecks": 51,
-    "offers": 74,
-    "researched": 73,
-    "publishedPriceMatches": 69,
+    "offers": 80,
+    "researched": 79,
+    "publishedPriceMatches": 75,
     "publishedPartial": 4,
     "listingHolds": 1,
     "retailerObservations": 1,
@@ -16,7 +16,7 @@
     "aged": 0,
     "notResearched": 1,
     "manuallyFullyReviewed": 0,
-    "needingFullTerms": 74,
+    "needingFullTerms": 80,
     "availabilityHolds": 5
   },
   "offers": [
@@ -239,6 +239,72 @@
         "https://www.mintmobile.com/phone-plans/3-month-plans/",
         "https://www.mintmobile.com/help/what-is-mint-mobiles-switch-to-mint-and-get-3-6-or-12-months-of-premium-wireless-for-15-mo-any-plan-promotion/",
         "https://www.mintmobile.com/phone-plans/12-month-plans/?selected=MINT-UNLIMITED-12"
+      ]
+    },
+    {
+      "id": "mint-6gb",
+      "carrier": "Mint Mobile",
+      "offer": "6GB",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.mintmobile.com/plans/",
+      "retailerObservation": null,
+      "catalogPrice": 15,
+      "billingMonths": 12,
+      "billingUpfront": 180,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.mintmobile.com/plans/"
+      ]
+    },
+    {
+      "id": "mint-17gb",
+      "carrier": "Mint Mobile",
+      "offer": "17GB",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.mintmobile.com/plans/",
+      "retailerObservation": null,
+      "catalogPrice": 20,
+      "billingMonths": 12,
+      "billingUpfront": 240,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.mintmobile.com/plans/"
+      ]
+    },
+    {
+      "id": "mint-23gb",
+      "carrier": "Mint Mobile",
+      "offer": "23GB",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.mintmobile.com/plans/",
+      "retailerObservation": null,
+      "catalogPrice": 25,
+      "billingMonths": 12,
+      "billingUpfront": 300,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.mintmobile.com/plans/"
       ]
     },
     {
@@ -1030,6 +1096,72 @@
       },
       "sourceUrls": [
         "https://www.h2owireless.com/plan/monthly"
+      ]
+    },
+    {
+      "id": "att-pre-12mo",
+      "carrier": "AT&T Prepaid",
+      "offer": "12-Month Unlimited ($240 prepaid)",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.att.com/prepaid/plans/",
+      "retailerObservation": null,
+      "catalogPrice": 20,
+      "billingMonths": 12,
+      "billingUpfront": 240,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.att.com/prepaid/plans/"
+      ]
+    },
+    {
+      "id": "att-pre-enhanced",
+      "carrier": "AT&T Prepaid",
+      "offer": "Unlimited Enhanced Plus",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.att.com/prepaid/plans/",
+      "retailerObservation": null,
+      "catalogPrice": 45,
+      "billingMonths": 1,
+      "billingUpfront": null,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.att.com/prepaid/plans/"
+      ]
+    },
+    {
+      "id": "att-pre-ultra",
+      "carrier": "AT&T Prepaid",
+      "offer": "Unlimited Ultra",
+      "kind": "plan",
+      "availability": null,
+      "availabilityObservedOn": null,
+      "listingHold": null,
+      "listedUrl": "https://www.att.com/prepaid/plans/",
+      "retailerObservation": null,
+      "catalogPrice": 60,
+      "billingMonths": 1,
+      "billingUpfront": null,
+      "researchState": "published_match",
+      "researchLabel": "Official published baseline matched on 2026-12-31",
+      "issues": [],
+      "manualReview": "unverified",
+      "researchedOn": "2026-12-31",
+      "sourceUrls": [
+        "https://www.att.com/prepaid/plans/"
       ]
     },
     {

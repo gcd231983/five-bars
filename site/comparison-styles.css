@@ -116,3 +116,8 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
  h1,h2,h3,h4{color:black}
  header nav a:first-child::before{display:none}
 }
+
+/* Skip link for keyboard users */
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--surface);color:var(--text);padding:10px 14px;border:2px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:700}
+.skip:focus{top:10px}
+main:focus{outline:none}

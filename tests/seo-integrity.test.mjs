@@ -45,6 +45,10 @@ test('generated comparison canonicals agree with sitemap and use unique titles',
 });
 
 test('published sitemap is reproducible from catalog without falsely advancing human review date',()=>{
-  assert.equal(read('site/sitemap.xml'),renderSitemap(data));
+  // The published sitemap is built from the live catalog, so compare it with that, not the fixtures.
+  const live={...data,catalog:JSON.parse(read('site/data/deals.json')),status:JSON.parse(read('site/data/status.json')),
+    mvnoEvidence:JSON.parse(read('site/data/mvno-evidence.json'))};
+  assert.equal(read('site/sitemap.xml'),renderSitemap(live));
+  assert.ok(renderSitemap(live).includes('<lastmod>'+live.catalog.checked+'</lastmod>'));
   assert.ok(renderSitemap(data).includes('<lastmod>'+data.catalog.checked+'</lastmod>'));
 });

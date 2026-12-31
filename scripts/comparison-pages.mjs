@@ -152,7 +152,7 @@ function pageStart({title,description,canonical}){
   '<title>'+safeTitle+' | Five Bars</title>'+
   breadcrumbJsonLd(canonical,title)+
   '<link rel="stylesheet" href="'+(canonical.includes('/compare/')?'../':'')+'comparison-styles.css">'+
-  '</head><body><header class="wrap"><nav aria-label="Navigation"><a href="'+(canonical.includes('/compare/')?'../':'./')+'">Five Bars home</a>'+
+  '</head><body><a class="skip" href="#main">Skip to main content</a><header class="wrap"><nav aria-label="Navigation"><a href="'+(canonical.includes('/compare/')?'../':'./')+'">Five Bars home</a>'+
   '<a href="'+(canonical.includes('/compare/')?'../':'./')+'best-phone-plans.html">Best plans</a>'+
   '<a href="'+(canonical.includes('/compare/')?'../':'./')+'carriers.html">Carriers</a>'+
   '<a href="'+(canonical.includes('/compare/')?'../':'./')+'#switch-save">Switch &amp; Save</a>'+
@@ -189,7 +189,7 @@ export function renderGuide(guide,data,{today=localDay()}={}){
  }
  const html=[pageStart({title:guide.title,description:guide.description,
   canonical:BASE+'compare/'+guide.slug+'.html'})];
- html.push('<main class="wrap"><p class="crumb"><a href="../carrier-comparisons.html">Carrier comparisons</a> / '+escapeHtml(guide.left)+' vs '+escapeHtml(guide.right)+'</p>');
+ html.push('<main class="wrap" id="main" tabindex="-1"><p class="crumb"><a href="../carrier-comparisons.html">Carrier comparisons</a> / '+escapeHtml(guide.left)+' vs '+escapeHtml(guide.right)+'</p>');
  html.push('<h1>'+escapeHtml(guide.title)+'</h1>');
  html.push('<p class="lede">'+escapeHtml(guide.summary)+'</p>');
  html.push('<div class="caution" role="note"><strong>Catalog comparison — not verified checkout pricing.</strong> Catalog reference date: '+
@@ -232,7 +232,7 @@ export function renderHub(data){
  const html=[pageStart({title:'Compare phone carriers — plans and realistic costs',
  description:'Editorial wireless provider comparisons with catalog-rate snapshots, payment caveats and official source links.',
  canonical:BASE+'carrier-comparisons.html'})];
- html.push('<main class="wrap"><h1>Compare wireless carriers</h1><p class="lede">Plan price matters, but so do network fit, upfront payment, hotspot limits, eligibility and renewal costs. These guides use the Five Bars catalog as an <strong>unverified starting point</strong>, not a sales pitch or guaranteed carrier quote.</p>');
+ html.push('<main class="wrap" id="main" tabindex="-1"><h1>Compare wireless carriers</h1><p class="lede">Plan price matters, but so do network fit, upfront payment, hotspot limits, eligibility and renewal costs. These guides use the Five Bars catalog as an <strong>unverified starting point</strong>, not a sales pitch or guaranteed carrier quote.</p>');
  html.push('<div class="caution" role="note">Catalog reference date: '+escapeHtml(date.checked)+
   '. Last automated source check: '+escapeHtml(date.scan)+
   '. Source checks are partial and do not establish full offer eligibility. Always open the carrier terms.</div>');
