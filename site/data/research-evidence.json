@@ -2606,6 +2606,126 @@
         "Confirm eligibility and renewal price at checkout",
         "Confirm who qualifies for the $45 first-6-months price"
       ]
+    },
+    "vzpre-value": {
+      "kind": "plan",
+      "carrier": "Verizon Prepaid",
+      "publishedMonthly": 45,
+      "term": "single_line_autopay",
+      "sources": [
+        {
+          "url": "https://www.verizon.com/about/news/verizon-prepaid-unlimited-value-plan-refreshed-lineup",
+          "supports": "Official Verizon newsroom, December 3, 2026: Unlimited Value is $45/mo with AutoPay"
+        },
+        {
+          "url": "https://www.verizon.com/prepaid/plans/",
+          "supports": "Official Verizon Prepaid plans page: $5/mo AutoPay discount per account after the first month"
+        }
+      ],
+      "supportedFacts": [
+        "Unlimited Value is $45/mo with AutoPay",
+        "Without AutoPay, and in the first month, it is $50/mo",
+        "The AutoPay discount is $5/mo per account, after the first month"
+      ],
+      "unresolved": [
+        "Confirm whether taxes and fees are included at checkout",
+        "Confirm multi-line pricing ($30/mo per added line) before using it",
+        "Confirm the plan is available for your activation channel"
+      ],
+      "observedOn": "2026-12-31",
+      "publishedFirstMonthPrice": 50,
+      "publishedUndiscountedPrice": 50,
+      "publishedDiscountCondition": "autopay"
+    },
+    "vzpre-unlimited": {
+      "kind": "plan",
+      "carrier": "Verizon Prepaid",
+      "publishedMonthly": 50,
+      "term": "single_line_autopay",
+      "sources": [
+        {
+          "url": "https://www.verizon.com/about/news/verizon-prepaid-unlimited-value-plan-refreshed-lineup",
+          "supports": "Official Verizon newsroom, December 3, 2026: Unlimited is $50/mo with AutoPay"
+        },
+        {
+          "url": "https://www.verizon.com/prepaid/plans/",
+          "supports": "Official Verizon Prepaid plans page: $5/mo AutoPay discount per account after the first month"
+        }
+      ],
+      "supportedFacts": [
+        "Unlimited is $50/mo with AutoPay",
+        "Without AutoPay, and in the first month, it is $55/mo",
+        "The AutoPay discount is $5/mo per account, after the first month"
+      ],
+      "unresolved": [
+        "Confirm whether taxes and fees are included at checkout",
+        "Confirm multi-line pricing ($30/mo per added line) before using it",
+        "Confirm the plan is available for your activation channel"
+      ],
+      "observedOn": "2026-12-31",
+      "publishedFirstMonthPrice": 55,
+      "publishedUndiscountedPrice": 55,
+      "publishedDiscountCondition": "autopay"
+    },
+    "vzpre-plus": {
+      "kind": "plan",
+      "carrier": "Verizon Prepaid",
+      "publishedMonthly": 60,
+      "term": "single_line_autopay",
+      "sources": [
+        {
+          "url": "https://www.verizon.com/about/news/verizon-prepaid-unlimited-value-plan-refreshed-lineup",
+          "supports": "Official Verizon newsroom, December 3, 2026: Unlimited Plus is $60/mo with AutoPay"
+        },
+        {
+          "url": "https://www.verizon.com/prepaid/plans/",
+          "supports": "Official Verizon Prepaid plans page: $5/mo AutoPay discount per account after the first month"
+        }
+      ],
+      "supportedFacts": [
+        "Unlimited Plus is $60/mo with AutoPay",
+        "Without AutoPay, and in the first month, it is $65/mo",
+        "The AutoPay discount is $5/mo per account, after the first month"
+      ],
+      "unresolved": [
+        "Confirm whether taxes and fees are included at checkout",
+        "Confirm multi-line pricing ($30/mo per added line) before using it",
+        "Confirm the plan is available for your activation channel"
+      ],
+      "observedOn": "2026-12-31",
+      "publishedFirstMonthPrice": 65,
+      "publishedUndiscountedPrice": 65,
+      "publishedDiscountCondition": "autopay"
+    },
+    "vzpre-15gb": {
+      "kind": "plan",
+      "carrier": "Verizon Prepaid",
+      "publishedMonthly": 35,
+      "term": "single_line_autopay",
+      "sources": [
+        {
+          "url": "https://www.verizon.com/about/news/verizon-prepaid-unlimited-value-plan-refreshed-lineup",
+          "supports": "Official Verizon newsroom, December 3, 2026: 15GB is $35/mo with AutoPay"
+        },
+        {
+          "url": "https://www.verizon.com/prepaid/plans/",
+          "supports": "Official Verizon Prepaid plans page: $5/mo AutoPay discount per account after the first month"
+        }
+      ],
+      "supportedFacts": [
+        "15GB is $35/mo with AutoPay",
+        "Without AutoPay, and in the first month, it is $40/mo",
+        "The AutoPay discount is $5/mo per account, after the first month"
+      ],
+      "unresolved": [
+        "Confirm whether taxes and fees are included at checkout",
+        "Confirm multi-line pricing ($30/mo per added line) before using it",
+        "Confirm the plan is available for your activation channel"
+      ],
+      "observedOn": "2026-12-31",
+      "publishedFirstMonthPrice": 40,
+      "publishedUndiscountedPrice": 40,
+      "publishedDiscountCondition": "autopay"
     }
   }
 }
