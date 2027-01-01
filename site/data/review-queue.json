@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T17:56:45.612Z",
-  "today": "2026-12-31",
+  "generatedAt": "2027-01-01T18:17:00.789Z",
+  "today": "2027-01-01",
   "scope": "Review priorities only. Source reachability and partial price evidence do not verify all carrier terms.",
   "method": "Deterministic dated rules; no AI, no hidden prices, no user tracking, no automated manual verification.",
   "summary": {
@@ -9,8 +9,8 @@
     "needAttention": 95,
     "critical": 0,
     "high": 8,
-    "medium": 33,
-    "routine": 54,
+    "medium": 30,
+    "routine": 57,
     "withoutCurrentManualReview": 95,
     "prolongedConditionalPromos": 2,
     "retailerHolds": 1,
@@ -22,7 +22,7 @@
       "aged": 0,
       "conflictsOrInvalid": 0
     },
-    "blockedProviders": 8
+    "blockedProviders": 7
   },
   "blockedProviders": [
     {
@@ -64,16 +64,6 @@
         "usm-light",
         "usm-premium",
         "usm-starter"
-      ]
-    },
-    {
-      "carrier": "Visible",
-      "affected": 4,
-      "offerIds": [
-        "visible",
-        "visible-18pro",
-        "visible-plus",
-        "visible-pro"
       ]
     },
     {
@@ -165,7 +155,7 @@
         "full_terms_not_verified"
       ],
       "reasons": [
-        "Promotion ends in 7 day(s); confirm that the carrier has not changed or withdrawn it.",
+        "Promotion ends in 6 day(s); confirm that the carrier has not changed or withdrawn it.",
         "Only partial official published terms are recorded. Required service, financing or checkout conditions remain unpriced.",
         "Full offer terms do not have a current independent manual review."
       ],
@@ -189,7 +179,7 @@
         "full_terms_not_verified"
       ],
       "reasons": [
-        "Promotion ends in 5 day(s); confirm that the carrier has not changed or withdrawn it.",
+        "Promotion ends in 4 day(s); confirm that the carrier has not changed or withdrawn it.",
         "Full offer terms do not have a current independent manual review."
       ],
       "officialEvidenceState": null,
@@ -763,100 +753,6 @@
       "link": "https://www.usmobile.com/plans"
     },
     {
-      "id": "visible",
-      "carrier": "Visible",
-      "offer": "Visible",
-      "kind": "plan",
-      "priority": "medium",
-      "score": 60,
-      "reasonCodes": [
-        "offer_page_unavailable",
-        "full_terms_not_verified"
-      ],
-      "reasons": [
-        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
-        "Full offer terms do not have a current independent manual review."
-      ],
-      "officialEvidenceState": null,
-      "sourceStatus": "source_unavailable",
-      "officialResearchState": "published_match",
-      "manualReviewStatus": "unverified",
-      "linkUnavailableSince": "2026-12-31T17:56:45.612Z",
-      "lastCatalogReference": "2026-12-30",
-      "link": "https://www.visible.com/plans"
-    },
-    {
-      "id": "visible-18pro",
-      "carrier": "Visible",
-      "offer": "iPhone 18 Pro",
-      "kind": "phone",
-      "priority": "medium",
-      "score": 60,
-      "reasonCodes": [
-        "offer_page_unavailable",
-        "documented_stock_hold",
-        "full_terms_not_verified"
-      ],
-      "reasons": [
-        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
-        "This dated stock hold needs fresh inventory confirmation before the offer can be recommended.",
-        "Full offer terms do not have a current independent manual review."
-      ],
-      "officialEvidenceState": null,
-      "sourceStatus": "source_unavailable",
-      "officialResearchState": "published_match",
-      "manualReviewStatus": "unverified",
-      "linkUnavailableSince": "2026-12-31T17:56:45.612Z",
-      "lastCatalogReference": "2026-12-30",
-      "link": "https://www.visible.com/buy/smartphones/iphone-18-pro"
-    },
-    {
-      "id": "visible-plus",
-      "carrier": "Visible",
-      "offer": "Visible+",
-      "kind": "plan",
-      "priority": "medium",
-      "score": 60,
-      "reasonCodes": [
-        "offer_page_unavailable",
-        "full_terms_not_verified"
-      ],
-      "reasons": [
-        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
-        "Full offer terms do not have a current independent manual review."
-      ],
-      "officialEvidenceState": null,
-      "sourceStatus": "source_unavailable",
-      "officialResearchState": "published_match",
-      "manualReviewStatus": "unverified",
-      "linkUnavailableSince": "2026-12-31T17:56:45.612Z",
-      "lastCatalogReference": "2026-12-30",
-      "link": "https://www.visible.com/plans"
-    },
-    {
-      "id": "visible-pro",
-      "carrier": "Visible",
-      "offer": "Visible+ Pro",
-      "kind": "plan",
-      "priority": "medium",
-      "score": 60,
-      "reasonCodes": [
-        "offer_page_unavailable",
-        "full_terms_not_verified"
-      ],
-      "reasons": [
-        "The official offer or purchase page could not be checked automatically; confirm purchase details with the carrier.",
-        "Full offer terms do not have a current independent manual review."
-      ],
-      "officialEvidenceState": null,
-      "sourceStatus": "source_unavailable",
-      "officialResearchState": "published_match",
-      "manualReviewStatus": "unverified",
-      "linkUnavailableSince": "2026-12-31T17:56:45.612Z",
-      "lastCatalogReference": "2026-12-30",
-      "link": "https://www.visible.com/plans"
-    },
-    {
       "id": "boost-a17",
       "carrier": "Boost Mobile",
       "offer": "Samsung Galaxy A17 5G",
@@ -1062,6 +958,29 @@
       "linkUnavailableSince": null,
       "lastCatalogReference": null,
       "link": "https://www.cricketwireless.com/shop/smartphones/motorola-razr-2025-parfait-pink"
+    },
+    {
+      "id": "visible-18pro",
+      "carrier": "Visible",
+      "offer": "iPhone 18 Pro",
+      "kind": "phone",
+      "priority": "medium",
+      "score": 45,
+      "reasonCodes": [
+        "documented_stock_hold",
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "This dated stock hold needs fresh inventory confirmation before the offer can be recommended.",
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-30",
+      "link": "https://www.visible.com/buy/smartphones/iphone-18-pro"
     },
     {
       "id": "att-pre-12mo",
@@ -2196,6 +2115,69 @@
       "linkUnavailableSince": null,
       "lastCatalogReference": "2026-12-31",
       "link": "https://www.verizon.com/prepaid/plans/"
+    },
+    {
+      "id": "visible",
+      "carrier": "Visible",
+      "offer": "Visible",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-30",
+      "link": "https://www.visible.com/plans"
+    },
+    {
+      "id": "visible-plus",
+      "carrier": "Visible",
+      "offer": "Visible+",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-30",
+      "link": "https://www.visible.com/plans"
+    },
+    {
+      "id": "visible-pro",
+      "carrier": "Visible",
+      "offer": "Visible+ Pro",
+      "kind": "plan",
+      "priority": "routine",
+      "score": 20,
+      "reasonCodes": [
+        "full_terms_not_verified"
+      ],
+      "reasons": [
+        "Full offer terms do not have a current independent manual review."
+      ],
+      "officialEvidenceState": null,
+      "sourceStatus": "source_reachable",
+      "officialResearchState": "published_match",
+      "manualReviewStatus": "unverified",
+      "linkUnavailableSince": null,
+      "lastCatalogReference": "2026-12-30",
+      "link": "https://www.visible.com/plans"
     }
   ]
 }

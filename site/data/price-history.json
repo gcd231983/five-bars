@@ -1042,6 +1042,13 @@
         "planPrice": 50,
         "source": "https://www.boostmobile.com/deals",
         "scope": "advertised_device_and_plan_headline"
+      },
+      {
+        "date": "2027-01-01",
+        "price": 0,
+        "planPrice": 50,
+        "source": "https://www.boostmobile.com/deals",
+        "scope": "advertised_device_and_plan_headline"
       }
     ]
   }

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T17:56:45.612Z",
-  "today": "2026-12-31",
+  "generatedAt": "2027-01-01T18:17:00.789Z",
+  "today": "2027-01-01",
   "scope": "Alert triggers represent catalog deadlines and narrowly scoped observed official headline evidence. No full checkout guarantees.",
   "summary": {
     "active": 2,
@@ -20,15 +20,15 @@
       "type": "deadline",
       "severity": "high",
       "dueDate": "2027-01-07",
-      "daysUntil": 7,
+      "daysUntil": 6,
       "notify": true,
       "title": "AT&T iPhone 18 Pro — catalog promotion end date 2027-01-07",
-      "description": "The catalog lists a promotion end date 2027-01-07 (7 day(s) away). The carrier has not independently reconfirmed this deadline or checkout eligibility.",
+      "description": "The catalog lists a promotion end date 2027-01-07 (6 day(s) away). The carrier has not independently reconfirmed this deadline or checkout eligibility.",
       "action": "Open the official offer page; verify end date, eligibility, required plan and checkout terms before updating the listing.",
       "evidenceScope": "catalog_end_date_not_carrier_reconfirmed",
       "active": true,
       "firstSeen": "2026-12-31",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-01"
     },
     {
       "offerId": "tracfone-a17",
@@ -40,15 +40,15 @@
       "type": "deadline",
       "severity": "high",
       "dueDate": "2027-01-05",
-      "daysUntil": 5,
+      "daysUntil": 4,
       "notify": true,
       "title": "Tracfone Samsung Galaxy A17 5G — catalog promotion end date 2027-01-05",
-      "description": "The catalog lists a promotion end date 2027-01-05 (5 day(s) away). The carrier has not independently reconfirmed this deadline or checkout eligibility.",
+      "description": "The catalog lists a promotion end date 2027-01-05 (4 day(s) away). The carrier has not independently reconfirmed this deadline or checkout eligibility.",
       "action": "Open the official offer page; verify end date, eligibility, required plan and checkout terms before updating the listing.",
       "evidenceScope": "catalog_end_date_not_carrier_reconfirmed",
       "active": true,
       "firstSeen": "2026-12-30",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-01"
     },
     {
       "offerId": "metro-a37",
